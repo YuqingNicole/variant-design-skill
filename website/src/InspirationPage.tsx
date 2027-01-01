@@ -386,7 +386,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const allShown=!missing;
  // A detail opened by its own address renders no feed; closing it mounts the sentinel, which needs a fresh observer.
  const feedMounted=open?.mode!=='page';
- useEffect(()=>{const el=moreRef.current;if(!el||!allShown||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&visible<pageLength)setVisible(v=>v+pageSize)},{rootMargin:'0px 0px 600px 0px'});io.observe(el);return()=>io.disconnect()},[visible,pageLength,allShown,feedMounted]);
+ useEffect(()=>{const el=moreRef.current;if(!el||!allShown||!('IntersectionObserver' in window))return;// One call can hold several reports (a jump while the page is busy); any of them in view counts.
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&visible<pageLength)setVisible(v=>v+pageSize)},{rootMargin:'0px 0px 600px 0px'});io.observe(el);return()=>io.disconnect()},[visible,pageLength,allShown,feedMounted]);
  // Independent filter changes must apply immediately; the shared animation queue keeps only its latest update.
  const filter=(update:()=>void)=>{update();setVisible(pageSize);setPageNo(1);settle(gridRef.current)};
  // A page is its own history entry, so Back returns to the page before; the URL effect above keeps the other filters.
