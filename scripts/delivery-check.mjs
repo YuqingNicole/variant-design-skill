@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { localFile, readContext, systemIdentity } from './variant-history.mjs';
 import { checkSystem } from './ds-check.mjs';
 import { tokenMap, references } from './ds-tokens.mjs';
+import { citationProblems } from './reference-library.mjs';
 
 const ids = ['A', 'B', 'C'];
 const keys = ['optimizes', 'tradeoff', 'bestFor'];
@@ -97,6 +98,7 @@ export function checkDelivery(root = 'variant-output', { project = path.dirname(
       sources[id][file] = source;
     }
     for (const key of keys) if (!text(v.comparison?.[key])) errors.push(`Variant ${id} comparison.${key} is empty; say what it ${key === 'bestFor' ? 'is best for' : key === 'tradeoff' ? 'gives up' : 'optimizes'}`);
+    if (v.comparison?.reference !== undefined) for (const problem of citationProblems(v.comparison.reference)) errors.push(`Variant ${id} comparison.reference: ${problem}`);
   }
   const present = ids.filter(id => state.variants?.[id]);
   for (const [i, a] of present.entries()) for (const b of present.slice(i + 1)) {
@@ -107,6 +109,9 @@ export function checkDelivery(root = 'variant-output', { project = path.dirname(
     const ea = sources[a]?.[state.variants[a].entry], eb = sources[b]?.[state.variants[b].entry];
     if (ea !== undefined && eb !== undefined && ea === eb) errors.push(`${a} and ${b} entry files are identical`);
   }
+
+  const cited = present.map(id => state.variants[id].comparison?.reference?.url).filter(Boolean);
+  if (cited.length === 3 && new Set(cited).size === 1) warnings.push('A, B and C all lean on the same reference; give at least one direction another source or none');
 
   const contract = state.taskContract;
   if (!text(contract?.primaryJob) || !text(contract?.data) || !Array.isArray(contract?.requiredFunctions) || !contract.requiredFunctions.length) errors.push('taskContract needs primaryJob, data and requiredFunctions shared by all three directions');

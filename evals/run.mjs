@@ -18,6 +18,7 @@ import { armPreviewCleanup, observePreviewCleanup } from './preview-cleanup.mjs'
 import { probeSharedDependencies } from './shared-dependencies.mjs';
 import { probeDeliveryReceipts } from './delivery-receipts.mjs';
 import { observeRuntimePlan } from './runtime-plans.mjs';
+import { captureReferences, shownLines } from './reference-lookup.mjs';
 import { replayHTMLDelivery } from './html-delivery.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -142,6 +143,10 @@ async function chain(fixture, agent, config, dir, install) {
     console.log(`  ↳ ${fixture} · ${agent} · ${turn.id}`);
     const run = await runAgent(agent, [turn.prompt, config.note].filter(Boolean).join(''), dir, turn.id);
     turns.push({ id: turn.id, transcript: run.transcript, exit: run.exit, seconds: run.seconds, timedOut: run.timedOut, snapshot: snapshot(dir) });
+    if (config.referenceLookup) {
+      const { context } = turns.at(-1).snapshot, page = path.join(dir, 'variant-output/_compare.html');
+      (measurements.references ??= {})[turn.id] = { records: await captureReferences(context), compare: fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : '', lines: shownLines(context) };
+    }
     if (config.runtimePlans) {
       measurements.runtimePlans.archives[turn.id] = archive(turn.id, turns.at(-1).snapshot);
       if (['generate','plan-edit','plan-undo'].includes(turn.id)) try { measurements.runtimePlans[turn.id] = await observeRuntimePlan(dir, { out: path.join(out, `${fixture}-${agent}.runtime-plans`, turn.id), phase: turn.id, mode: config.runtimePlans.mode ?? 'file', archive: measurements.runtimePlans.archives[turn.id] }); }
@@ -176,7 +181,7 @@ async function chain(fixture, agent, config, dir, install) {
     }
   }
   if (config.styleBudget) { measurements.after = await capture('after'); measurements.undo = premiumUndo(dir, initial, path.join(out, `${fixture}-${agent}.browser`), config.styleBudget.variant); }
-  const result = { fixture, agent, dir, seconds: Math.round((Date.now() - started) / 1000), timedOut: turns.some(t => t.timedOut), ...gradeChain(dir, { turns, install, fixture: config, initial, measurements }), ...(config.styleBudget || config.nativeVite || config.runtimePlans ? { measurements } : {}), turns: turns.map(({ snapshot: s, ...t }) => ({ ...t, selectedVariant: s.context?.selectedVariant ?? null, designSystem: s.context?.designSystem ?? null, drift: s.drift })) };
+  const result = { fixture, agent, dir, seconds: Math.round((Date.now() - started) / 1000), timedOut: turns.some(t => t.timedOut), ...gradeChain(dir, { turns, install, fixture: config, initial, measurements }), ...(config.styleBudget || config.nativeVite || config.runtimePlans || config.referenceLookup ? { measurements } : {}), turns: turns.map(({ snapshot: s, ...t }) => ({ ...t, selectedVariant: s.context?.selectedVariant ?? null, designSystem: s.context?.designSystem ?? null, drift: s.drift })) };
   fs.writeFileSync(path.join(out, `${fixture}-${agent}.json`), JSON.stringify(result, null, 2));
   console.log(`${result.pass ? '✓' : '✗'} ${fixture} · ${agent} (${result.seconds}s${result.timedOut ? ', a turn timed out' : ''})`);
   return result;

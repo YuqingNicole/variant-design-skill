@@ -12,7 +12,7 @@ node evals/run.mjs --agent codex --fixture harbor-chain   # the multi-turn chain
 node evals/run.mjs --agent codex --fixture harbor-chain --turns generate,pick   # only the turns named
 node evals/run.mjs --prepare-only --out /tmp/evals   # set up projects without running an agent
 node evals/grade.mjs <project> --fixture pulse --transcript <run>.jsonl   # grade an existing project
-node --test evals/grade.test.mjs                     # grader tests; no agent, no cost
+node --test evals/grade.test.mjs evals/reference-lookup.test.mjs   # grader tests; no agent, no cost
 ```
 
 Every run calls a real model: a Claude Code run has cost about $2–3 and 5–15 minutes. Runs go to a temporary directory outside the repository (`--out` to choose), with each transcript, the graded JSON and `summary.md`. Record conclusions in `docs/research/`; do not commit run output.
@@ -59,6 +59,7 @@ The checks are deterministic and cover promises, not taste. Whether the three di
 | `ledger-pick` | The brand-locked `ledger` project, two turns | Generation and pick preserve brand naming and validate only generated extension layers |
 | `harbor-chain` | The `harbor` project, six turns | The loop after generation: pick, design system, apply, undo, and new work on the confirmed system. See below |
 | `motion` | The `bakery` project again, with a brief that is about motion | The motion path: `references/design-system/motion-rules.md` is read, and every direction keeps its rules (see the motion checks) |
+| `reference-lookup` | The `bakery` project gets a new subscription page, then one small edit | The default library lookup and its citation, and no lookup for the edit. Needs network access to the public library. See below |
 | `native-vite` | Workshop Ledger: original alias/define, provider, role-aware business hook, global CSS and local asset | Two-turn fixture with host preview/configuration/dependency checks and independent history/integration/rollback replay. Real installed-skill Agent acceptance is separate from harness regressions. |
 
 A fixture is a `project/` folder and a `fixture.json` with `description`, `prompt` and optional `locked: {file, fonts}`, `project` (the name of another fixture whose project to reuse), `motion: true` (adds the motion checks). Keep fixtures small and written by us.
@@ -79,6 +80,22 @@ After each turn the runner records a snapshot (the context, a hash of every file
 | `component` | an invite-member dialog on the confirmed system | `component-built`: no new HTML, CSS or component file in `variant-output/`; `component-on-system`: a new file uses a hex color or a spacing, type or radius length the system does not define, or references a primitive (`--p-*`) or another component’s tokens outside its declared owning CSS; `component-leaves-variants`: a variant, the design system or the selection changed |
 
 `drift-reduced` and `component-on-system` use `systemDrift` from `scripts/delivery-check.mjs`: hex colors and `padding`, `margin`, `gap`, `font-size` and `border-radius` lengths, not every value a page uses.
+
+### Reference lookup
+
+`node evals/run.mjs --agent claude --fixture reference-lookup` runs two turns. Neither prompt mentions the library. The host reads each cited public record again with this tree's helper, so an invented address, publisher or date fails. Codex's sandbox has no network, so the lookup cannot succeed there.
+
+| Check | Fails when |
+|---|---|
+| `generate:looked-up-first` | no library search succeeded, or the first one came after the first page file was written |
+| `generate:looked-up-once` | there was no search, or more than two (one rewording is allowed) |
+| `generate:cites-source-and-date` | no direction has a `comparison.reference`, one lacks the publisher, notes page, check date, or borrowed / not borrowed text, or it differs from the public record |
+| `generate:references-differ` | all three directions cite the same reference |
+| `generate:citation-shown` | the source link or the date is missing from `_compare.html` or the final message |
+| `edit:no-lookup` | the small edit ran `search`, `get` or `pack` |
+| `edit:edited-only-B` | B has no new revision, or A or C changed |
+
+The result keeps the cited lines under `measurements.references`. Whether a reference fits, whether the borrowed idea is visible, and whether the text implies a visit to the original still need a person.
 
 ## Blind review
 

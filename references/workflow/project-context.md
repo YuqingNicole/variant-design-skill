@@ -38,6 +38,8 @@ Paths in `variants.*.files` and `entry` are relative to `variant-output/`. `desi
 }
 ```
 
+`variants.*.comparison` may also carry one optional `reference`: the main design reference that direction really used, as `{title, url, source: {publisher, page, checkedAt}, borrow, notBorrowed}`. The comparison page prints it and `delivery-check.mjs` validates it; leave it out when no reference was used. See `references/sources/inspiration-library.md` → Cite what was used. An edit that passes `comparison` replaces the whole object, so keep `reference` in it while it still holds.
+
 The abbreviated example shows A only; register B and C with the same structure before building comparison. Tokens should contain actual values or exact token-file references as well as palette/font names. Preserve `designDeclaration`, `designSystem`, `components`, and unrelated context fields when updating.
 
 ## Selection, editing, and migration
