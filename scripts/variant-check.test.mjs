@@ -115,5 +115,5 @@ test('a browser that dies once gets a second start; one that keeps dying leaves 
   assert.equal(once.checks.A.opens, 'passed', once.next.do); assert.ok(fs.existsSync(path.join(dir, 'once.ran')));
   script('never', 'exit 3');
   const never = await checkVariants(out, 'light');
-  assert.equal(never.checks.A.opens, 'not-run'); assert.match(never.next.do, /Not opened in a browser: A, B, C \((browser exited \(3\)|write EPIPE|[^)]*closed[^)]*)\)/);
+  assert.equal(never.checks.A.opens, 'not-run'); assert.match(never.next.do, /Not opened in a browser: A, B, C \(browser (exited \(3\)|closed the connection)\)/);
 });

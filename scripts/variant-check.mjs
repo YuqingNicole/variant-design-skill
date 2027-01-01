@@ -35,7 +35,8 @@ async function withBrowser(bin, run) {
   const waiting = new Map(), listeners = new Set(); let next = 1, buffer = Buffer.alloc(0), dead = null;
   const fail = error => { dead ??= error; for (const w of waiting.values()) w.reject(dead); waiting.clear(); };
   child.on('error', fail); child.on('exit', code => fail(new Error(`browser exited (${code})`)));
-  child.stdio[3].on('error', fail);
+  // A dying browser breaks either pipe before or after it exits, with a system error that means nothing to the reader.
+  for (const pipe of [child.stdio[3], child.stdio[4]]) pipe.on('error', () => fail(new Error('browser closed the connection')));
   child.stdio[4].on('data', data => {
     buffer = Buffer.concat([buffer, data]);
     for (let end; (end = buffer.indexOf(0)) >= 0; buffer = buffer.subarray(end + 1)) {
