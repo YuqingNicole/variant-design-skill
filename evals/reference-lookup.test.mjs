@@ -22,15 +22,17 @@ function transcript(t, tools, { text = shown, failed = false } = {}) {
   ]), { type: 'result', result: text }].map(e => JSON.stringify(e)).join('\n'));
   return file;
 }
-const graded = (file, refs, extra = {}) => Object.fromEntries(gradeLookup({ id: 'generate', lookup: 'once', transcript: file }, { now: { context: context(...refs) }, compare: shown, records: { [page]: record }, ...extra }).map(c => [c.id.split(':')[1], c.pass]));
+const graded = (file, refs, extra = {}) => Object.fromEntries(gradeLookup({ id: 'generate', lookup: 'once', transcript: file }, { now: { context: context(...refs) }, compare: shown, records: { [page]: { ...record, rationale: '通用建议' } }, saved: [{ ...reference, rationale: '三种套餐只差四行' }], ...extra }).map(c => [c.id.split(':')[1], c.pass]));
 
 test('a lookup before the first page with a true citation passes', t => {
-  assert.deepEqual(graded(transcript(t, [bash(search), write]), [reference]), { 'looked-up-first': true, 'looked-up-once': true, 'cites-source-and-date': true, 'references-differ': true, 'citation-shown': true });
+  assert.deepEqual(graded(transcript(t, [bash(search), write]), [reference]), { 'looked-up-first': true, 'looked-up-once': true, 'cites-source-and-date': true, 'brief-recorded': true, 'references-differ': true, 'citation-shown': true });
 });
 
 test('a late, failed, missing or repeated lookup fails', t => {
   assert.equal(graded(transcript(t, [write, bash(search)]), [reference])['looked-up-first'], false);
   assert.equal(graded(transcript(t, [bash("cat > variant-output/a.html <<'X'"), bash(search)]), [reference])['looked-up-first'], false);
+  assert.equal(graded(transcript(t, [bash("cd variant-output && cat > a.html <<'X'"), bash(search)]), [reference])['looked-up-first'], false);
+  assert.equal(graded(transcript(t, [bash(search)]), [reference])['looked-up-first'], false, 'an unseen first write is not a pass');
   assert.equal(graded(transcript(t, [bash(search), write], { failed: true }), [reference])['looked-up-first'], false);
   assert.equal(graded(transcript(t, [bash('cat scripts/reference-library.mjs'), write]), [reference])['looked-up-first'], false);
   assert.equal(graded(transcript(t, [bash(search), bash(search), bash(search), write]), [reference])['looked-up-once'], false);
@@ -46,6 +48,8 @@ test('an invented, undated, unshown or shared citation fails', async t => {
   assert.equal(graded(file, [reference], { compare: '' })['citation-shown'], false);
   assert.equal(graded(transcript(t, [bash(search), write], { text: '完成' }), [reference])['citation-shown'], false);
   assert.equal(graded(file, [reference, reference, reference])['references-differ'], false);
+  assert.equal(graded(file, [reference], { saved: [] })['brief-recorded'], false);
+  assert.equal(graded(file, [reference], { saved: [{ ...reference, rationale: '通用建议' }] })['brief-recorded'], false);
   const records = await captureReferences(context(reference, reference), async id => { assert.equal(id, 'linear-pricing'); return { brief: { designReferences: [record] } }; });
   assert.deepEqual(records, { [page]: record });
   assert.match((await captureReferences(context({ source: { page: 'https://example.org/x' } })))['https://example.org/x'].error, /Variant Design/);

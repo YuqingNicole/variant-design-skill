@@ -112,6 +112,9 @@ test('a record carries its source and what was left out, and a task accepts only
   const {reference}=adapt(item,'demo',{use:'对齐',avoid:'深色背景'});
   assert.deepEqual(reference.source,{publisher:'Example',page:'https://variantdesign.xyz/zh/inspiration/demo',checkedAt:'2026-12-01'});
   assert.equal(reference.notBorrowed,'深色背景');
+  assert.equal(reference.rationale,item.application);
+  assert.equal(adapt(item,'demo',{use:'',avoid:'',why:'三种套餐只差四行'}).reference.rationale,'三种套餐只差四行');
+  assert.throws(()=>adapt(item,'demo',{use:'',avoid:'',why:''}),/why/);
   assert.equal(Object.hasOwn(adapt(item,'demo').reference,'notBorrowed'),false);
   for (const source of [{checkedAt:'2026-13-40'},{checkedAt:'today'},{page:'javascript:alert(1)'},{publisher:''},'Linear']) assert.ok(sourceProblems(source).length);
   assert.deepEqual(sourceProblems(undefined),[]);assert.deepEqual(sourceProblems({publisher:'Linear'}),[]);

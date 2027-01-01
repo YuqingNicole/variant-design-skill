@@ -13,7 +13,7 @@ reference-library.mjs get <id-or-detail-url> [--targets A,B]
 reference-library.mjs pack < pack.json
 reference-library.mjs cite <variant-output>   one source line per direction that records comparison.reference
 search, get and pack accept --language zh|en and --dir <local library/v1 directory>.
-Pack input is a JSON object keyed by public id. Each entry has use and avoid strings and optional targets like ["A"].`;
+Pack input is a JSON object keyed by public id. Each entry has use and avoid strings, an optional why (the reason it fits this task) and optional targets like ["A"].`;
 const requireValue = (ok, why) => { if (!ok) throw new Error(why); };
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const validId = id => typeof id === 'string' && /^[a-zA-Z0-9][\w-]{0,127}$/.test(id) && id !== 'index';
@@ -95,9 +95,9 @@ export function search(index, query, limit = 5, mode = 'hybrid') {
 }
 
 function checkIntent(id, intent) {
-  requireValue(validId(id) && object(intent) && Object.keys(intent).every(k => ['use','avoid','targets'].includes(k))
-    && [intent.use,intent.avoid].every(v => typeof v === 'string') && (intent.targets === undefined || targetsOK(intent.targets)),
-    'Each pack entry needs a public id, use and avoid strings, and optionally distinct targets A, B or C');
+  requireValue(validId(id) && object(intent) && Object.keys(intent).every(k => ['use','avoid','why','targets'].includes(k))
+    && [intent.use,intent.avoid].every(v => typeof v === 'string') && (intent.why === undefined || text(intent.why)) && (intent.targets === undefined || targetsOK(intent.targets)),
+    'Each pack entry needs a public id, use and avoid strings, and optionally a why and distinct targets A, B or C');
 }
 
 export function visualReading(v) {
@@ -128,7 +128,7 @@ export function adapt(record, id, intent = {use:'',avoid:''}) {
   // What the agent cites: our page and the day we looked at the original, never the agent's own visit.
   const source = { publisher, page:page(locale,id), checkedAt };
   const reference = { id:'library-' + id, title:name, url:record.url, usage:'inspiration', directions:intent.targets ?? ['A'],
-    borrow:intent.use.trim() || technique || idea, rationale:application, constraints:constraint + avoid,
+    borrow:intent.use.trim() || technique || idea, rationale:intent.why?.trim() || application, constraints:constraint + avoid,
     ...(intent.avoid.trim() ? {notBorrowed:intent.avoid.trim()} : {}), source, review:{status:'unverified'} };
   const note = { id, page:source.page, publisher, checkedAt, idea, technique, application, use:intent.use, avoid:intent.avoid };
   // Do not forward arbitrary fields (or asset URLs) from a feed or offline mirror.

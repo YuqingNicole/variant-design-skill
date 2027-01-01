@@ -18,7 +18,7 @@ import { armPreviewCleanup, observePreviewCleanup } from './preview-cleanup.mjs'
 import { probeSharedDependencies } from './shared-dependencies.mjs';
 import { probeDeliveryReceipts } from './delivery-receipts.mjs';
 import { observeRuntimePlan } from './runtime-plans.mjs';
-import { captureReferences, shownLines } from './reference-lookup.mjs';
+import { captureReferences, savedReferences, shownLines } from './reference-lookup.mjs';
 import { replayHTMLDelivery } from './html-delivery.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -145,7 +145,7 @@ async function chain(fixture, agent, config, dir, install) {
     turns.push({ id: turn.id, transcript: run.transcript, exit: run.exit, seconds: run.seconds, timedOut: run.timedOut, snapshot: snapshot(dir) });
     if (config.referenceLookup) {
       const { context } = turns.at(-1).snapshot, page = path.join(dir, 'variant-output/_compare.html');
-      (measurements.references ??= {})[turn.id] = { records: await captureReferences(context), compare: fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : '', lines: shownLines(context) };
+      (measurements.references ??= {})[turn.id] = { records: await captureReferences(context), saved: savedReferences(dir), compare: fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : '', lines: shownLines(context) };
     }
     if (config.runtimePlans) {
       measurements.runtimePlans.archives[turn.id] = archive(turn.id, turns.at(-1).snapshot);
