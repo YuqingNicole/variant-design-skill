@@ -179,8 +179,8 @@ export async function fetchCovers({ url = archive, dir = coversDir, tagFile = pa
 // Makes what the media repository lacks and pushes it there. It starts from a fresh clone each time, so when another job pushed in
 // between it simply starts again, with this run's pictures already in `dir`. `choose` (chooseFrames) may first pick covers' frames.
 export async function publish({ library = readStored(), remote: to = mediaGit, dir = coversDir, get, choose, prune = false, tries = 3, log = console.error } = {}) {
-  const used = new Set([...usedFiles(library)].map(f => path.basename(f)));
   for (let attempt = 1; ; attempt++) {
+    const used = new Set([...usedFiles(library)].map(f => path.basename(f))); // `choose` changes it, and a second attempt reuses the frames the first one made
     const done = await temporary(async tmp => {
       // No prompt: a scheduled job must fail, not wait for a password.
       const git = (...args) => execFileSync('git', args, { cwd: tmp, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
@@ -268,9 +268,11 @@ export async function chooseFrames({ library = readStored(), file = mediaPath, d
       log(`cover frame: ${r.id} at ${at} s${busy < SPARSE ? ' (every frame is almost empty; look at it)' : ''}`);
     } catch (error) { log(`no cover frame chosen: ${r.id} (${error.message})`); }
   } }));
-  const withTimes = media => Object.fromEntries(Object.entries(media).map(([id, m]) => [id, chosen[id] === undefined ? m : { ...m, coverAt: chosen[id] }]));
-  if (Object.keys(chosen).length) fs.writeFileSync(file, `${JSON.stringify(withTimes(JSON.parse(fs.readFileSync(file, 'utf8'))), null, 2)}\n`);
-  return { ...library, media: withTimes(library.media) };
+  // Read again: a time set by hand while the clips were read stays.
+  const stored = JSON.parse(fs.readFileSync(file, 'utf8')), ids = Object.keys(chosen).filter(id => stored[id]?.video && stored[id].coverAt === undefined);
+  for (const id of ids) stored[id].coverAt = chosen[id];
+  if (ids.length) fs.writeFileSync(file, `${JSON.stringify(stored, null, 2)}\n`);
+  return { ...library, media: stored };
 }
 
 const summary = r => `${r.pictures} pictures, ${r.made} made, ${r.failed.length} not available${r.failed.length ? ` (${r.failed.map(f => f.id).join(', ')}); those load from their source` : ''}`;

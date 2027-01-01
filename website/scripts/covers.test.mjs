@@ -72,8 +72,10 @@ test('only a video with an almost empty poster and no time gets a frame; what is
     const out = await chooseFrames({ library, file, dir: tmp, get, sample, log: l => lines.push(l) }), stored = JSON.parse(fs.readFileSync(file, 'utf8'));
     assert.deepEqual(stored, out.media); assert.deepEqual(ids.map(id => stored[id].coverAt), [1, 1, undefined, 7, undefined, undefined]);
     assert.deepEqual(sampled.sort(), [video('broken'), video('dark'), video('small-feed')].sort()); assert.deepEqual(asked.sort(), [poster('broken'), poster('full'), poster('small')].sort());
+    const asYouGo = async () => { const m = JSON.parse(fs.readFileSync(file, 'utf8')); m.broken.coverAt = 9; fs.writeFileSync(file, JSON.stringify(m)); return [{ at: 3, busy: .4 }]; };
     assert.ok(lines.some(l => /no cover frame chosen: broken \(no video\)/.test(l))); sampled.length = 0;
     await chooseFrames({ library: out, file, dir: tmp, get, sample, log: () => {} }); assert.deepEqual(sampled, [video('broken')]);
+    assert.equal((await chooseFrames({ library: out, file, dir: tmp, get, sample: asYouGo, log: () => {} })).media.broken.coverAt, 9, 'a time set by hand meanwhile stays'); assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).broken.coverAt, 9);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
 
@@ -154,8 +156,9 @@ test('publishing pushes only new files, keeps other work, survives a push in bet
     const again = await publish({ library, remote: bare, dir, get }); assert.deepEqual([again.made, again.added, commits()], [0, 0, 3], 'nothing new, no commit');
     // The frame is chosen before the covers are made, so the chosen one is what is pushed.
     const video = 'https://video.twimg.com/v.mp4', choose = async ({ library: l }) => ({ ...l, media: { ...l.media, 'x-a': { ...l.media['x-a'], video, coverAt: 2 } } });
-    await publish({ library, remote: bare, dir, get, choose }); assert.ok(filesOf(coverBase('x-a', `${video}#t=2`)).every(f => files().includes(f)));
-    const pruned = await publish({ library, remote: bare, dir, get, prune: true }); assert.equal(pruned.removed, 6); assert.deepEqual(new Set(files()), usedFiles(library));
+    raced = false; let frames = 0; const rival = path.join(seed, 'covers/rival-00000001-640.webp'), once = async url => { if (url.includes('#t=') && frames++) throw new Error('asked twice'); if (!raced) { raced = true; git(seed, 'pull', '-q'); fs.writeFileSync(rival, 'z'); git(seed, 'add', '.'); git(seed, 'commit', '-q', '-m', 'rival 2'); git(seed, 'push', '-q', 'origin', 'main'); } return bytes; };
+    await publish({ library, remote: bare, dir, get: once, choose, log: () => {} }); assert.equal(frames, 1, 'the second attempt reuses the frame'); assert.ok(filesOf(coverBase('x-a', `${video}#t=2`)).every(f => files().includes(f)));
+    const pruned = await publish({ library, remote: bare, dir, get, prune: true }); assert.equal(pruned.removed, 7); assert.deepEqual(new Set(files()), usedFiles(library));
   });
 });
 
