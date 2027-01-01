@@ -2,7 +2,7 @@
 // The transcript shows the lookup; the host reads the cited public records itself, so an invented source or date fails.
 import fs from 'node:fs';
 import path from 'node:path';
-import { citation, citationProblems, identify, main } from '../scripts/reference-library.mjs';
+import { citation, citationParts, citationProblems, identify, main } from '../scripts/reference-library.mjs';
 
 const helper = /reference-library\.mjs["']?\s+(search|get|pack)\b/g;
 const events = transcript => fs.readFileSync(transcript, 'utf8').split('\n').flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } });
@@ -28,10 +28,12 @@ export function lookups(transcript) {
     if (e.type === 'item.completed' && e.item?.type === 'agent_message') text = e.item.text;
   }
   const calls = steps.flatMap((s, at) => [...s.command.matchAll(helper)].map(m => ({ op: m[1], at, command: s.command, output: s.output, error: s.error })));
-  // The project starts without variant-output/, so the first step that names a page file there, or enters it, is the
-  // earliest the agent can have written one. Agents also write through heredocs and scripts, not only the Write tool.
+  // Agents write pages through redirects, copies and inline scripts, not only the Write tool, and often through a shell
+  // variable. A command counts when it can write and names a page file in variant-output/ or works inside that folder.
   const page = /variant-output\/[^\s"'`]*\.(html|css|[jt]sx?|vue|svelte|astro)\b|\bcd\s+["']?[^\s"';&]*variant-output\b/;
-  const firstWrite = steps.findIndex(s => page.test(s.write) || page.test(s.command));
+  const writes = /(^|[^<>&\d-])>{1,2}\s*(?!&|\/dev\/null)[^\s>]|\b(tee|cp|mv|install|rsync)\s|\bsed\s+-i|\b(python3?|node|ruby|perl)\b[^\n]*(<<|\s-e\b|\s-c\b)/;
+  const expand = command => [...command.matchAll(/(?:^|[\s;&])(\w+)=["']?([^\s"';&]+)["']?/g)].reduce((text, [, name, value]) => text.replaceAll(`\${${name}}`, value).replaceAll(new RegExp(`\\$${name}\\b`, 'g'), () => value), command).replace(/["']/g, '');
+  const firstWrite = steps.findIndex(s => page.test(s.write) || (writes.test(s.command) && page.test(expand(s.command))));
   return { calls, firstWrite, text };
 }
 
@@ -52,7 +54,7 @@ export async function captureReferences(context, read = (id, language) => main([
 // Every design reference the run saved in its working folder, from a task or a resolved pack.
 export function savedReferences(project) {
   const work = path.join(project, '.variant-work');
-  return (fs.existsSync(work) ? fs.readdirSync(work) : []).filter(f => f.endsWith('.json')).flatMap(f => { try { const refs = JSON.parse(fs.readFileSync(path.join(work, f), 'utf8'))?.brief?.designReferences; return Array.isArray(refs) ? refs : []; } catch { return []; } });
+  return (fs.existsSync(work) ? fs.readdirSync(work) : []).filter(f => f.endsWith('.json')).flatMap(f => { try { const refs = JSON.parse(fs.readFileSync(path.join(work, f), 'utf8'))?.brief?.designReferences; return Array.isArray(refs) ? refs.filter(ref => ref && typeof ref === 'object') : []; } catch { return []; } });
 }
 
 export function gradeLookup(turn, { now, compare = '', records = {}, saved = [] }) {
@@ -81,7 +83,17 @@ export function gradeLookup(turn, { now, compare = '', records = {}, saved = [] 
   const unrecorded = refs.filter(([, ref]) => !saved.some(s => s.url === ref?.url && filled(s.borrow) && filled(s.notBorrowed) && filled(s.rationale) && s.rationale !== records[ref?.source?.page]?.rationale && s.source?.checkedAt === ref?.source?.checkedAt));
   add('brief-recorded', refs.length > 0 && !unrecorded.length, unrecorded.map(([id, ref]) => `${id}: no saved record for ${ref?.url} says what was borrowed, left out, when it was checked and why it fits this task`));
   add('references-differ', refs.length < 3 || new Set(refs.map(([, r]) => r?.url)).size > 1, refs.map(([id, r]) => `${id}: ${r?.title}`));
-  const unseen = refs.flatMap(([id, ref]) => [[compare, 'comparison page'], [run?.text ?? '', 'final summary']].filter(([where]) => !where.includes(ref?.url) || !where.includes(ref?.source?.checkedAt)).map(([, name]) => `${id}: source or date missing from the ${name}`));
+  // The page prints the helper's whole line. The final message may reword what was borrowed, but must keep every part.
+  const plain = compare.replace(/<[^>]*>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" }[e]));
+  const text = run?.text ?? '', unseen = refs.flatMap(([id, ref]) => {
+    if (citationProblems(ref).length) return [`${id}: incomplete citation`];
+    const line = citationParts(ref, now.context?.language).map(p => typeof p === 'string' ? p : p.label).join('');
+    const parts = { 'original link': ref.url, 'notes page': ref.source?.page, publisher: ref.source?.publisher, 'check date': ref.source?.checkedAt };
+    return [...(plain.includes(line) && [ref.url, ref.source?.page].every(u => u && compare.includes(u)) ? [] : [`${id}: the full line is missing from the comparison page`]),
+      ...Object.entries(parts).filter(([, v]) => !v || !text.includes(v)).map(([name]) => `${id}: ${name} missing from the final summary`)];
+  });
+  const said = [/借了|借鉴了|(?<!not )\bborrowed/gi, /没借|未借|没有借|not borrowed/gi].map(re => (text.match(re) ?? []).length);
+  if (said.some(n => n < refs.length)) unseen.push(`the final summary says what was borrowed ${said[0]} time(s) and what was not ${said[1]} time(s) for ${refs.length} reference(s)`);
   add('citation-shown', refs.length > 0 && !unseen.length, unseen);
   return checks;
 }

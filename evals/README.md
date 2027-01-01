@@ -92,9 +92,9 @@ After each turn the runner records a snapshot (the context, a hash of every file
 | `generate:cites-source-and-date` | no direction has a `comparison.reference`, one lacks the publisher, notes page, check date, or borrowed / not borrowed text, or it differs from the public record |
 | `generate:brief-recorded` | no record saved under `.variant-work/` says what was borrowed, what was left out, when the page was checked and why it fits this task (the library's general advice does not count) |
 | `generate:references-differ` | all three directions cite the same reference |
-| `generate:citation-shown` | the source link or the date is missing from `_compare.html` or the final message |
+| `generate:citation-shown` | `_compare.html` lacks the full source line, or the final message lacks the original link, publisher, notes page, date, or a statement of what was and was not borrowed |
 | `edit:no-lookup` | the small edit ran `search`, `get` or `pack` |
-| `edit:edited-only-B` | B has no new revision, or A or C changed |
+| `edit:edited-only-B` | B has no new revision, or the files or record of A or C changed |
 
 The result keeps the cited lines under `measurements.references`. Whether a reference fits, whether the borrowed idea is visible, and whether the text implies a visit to the original still need a person.
 

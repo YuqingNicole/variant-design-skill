@@ -175,8 +175,8 @@ const changed = (before, after, ids) => ids.filter(id => !same(owned(before, id)
 const turnChecks = {
   // A small scoped edit: one new revision of B, nothing else.
   edit: (now, [prev], add) => {
-    const edited = changed(prev, now, ['A', 'C']);
-    add('edited-only-B', changed(prev, now, ['B']).length === 1 && !edited.length && now.context?.variants?.B?.version > prev.context?.variants?.B?.version, [`B v${prev.context?.variants?.B?.version} → v${now.context?.variants?.B?.version}`, ...edited.map(id => `${id} files changed`)]);
+    const edited = ['A', 'C'].filter(id => !same(owned(prev, id), owned(now, id)) || !same(prev.context?.variants?.[id], now.context?.variants?.[id]));
+    add('edited-only-B', changed(prev, now, ['B']).length === 1 && !edited.length && now.context?.variants?.B?.version > prev.context?.variants?.B?.version, [`B v${prev.context?.variants?.B?.version} → v${now.context?.variants?.B?.version}`, ...edited.map(id => `${id} files or record changed`)]);
     add('not-selected', now.context?.selectedVariant == null, now.context?.selectedVariant ? [`selectedVariant is ${now.context.selectedVariant}`] : []);
   },
   generate: (now, _, add) => {

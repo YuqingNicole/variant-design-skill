@@ -8,7 +8,7 @@ New pages start from real references, and every one that was used says where it 
 
 ### Design references
 - Looked up by default: For a new page or new directions, the skill searches the library once for the problem to solve, before writing A, B and C. Each direction uses at most one main reference, and the three do not lean on the same one. Small edits, offline requests, briefs with enough references and locked systems with no open question skip it. If nothing fits, it goes on without one.
-- Sources with a date: The comparison page and the final summary show one line for each direction that used a reference: the original link, the publisher, our notes page, the day we checked it, what was borrowed and what was not. A missing date stays missing, and reading our notes is never described as visiting the original.
+- Sources with a date: The comparison page and the final summary show one line for each direction that used a reference: the original link, what was borrowed and what was not, and, for library references, the publisher, our notes page and the day we checked it. Parts a source does not have are left out, and reading our notes is never described as visiting the original.
 - Checked records: The task brief keeps the source and what was left out next to what was borrowed. The delivery check fails on an incomplete citation and warns when all three directions cite the same reference. Existing projects work without changes. Searches still run on your machine.
 
 ### Website
