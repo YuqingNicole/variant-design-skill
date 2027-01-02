@@ -54,6 +54,9 @@ test('at least three picks come from X when enough qualify, and the owner still 
   const own = week(1, 8), xs = ['Motion', 'Poster', 'Print'].map((tag, i) => post(`x${i}`, at, tag)), ranks = { scores: {}, owner: new Set(own.map(r => r.id)) };
   const ids = front([...own, ...xs], ranks).ids; assert.deepEqual(ids.map(id => id[0]), ['w', 'w', 'w', 'x', 'x', 'x']);
   assert.equal(front([...own, xs[0], { ...xs[1], tag: 'Motion' }], ranks).ids.filter(id => id[0] === 'x').length, 1, 'one tag only once, so only one qualifies');
+  // The owner's strongest works carry the very tags of the X posts: they give way to weaker ones, or no X post would fit.
+  const tags = ['Motion', 'Poster', 'Print', 'Studio', 'Creative', 'Commerce'], six = tags.map((tag, i) => work(`o${i}`, at, tag)), rank = { scores: scored(six.map((r, i) => [r.id, 95 - i])).scores, owner: new Set(six.map(r => r.id)) };
+  const mix = front([...six, ...xs, ...week(1, 8)], rank).ids; assert.equal(mix.filter(id => id[0] === 'x').length, 3); assert.deepEqual(mix.slice(0, 3), ['o3', 'o4', 'o5']);
 });
 test('a long run of one section lets one work of a lower tier in, no more', () => {
   const xs = Array.from({ length: 40 }, (_, i) => post(`x${i}`, at, `Tag ${i}`)), lead = front([...xs, ...week(1, 20)]).lead;

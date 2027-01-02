@@ -42,13 +42,15 @@ export const isX = r => { try { return r.kind === 'social-post' && /^(www\.)?(x|
 export const tierOf = (r, owner = new Set()) => owner.has(r.id) ? 1 : isX(r) ? 2 : 3;
 
 // `list` comes in order. Each place goes to the highest tier with a work that breaks no hard rule (the last hard rule gives way first when
-// nothing is left), and inside that tier to the first work that breaks the fewest soft rules, counted from the last. `want` holds the last
-// places for works it accepts, as long as one fits the hard rules.
+// nothing is left), and inside that tier to the first work that breaks the fewest soft rules, counted from the last. `want` asks for
+// at least so many works of a kind: a work that would leave too few places, tags or authors for them is passed over.
 export function spread(list, size, { tier = () => 0, hard = [], soft = [], want }) {
-  const left = [...list], out = [], fits = (r, rules) => rules.every(ok => ok(r, out));
+  const left = [...list], out = [], fits = (r, rules, at = out) => rules.every(ok => ok(r, at));
+  // How many works `want` accepts a list that starts with `at` can still end with.
+  const reach = at => { const end = [...at]; for (const r of list) if (end.length < size && want.is(r) && !end.includes(r) && fits(r, hard, end)) end.push(r); return end.filter(want.is).length; };
+  const target = want ? Math.min(want.least, reach([])) : 0;
   while (left.length && out.length < size) {
-    let pool = left;
-    if (want && size - out.length <= want.least - out.filter(want.is).length) { const wanted = left.filter(r => want.is(r) && fits(r, hard)); if (wanted.length) pool = wanted; }
+    const safe = target ? left.filter(r => reach([...out, r]) >= target) : left, pool = safe.length ? safe : left;
     let can = []; for (let n = hard.length; !can.length; n--) can = pool.filter(r => fits(r, hard.slice(0, n)));
     const top = Math.min(...can.map(tier)), same = can.filter(r => tier(r) === top); let next; for (let n = soft.length; !next; n--) next = same.find(r => fits(r, soft.slice(0, n)));
     out.push(next); left.splice(left.indexOf(next), 1);
