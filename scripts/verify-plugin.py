@@ -19,7 +19,8 @@ class PackageError(ValueError):
 
 def skill_version(text):
     # Kept here as well as in build-plugin.py: this file verifies a ZIP on its own.
-    match = re.match(r'---\n(?:.*\n)*?metadata:\n(?:  .*\n)*?  version: "([^"\n]+)"\n(?:.*\n)*?---\n', text)
+    head = re.match(r'---\n(.*?\n)---\n', text, re.S)
+    match = head and re.search(r'^metadata:\n(?:  .*\n)*?  version: "([^"\n]+)"$', head[1], re.M)
     return match and match[1]
 
 def safe_name(name):

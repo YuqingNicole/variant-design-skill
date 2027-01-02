@@ -70,6 +70,12 @@ class PackageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Version mismatch'):
                     builder.check_versions(copy)
 
+    def test_skill_version_comes_from_the_frontmatter_only(self):
+        body = '\nmetadata:\n  version: "1.0.0"\n---\n'
+        for module in (builder, verifier):
+            self.assertEqual(module.skill_version('---\nname: x\nmetadata:\n  author: y\n  version: "2.0.0"\n---\n' + body), '2.0.0')
+            self.assertIsNone(module.skill_version('---\nname: x\n---\n' + body))
+
     def test_plugins_connect_the_same_library(self):
         # The Claude plugin reads .mcp.json, Cursor its marketplace entry and Codex agents/openai.yaml: one name, one address.
         root = Path(__file__).resolve().parent.parent

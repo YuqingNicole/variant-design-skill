@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def skill_version(text):
     # The version under `metadata:` in the SKILL.md frontmatter.
-    match = re.match(r'---\n(?:.*\n)*?metadata:\n(?:  .*\n)*?  version: "([^"\n]+)"\n(?:.*\n)*?---\n', text)
+    head = re.match(r'---\n(.*?\n)---\n', text, re.S)
+    match = head and re.search(r'^metadata:\n(?:  .*\n)*?  version: "([^"\n]+)"$', head[1], re.M)
     return match and match[1]
 
 def declared_versions(root=ROOT):
