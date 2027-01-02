@@ -50,7 +50,7 @@
 
 技能打磨按下面的顺序做（2026-11-15 定）。每一条都用同一个 eval 夹具量改前改后的用时、费用和轮次，结果记进 `docs/research/`；基线是 `docs/research/2027-01-01-skill-run-breakdown.md`（bakery，$1.58、34 轮，一半时间在浏览器检查）。启发来自 `docs/research/2026-11-15-impeccable-live-mode.md`。
 
-- [ ] 灵感库参考要先读完再写页面，并记进 `brief.designReferences`：2027-01-02 两次真实运行里，一次在同一条命令里打开笔记又写页面，两次都漏了这条记录（`docs/research/2027-01-01-distinct-axes.md`）。改 `skills/variant-generate/ROUTE.md` 的说法，评分器也加上这两项检查；顺便精简 `inspiration-library.md`，查库的费用近一半花在读它。
+- [ ] 灵感库参考要先读完再写页面：2027-01-02 两次真实运行里，有一次在同一条命令里打开笔记又写页面，存下的参考记录也没有按任务改写（`docs/research/2027-01-01-distinct-axes.md`）。改 `skills/variant-generate/ROUTE.md` 的说法；`evals/reference-lookup.mjs` 加一项“打开笔记早于写页面”，bakery 夹具也用上已有的 `brief-recorded`。顺便精简 `inspiration-library.md`，它是查库费用里最大的一项（约三分之一到 44%）。
 - [ ] 量一次 `next` 省了多少：premium 夹具的一次真实运行里 agent 按它走完了 `prepare`、`apply` 和轻检查（`docs/research/2027-01-01-distinct-axes.md`），但没有改动前的对照，也没跑 `undo` 和 `select`。用同一个多轮夹具跑改动前后各一次，比轮次和读取的 skill 文件数。
 - [ ] 让 `style-budget.mjs` 自己打开页面计数：它现在只给出一段要在页面里执行的表达式，premium 那次运行里 agent 为此手写了一个浏览器脚本，浏览器相关的步骤占了 86% 的时间。可以复用 `variant-check.mjs` 打开 Chrome 的代码。
 - [ ] 真实跑一次技能后半程：用 `harbor-chain` 和 `native-vite` 两个多轮夹具跑 `pick`、设计系统、`apply`、`undo`、接入和回滚，这些步骤最近的案例都没覆盖到。
