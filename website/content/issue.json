@@ -1,5 +1,36 @@
 {
-  "about": "What the home's issue (website/scripts/home-front.mjs, docs/design-system.md 12.38) cannot work out by itself. \"wordmarks\": references whose cover is only a wordmark or logo, chosen by eye; they are never picks. \"notes\": an optional one-line editor's note by issue number, e.g. \"13\": { \"zh\": \"…\", \"en\": \"…\" }, in both languages; an issue without one shows none.",
-  "wordmarks": ["nous-research", "x-jeanxcrj-433387"],
+  "about": "What the home's front (the issue and the 24 works under it: website/scripts/home-front.mjs, docs/design-system.md 12.38) cannot work out by itself. The three lists are ids judged by eye and open to correction by hand; what is on one never stands in front but stays in the library and in the grid further down. \"profiles\": the rubric's PROFILE rule (website/scripts/screening-rubric.mjs), one person introducing themselves; studios stay out of this list. \"productPages\": its PRODUCT_PAGE rule, a page that sells a product in the usual way. \"wordmarks\": the cover is mainly a wordmark, logo or brand name. \"judged\": the day up to which every live site was checked against the lists; a later site with a product tag waits until somebody checks it and moves this date. \"notes\": an optional one-line editor's note by issue number, e.g. \"13\": { \"zh\": \"…\", \"en\": \"…\" }, in both languages; an issue without one shows none.",
+  "judged": "2027-01-01",
+  "profiles": [
+    "gregor-collienne", "harry-atkins", "cathy-dolle", "sylvainmonchoce", "obake-xsrv", "justinschueler",
+    "kevinhipke", "fojcikdominik", "danielvignal", "glebich", "philipphafner", "samthies",
+    "theblackdial", "kaiblamey", "danielyesung", "dapan", "gaspardcourrier", "leslie",
+    "ahm", "ennisz", "kaitamaki", "vivianrosenthal", "office-of-otto", "meysammotazedi",
+    "thismanslife-co", "x-zarazhangrui-667145", "x-guronnimo-085510", "x-designerdaniyel-414535", "x-prekesh-025951", "x-guillaumebth-529282",
+    "x-gaanasrini-859194", "x-emishonowayi-284884", "x-wozu_co-101043", "x-soontiago-287739", "xiaohongshu-6af818f8000000002501cced", "behance-257581863"
+  ],
+  "productPages": [
+    "linear", "raycast", "resend", "cursor", "lovable", "impeccable",
+    "ramp", "cal-com", "rive", "interfere", "orior", "vercel",
+    "supabase", "clerk", "liveblocks", "railway", "warp", "zed",
+    "granola", "clay", "mercury", "family", "craft", "elevenlabs",
+    "fal", "neon", "convex", "planetscale", "bun", "tailwind",
+    "fly", "mistral", "groq", "tally", "kagi", "knock",
+    "diabrowser", "anytype", "mymind", "inngest", "temporal", "speakeasy",
+    "sentry", "hume", "hey", "basecamp", "wise", "arena",
+    "readwise", "wispr", "plastic", "furnitureconnect", "solea-dj", "netcraft",
+    "edgedrop", "ofici", "texthyper", "kite-new", "audienceful", "inge-sofiasalud",
+    "brik", "heygoalkeeper", "tar", "exa", "modal", "nous-research",
+    "rebarbizops", "sybiosme", "aesop", "teenage", "nothing", "rapha",
+    "hay", "oura", "playdate", "analogue", "remarkable", "magicspoon",
+    "olipop", "poppi", "graza", "northeasttomato", "incommonwith", "farmminerals",
+    "linear-changelog", "linear-pricing", "raycast-pricing", "vercel-pricing", "figma-pricing", "attio-pricing",
+    "notion-pricing", "clerk-pricing", "dub-pricing", "neon-pricing", "planetscale-pricing", "posthog-pricing",
+    "stripe-pricing", "supabase-pricing", "workos-pricing"
+  ],
+  "wordmarks": [
+    "nous-research", "x-jeanxcrj-433387", "inge-sofiasalud", "netcraft", "brik", "albumcolors",
+    "niacreative", "ilcapoproduction", "onceagain", "x-_zuji-789256-01", "x-jameygannon-101747-03"
+  ],
   "notes": {}
 }

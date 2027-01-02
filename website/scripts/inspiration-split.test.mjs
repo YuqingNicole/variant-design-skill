@@ -197,6 +197,12 @@ test('a card carries its link, its post or video, the focus line in one language
   }
 });
 
+test('a page of cards carries a post\'s words only where the card draws them: when we have no picture of it', () => {
+  const posts = library.items.filter(r => r.post?.text && library.media[r.id]).slice(0, 2), media = { [posts[0].id]: library.media[posts[0].id] };
+  const source = cardsSource({ items: posts, previews: {}, media }, 'zh'), items = JSON.parse(source.slice(source.indexOf('['), source.indexOf(';export const previews')));
+  assert.deepEqual(items.map(r => r.post), [{ ...posts[0].post, text: '' }, cardOf(posts[1], 'zh').post]);
+});
+
 // Front-end review H3 (2026-12-14): every card shipped its whole focus note (about 420 characters) and an X post its whole text,
 // though the card draws two lines of one and four of the other; that was most of the cards chunk and what pushed the home
 // script to its line. A card is cut to what it draws, so no single reference can grow the home by more than this.
