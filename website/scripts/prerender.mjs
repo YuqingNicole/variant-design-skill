@@ -313,10 +313,10 @@ export function llms(entries, docs, site = defaultSite, references = [], guides 
 
 - Install for Codex: \`${docs.installCommand}\`
 - Install for Claude Code: \`${docs.clone(docs.agents.find(a => a.id === 'claude').path)}\`
-- Or, inside a project: \`npx skills add YuqingNicole/variant-design-skill -a codex\` (or \`-a claude-code\`).
+- Or, inside a project: \`npx skills add YuqingNicole/variant-design-skill -a codex\` (or \`-a claude-code\`, \`-a cursor\`).
 - Requires Git and Node.js 22+. Your agent supplies model access for this local skill. Hosted Pro and Team plans are proposals, not available subscriptions. MIT licensed, with third-party exceptions listed in NOTICE.
 - Editing a direction does not select it: only an explicit \`pick B\` records the final choice. Output goes to \`variant-output/\` in your project.
-- Or, as a Claude Code plugin from this repository's own marketplace: \`claude plugin marketplace add YuqingNicole/variant-design-skill\`, then \`claude plugin install variant-design@variant-design\` (checked with Claude Code 2.1.316). It is not listed in any third-party plugin directory yet.
+- Or, as a Claude Code plugin from this repository's own marketplace: \`claude plugin marketplace add YuqingNicole/variant-design-skill\`, then \`claude plugin install variant-design@variant-design\` (checked with Claude Code 2.1.354). The plugin also connects the library's MCP server. It is not listed in any third-party plugin directory yet.
 
 ## For agents using this skill
 
@@ -378,9 +378,9 @@ For a user-level install, clone into the chosen path:
 ${fresh}
 \`\`\`
 
-For a project-only install, the skills CLI works: \`npx skills add YuqingNicole/variant-design-skill -a codex\` (or \`-a claude-code\`). Tell the user that this CLI reports installs to skills.sh unless \`DISABLE_TELEMETRY=1\` is set, and let them choose.
+For a project-only install, the skills CLI works: \`npx skills add YuqingNicole/variant-design-skill -a codex\` (or \`-a claude-code\`, \`-a cursor\`). Tell the user that this CLI reports installs to skills.sh unless \`DISABLE_TELEMETRY=1\` is set, and let them choose.
 
-Claude Code can also install it as a plugin: \`claude plugin marketplace add YuqingNicole/variant-design-skill\`, then \`claude plugin install variant-design@variant-design\`.
+Claude Code can also install it as a plugin: \`claude plugin marketplace add YuqingNicole/variant-design-skill\`, then \`claude plugin install variant-design@variant-design\`. The plugin also connects a remote MCP server, \`variant-library\` (${site}/api/mcp): free, read-only, and search text sent to it is not stored. Tell the user before you choose this way; they can turn it off in \`/mcp\`.
 
 ## 4. Check it
 
@@ -410,7 +410,7 @@ export function llmsFull(entries, docs, site = defaultSite, references = [], gui
     const x = k => docs.text[k][lang], list = rows => rows.map(r => `- ${r[lang]}`).join('\n'), code = c => '```\n' + c + '\n```';
     const commands = rows => rows.map(([c, t]) => `- \`${typeof c === 'string' ? c : c[lang]}\`: ${t[lang]}`).join('\n');
     return [`# ${lang === 'en' ? 'Install and get started' : '安装与开始使用'}`, `## ${x('before')}`, list(docs.prerequisites), `## ${x('install')}`, x('installIntro'), x('installNote'),
-      ...docs.agents.flatMap(a => [`### ${a.label || (lang === 'en' ? 'Other agents' : '其他 Agent')}`, code(a.id === 'codex' ? docs.installCommand : docs.clone(a.path)), a.note[lang]]),
+      ...docs.agents.flatMap(a => [`### ${a.label || (lang === 'en' ? 'Other agents' : '其他 Agent')}`, code(a.id === 'codex' ? docs.installCommand : docs.clone(a.path)), a.note[lang], ...(a.extra ?? []).flatMap(e => [e.label[lang], code(e.command), ...(e.note ? [e.note[lang]] : [])])]),
       `### ${x('confirm')}`, x('confirmNode'), ...docs.agents.map(a => code(docs.verify(a.path, lang === 'zh'))), x('confirmPrompt'), code(docs.prompts.check[lang]),
       `## ${x('firstProject')}`, x('firstIntro'), code(docs.prompts.first[lang]), `### ${x('outcomes')}`, list(docs.outcomes),
       `## ${x('refine')}`, x('refineIntro'), commands(docs.refine), docs.notes.ownership[lang], `## ${x('deliver')}`, commands(docs.deliver), docs.checks.map(row => `- ${row[0][lang]}: ${row[1][lang]} ${row[2][lang]}`).join('\n'), x('integrate'), code(docs.prompts.integrate[lang]), `### ${x('handoff')}`, list(docs.handoff),
