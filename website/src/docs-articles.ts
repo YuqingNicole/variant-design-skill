@@ -473,7 +473,7 @@ export const docsArticles: Guide[] = [
     slug: 'use-the-reference-library-in-your-agent',
     short: { zh: '在 Agent 里查灵感库', en: 'The library in your agent' }, audience: { zh: '用 Claude Code、Codex 等 Agent 做界面的人', en: 'People who design with Claude Code, Codex or another agent' },
     base: '/docs',
-    publishedAt: '2027-01-01',
+    publishedAt: '2027-01-01', updatedAt: '2027-01-02',
     translations: { en: { status: 'complete', reviewedAt: '2027-01-01' } },
     title: { zh: '在你的 Agent 里查灵感库', en: 'Use the reference library in your agent' },
     metaTitle: { zh: '用 MCP 在 Claude Code、Codex 里查设计参考', en: 'Design references over MCP for Claude Code and Codex' },
@@ -507,7 +507,7 @@ export const docsArticles: Guide[] = [
           ] } },
       { id: 'skill', heading: { zh: '已经装了 Variant Design 技能', en: 'If you have the Variant Design skill' },
         body: [
-          { zh: '不用再连接。技能自带的脚本查的是同一批笔记，排序也相同，而且搜索在你的电脑上完成，搜索词不会发给我们。', en: 'You do not need this. The skill’s own script searches the same notes with the same ranking, and it searches on your computer, so the words are not sent to us.' },
+          { zh: '不用再手动连接。技能自带的脚本查的是同一批笔记，排序也相同，而且搜索在你的电脑上完成，搜索词不会发给我们。用 Claude Code 插件安装时，这个 MCP 会一起接上；Agent 通过它搜索时，搜索词会发到我们的服务器，不保存。不需要就在 /mcp 里关掉 variant-library。', en: 'You do not need to connect it yourself. The skill’s own script searches the same notes with the same ranking, and it searches on your computer, so the words are not sent to us. The Claude Code plugin also connects this MCP server; when your agent searches through it, the words are sent to our server and not stored. If you do not want it, turn variant-library off in /mcp.' },
         ],
         link: { href: '/docs/install', label: { zh: '安装技能', en: 'Install the skill' } } },
       { id: 'limits', heading: { zh: '用之前要知道', en: 'Before you rely on it' },

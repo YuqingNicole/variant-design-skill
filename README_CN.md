@@ -127,7 +127,9 @@ claude plugin marketplace add YuqingNicole/variant-design-skill
 claude plugin install variant-design@variant-design
 ```
 
-插件把完整目录作为一个技能加载，名字是 `variant-design:variant-design`。
+插件把完整目录作为一个技能加载，名字是 `variant-design:variant-design`，同时接上免费的[灵感库 MCP](#用-mcp-查灵感库)，名字是 `variant-library`（已在 Claude Code 2.1.354 上验证）。只要技能、不要这个服务：在 `/mcp` 里关掉 `variant-library`。
+
+Cursor：`.cursor-plugin/marketplace.json` 把同一个技能和服务写成插件。它按 Cursor 公开的格式编写，还没有在 Cursor 里实际安装过。
 
 不装技能、只想查灵感库：添加免费的[远程 MCP](#用-mcp-查灵感库)，地址是 `https://variantdesign.xyz/api/mcp`。
 
@@ -427,6 +429,8 @@ codex mcp add variant-library --url https://variantdesign.xyz/api/mcp
 ```
 
 搜索词会到我们的服务器，不保存。技能自带的脚本在你的电脑上查同一批笔记。
+
+Claude Code 插件会自动接上它。Codex 这边，技能在 `agents/openai.yaml` 里声明了这个服务，Codex 因此知道技能可以用它；如果没有接上，用上面那一行添加。
 
 ## Codex 插件候选版
 

@@ -17,6 +17,11 @@ SKILL_ROOT = 'skills/variant-design/'
 class PackageError(ValueError):
     pass
 
+def skill_version(text):
+    # Kept here as well as in build-plugin.py: this file verifies a ZIP on its own.
+    match = re.match(r'---\n(?:.*\n)*?metadata:\n(?:  .*\n)*?  version: "([^"\n]+)"\n(?:.*\n)*?---\n', text)
+    return match and match[1]
+
 def safe_name(name):
     path = PurePosixPath(name)
     return (name and '\\' not in name and not name.startswith('/') and
@@ -107,6 +112,8 @@ def verify(path):
                 raise PackageError(f'Version mismatch: plugin manifest {manifest["version"]}, skill {version}')
             if not skill.startswith('---\nname: variant-design\n'):
                 raise PackageError('Packaged entrypoint is not the variant-design skill router')
+            if skill_version(skill) != version:
+                raise PackageError(f'Version mismatch: SKILL.md metadata {skill_version(skill)}, skill {version}')
             interface = manifest.get('interface', {})
             if not isinstance(interface, dict):
                 raise PackageError('Plugin interface metadata must be an object')

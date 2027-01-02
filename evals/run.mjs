@@ -29,7 +29,7 @@ const agents = opt('--agent', 'claude,codex').split(',');
 const fixtures = opt('--fixture', fs.readdirSync(path.join(here, 'fixtures')).filter(f => !loadFixture(f).turns).join(',')).split(',');
 const out = path.resolve(opt('--out', path.join(os.tmpdir(), `variant-evals-${new Date().toISOString().replace(/[:.]/g, '-')}`)));
 const timeoutMs = Number(opt('--timeout-min', 25)) * 60_000, jobs = Number(opt('--jobs', 3));
-const shipped = /^(SKILL\.md|VERSION|skills\/|references\/|assets\/|scripts\/(?!.*\.test\.)[^/]+\.mjs$)/;
+const shipped = /^(SKILL\.md|VERSION|skills\/|references\/|assets\/|agents\/|scripts\/(?!.*\.test\.)[^/]+\.mjs$)/;
 // Where each CLI discovers a project-level skill; `npx skills add` uses the same folders.
 const installDir = { claude: '.claude/skills/variant-design', codex: '.agents/skills/variant-design', dsh: '.agents/skills/variant-design' };
 const viaPlugin = opt('--install', 'project') === 'plugin';
@@ -47,7 +47,7 @@ function stageMarketplace() {
   const known = path.join(claudeConfig, 'plugins/known_marketplaces.json');
   if (fs.existsSync(known) && JSON.parse(fs.readFileSync(known, 'utf8'))['variant-design']) { console.error('A "variant-design" marketplace is already added to Claude Code. Remove it (claude plugin marketplace remove variant-design) before an --install plugin run.'); process.exit(2); }
   const root = path.join(out, 'marketplace');
-  copy(tree(f => shipped.test(f) || /^(\.claude-plugin\/marketplace\.json|NOTICE|LICENSE|LICENSES\/)/.test(f)), root);
+  copy(tree(f => shipped.test(f) || /^(\.claude-plugin\/marketplace\.json|\.mcp\.json|NOTICE|LICENSE|LICENSES\/)/.test(f)), root);
   return { root };
 }
 function removePlugin(dir) {

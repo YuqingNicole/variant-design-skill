@@ -7,6 +7,19 @@
 - Website package `0.46.0`: Easier to get around: going back to a list you had scrolled far down returns to the card you left, with the same works loaded. The first Tab on every page skips the header, a search with no result suggests words that work, a section with no match says when another section has one, and the not-found page opens the search directly. On phones, search closes with a button that says Close, and the English header fits one row on 360 px screens.
 - Website package `0.47.0`: Works stay in view: on a desktop the filters open as a column beside the works, so every choice shows at once. On a phone Jump and Feedback sit in the tab bar and no longer cover card text, collections start with two lines of introduction and open the rest in place, and each case shows one large picture. Reference breakdowns and the pricing decision page now use the full width of the screen, and the cases page has no empty sponsor slot. The quick-jump wheel says Official products, as the pages do.
 
+## 1.11.0 — 2027-01-02
+
+Install the Claude Code plugin and the reference library comes connected.
+
+### Installation
+- Library connected on install: The Claude Code plugin now also connects the free reference library server, `variant-library`. The skill still searches on your machine by default. What an agent searches through the server reaches us and is not stored. You can turn the server off in `/mcp`.
+- Codex dependency: The skill tells Codex which library server it can use, with the name and description to show. The skill also works without it.
+- Cursor manifest: The repository describes the same skill and server as a Cursor plugin. It follows the published format and has not been installed in Cursor yet.
+
+### Workflow
+- References before drawing: The first rule of the skill is now to look at real references before a new page or new directions. What is skipped has not changed: small edits, offline requests, briefs with enough references and locked systems with no open question.
+- Routes as a file table: The skill lists each file with when to read it. Every route is kept. The skill also states its license, author and version.
+
 ## 1.10.0 — 2027-01-01
 
 A, B and C each change something different, and say what.

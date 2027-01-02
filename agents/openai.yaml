@@ -1,0 +1,12 @@
+interface:
+  display_name: "Variant Design"
+  short_description: "Compare three design directions in your project"
+  default_prompt: "Use $variant-design to create three design directions for this page and keep the existing brand."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "variant-library"
+      description: "Variant Design reference library: free, read-only, no account"
+      transport: "streamable_http"
+      url: "https://variantdesign.xyz/api/mcp"
