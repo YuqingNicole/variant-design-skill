@@ -77,7 +77,7 @@ export function cardToReference(card, { direction, targets = ['A'], language = '
   };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1])) {
   const args = process.argv.slice(2), option = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
   const source = args.find((a, i) => !a.startsWith('--') && !['--direction', '--targets', '--language'].includes(args[i - 1]));
   if (!source) { console.error('Usage: direction-card.mjs <card-url-or-file> [--direction A|B|C] [--targets A,B] [--language zh|en]'); process.exit(2); }

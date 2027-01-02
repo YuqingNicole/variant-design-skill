@@ -2,6 +2,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -16,15 +17,28 @@ verifier = importlib.util.module_from_spec(verifier_spec)
 verifier_spec.loader.exec_module(verifier)
 
 class PackageTests(unittest.TestCase):
-    def test_only_the_router_is_named_skill_md(self):
+    def test_only_the_router_and_the_research_skill_are_named_skill_md(self):
         # Codex and `npx skills` scan folders recursively, and Claude Code plugins register every
         # skills/<name>/SKILL.md. Sub-workflows are named ROUTE.md so they never load as standalone
-        # skills whose relative paths break outside the router.
+        # skills whose relative paths break outside the router. variant-references is the one exception.
         root = Path(__file__).resolve().parent.parent
-        named = sorted(str(p.relative_to(root)) for folder in ('skills', 'references', 'scripts', 'assets')
+        named = sorted(str(p.relative_to(root)) for folder in ('skills', 'references', 'scripts', 'assets', 'agents')
                        for p in (root/folder).rglob('SKILL.md'))
-        self.assertEqual(named, [])
+        self.assertEqual(named, ['skills/variant-references/SKILL.md'])
         self.assertTrue((root/'SKILL.md').read_text().startswith('---\nname: variant-design\n'))
+
+    def test_the_research_skill_works_when_installed_alone(self):
+        # Only its own folder is installed, so it may not name a file or script of the main skill.
+        folder = Path(__file__).resolve().parent.parent/'skills/variant-references'
+        self.assertEqual(sorted(str(p.relative_to(folder)) for p in folder.rglob('*') if p.is_file() and p.name != '.DS_Store'), ['SKILL.md', 'agents/openai.yaml'])
+        text = (folder/'SKILL.md').read_text()
+        self.assertTrue(text.startswith('---\nname: variant-references\n'))
+        self.assertNotRegex(text, r'skill-root|\.mjs|ROUTE\.md|(?:references|scripts|skills)/[\w-]+')
+        server = (folder.parent.parent/'website/server/mcp.mjs').read_text()
+        tools = re.findall(r"^    add\('(\w+)'", server, re.M)
+        self.assertEqual(len(tools), 4)
+        for tool in tools:
+            self.assertIn(f'`{tool}`', text)
 
     def test_third_party_files_carry_their_notice(self):
         # Apache-2.0 section 4: ship the license, keep the NOTICE attributions, mark each copied file.
@@ -40,11 +54,13 @@ class PackageTests(unittest.TestCase):
         for name in ('NOTICE', 'skills/variant-design/NOTICE', 'skills/variant-design/LICENSES/Apache-2.0.txt'):
             self.assertIn(name, names)
 
-    def test_claude_marketplace_lists_only_the_router(self):
+    def test_claude_marketplace_lists_the_router_and_the_research_skill(self):
         root = Path(__file__).resolve().parent.parent
         marketplace = json.loads((root/'.claude-plugin/marketplace.json').read_text())
-        [entry] = marketplace['plugins']
+        [entry, small] = marketplace['plugins']
         self.assertEqual((marketplace['name'], entry['name'], entry['source'], entry['skills']), ('variant-design', 'variant-design', './', ['./']))
+        self.assertEqual((small['name'], small['source'], small['skills']), ('variant-references', './', ['./skills/variant-references']))
+        # Codex reads only a plugin's skills/ folder: with the skill's own folder as source it installs the server without the skill.
 
     def test_no_plugin_manifest_sits_beside_the_router(self):
         # Codex names a skill after a plugin manifest next to it: $variant-design would become
@@ -57,14 +73,14 @@ class PackageTests(unittest.TestCase):
     def test_every_stated_version_agrees(self):
         # Claude Code pins installs to the marketplace version, so a release that skips a file never reaches users.
         root = Path(__file__).resolve().parent.parent
-        names = ['VERSION', '.claude-plugin/marketplace.json', 'plugin/plugin.json', '.cursor-plugin/marketplace.json', 'SKILL.md']
+        names = ['VERSION', '.claude-plugin/marketplace.json', 'plugin/plugin.json', '.cursor-plugin/marketplace.json', 'SKILL.md', 'skills/variant-references/SKILL.md']
         version = (root/'VERSION').read_text().strip()
         self.assertEqual(builder.declared_versions(root), dict.fromkeys(names, version))
         for changed in names:
             with self.subTest(changed=changed), tempfile.TemporaryDirectory(prefix='variant-versions-') as directory:
                 copy = Path(directory)
                 for name in names:
-                    (copy/name).parent.mkdir(exist_ok=True)
+                    (copy/name).parent.mkdir(parents=True, exist_ok=True)
                     text = (root/name).read_text()
                     (copy/name).write_text(text.replace(version, '0.0.1', 1) if name == changed else text)
                 with self.assertRaisesRegex(ValueError, 'Version mismatch'):
@@ -84,9 +100,10 @@ class PackageTests(unittest.TestCase):
         [cursor] = json.loads((root/'.cursor-plugin/marketplace.json').read_text())['plugins']
         self.assertEqual(cursor['mcpServers'], {'variant-library': {'url': url}})
         self.assertTrue((root/cursor['logo']).is_file())
-        codex = (root/'agents/openai.yaml').read_text()
-        for line in ('type: "mcp"', 'value: "variant-library"', 'transport: "streamable_http"', f'url: "{url}"'):
-            self.assertIn(line, codex)
+        for name in ('agents/openai.yaml', 'skills/variant-references/agents/openai.yaml'):
+            codex = (root/name).read_text()
+            for line in ('type: "mcp"', 'value: "variant-library"', 'transport: "streamable_http"', f'url: "{url}"'):
+                self.assertIn(line, codex)
         self.assertIn('skills/variant-design/agents/openai.yaml', builder.package_files(root))
 
     def test_version_record_matches_the_product_manifests(self):

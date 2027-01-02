@@ -17,6 +17,9 @@ test('bumps stable semver and handles release candidates', () => {
 test('replaces one exact manifest version and rejects drift', () => {
   assert.equal(replaceManifestVersion('{"version": "1.1.0", "other": "1.1.0"}', '1.1.0', '1.1.1', 'manifest'), '{"version": "1.1.1", "other": "1.1.0"}');
   assert.throws(() => replaceManifestVersion('{"version": "1.0.0"}', '1.1.0', '1.1.1', 'manifest'), /exactly one version field/);
+  const two = '[{"version": "1.1.0"}, {"version": "1.1.0"}]';
+  assert.equal(replaceManifestVersion(two, '1.1.0', '1.1.1', 'marketplace', 2), '[{"version": "1.1.1"}, {"version": "1.1.1"}]');
+  assert.throws(() => replaceManifestVersion('[{"version": "1.1.0"}, {"version": "1.0.0"}]', '1.1.0', '1.1.1', 'marketplace', 2), /exactly 2 version fields/);
 });
 
 test('replaces only the version in the SKILL.md frontmatter', () => {
@@ -39,6 +42,6 @@ test('previews a skill version bump from the real repository without writing fil
   const current = fs.readFileSync(new URL('../VERSION', import.meta.url), 'utf8').trim();
   assert.deepEqual(result, {
     product: 'skill', current, next: bumpVersion(current, 'patch'),
-    files: ['VERSION', 'plugin/plugin.json', '.claude-plugin/marketplace.json', '.cursor-plugin/marketplace.json', 'SKILL.md', 'docs/versioning.md'], dryRun: true,
+    files: ['VERSION', 'plugin/plugin.json', '.claude-plugin/marketplace.json', '.cursor-plugin/marketplace.json', 'SKILL.md', 'skills/variant-references/SKILL.md', 'docs/versioning.md'], dryRun: true,
   });
 });

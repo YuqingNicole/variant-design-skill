@@ -1,10 +1,10 @@
 ---
 name: variant-design
-description: Create, vary, review, or extend product interfaces. Use when the user wants three directions or several options for a page, asks to compare versions, wants only one part of a design changed or an edit undone, or needs design references, in words such as "make three directions", "compare the options", "change only the hero", "find references", 做三个方向, 出几版方案, 对比一下, 只改这一块, 撤回上一步, 找参考. Also for design systems, components, existing-site analysis, UX review, presentations, WeChat layouts, brand color, anti-AI copywriting, design decisions and feedback, and Variant Design inspiration links and reference packs. Preserves project context and produces runnable code when requested. Not for code changes that leave the interface as it is.
+description: Create, vary, review, or extend product interfaces. Use when the user wants three directions or several options for a page, asks to compare versions, wants only one part of a design changed or an edit undone, or wants design references or real examples of pages and flows with their sources, in words such as "make three directions", "compare the options", "change only the hero", "find references", "find two real pricing pages", 做三个方向, 出几版方案, 对比一下, 只改这一块, 撤回上一步, 找参考, 找几个真实的例子. Also for design systems, components, existing-site analysis, UX review, presentations, WeChat layouts, brand color, anti-AI copywriting, design decisions and feedback, and Variant Design inspiration links and reference packs. Preserves project context and produces runnable code when requested. Not for code changes that leave the interface as it is.
 license: MIT
 metadata:
   author: Yuqing Nicole
-  version: "1.11.1"
+  version: "1.12.0"
 ---
 
 # Variant Design

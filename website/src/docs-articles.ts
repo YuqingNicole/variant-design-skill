@@ -187,7 +187,7 @@ export const docsArticles: Guide[] = [
     slug: 'frontend-design-in-codex',
     short: { zh: '在 Codex 里使用', en: 'Working in Codex' }, audience: { zh: 'Codex 用户', en: 'Codex users' },
     base: '/docs',
-    publishedAt: '2026-11-14',
+    publishedAt: '2026-11-14', updatedAt: '2027-01-02',
     translations: { en: { status: 'draft' } },
     title: { zh: '在 Codex 里做前端设计：安装技能、比较三个方向、在沙箱里预览', en: 'Frontend design in Codex: install the skill, compare three directions, preview in the sandbox' },
     metaTitle: { zh: '怎么在 Codex 里做前端设计', en: 'How to do frontend design in Codex' },
@@ -200,7 +200,7 @@ export const docsArticles: Guide[] = [
       { id: 'install', heading: { zh: '1. 安装', en: '1. Install' },
         body: [
           { zh: '需要 Git 和 Node.js 22 或以上。把完整仓库克隆到 Codex 的技能目录；如果你自定义了技能目录，换成自己的路径。只想装到一个项目里，可以在项目目录运行 npx skills add YuqingNicole/variant-design-skill -a codex。安装后重新打开 Codex 会话。', en: 'You need Git and Node.js 22 or later. Clone the complete repository into Codex’s skills folder; use your own path if you configured a different one. To install it for one project only, run npx skills add YuqingNicole/variant-design-skill -a codex inside that project. Reopen the Codex session afterwards.' },
-          { zh: 'Codex 应该只列出一个技能：variant-design。2026-10-27 我们发现它会递归扫描目录，把五个子流程也注册成独立技能；之后去掉了子流程文件头部的技能声明，重新探测时只识别出这一个，并加了打包测试守住。', en: 'Codex should list one skill: variant-design. On 2026-10-27 we found that it scans the folder recursively and had registered five sub-routes as skills of their own; we removed their skill headers, a new probe then found only the one, and a package test now guards it.' },
+          { zh: 'Codex 应该列出两个技能：variant-design，以及 1.12.0 起随它一起安装、只负责找参考的 variant-references。2026-10-27 我们发现它会递归扫描目录，把五个子流程也注册成独立技能；之后去掉了子流程文件头部的技能声明，重新探测时只识别出 variant-design，并加了打包测试守住。', en: 'Codex should list two skills: variant-design and, since 1.12.0, variant-references, which comes with it and only finds references. On 2026-10-27 we found that it scans the folder recursively and had registered five sub-routes as skills of their own; we removed their skill headers, a new probe then found only variant-design, and a package test now guards it.' },
         ],
         code: { zh: installCommand, en: installCommand },
         link: { href: `${blob}/docs/research/2026-10-27-skill-distribution.md`, label: { zh: '阅读安装方式的实测记录', en: 'Read the record of the install checks' } } },
@@ -508,6 +508,7 @@ export const docsArticles: Guide[] = [
       { id: 'skill', heading: { zh: '已经装了 Variant Design 技能', en: 'If you have the Variant Design skill' },
         body: [
           { zh: '不用再手动连接。技能自带的脚本查的是同一批笔记，排序也相同，而且搜索在你的电脑上完成，搜索词不会发给我们。用 Claude Code 插件安装时，这个 MCP 会一起接上；Agent 通过它搜索时，搜索词会发到我们的服务器，不保存。不需要就在 /mcp 里关掉 variant-library。', en: 'You do not need to connect it yourself. The skill’s own script searches the same notes with the same ranking, and it searches on your computer, so the words are not sent to us. The Claude Code plugin also connects this MCP server; when your agent searches through it, the words are sent to our server and not stored. If you do not want it, turn variant-library off in /mcp.' },
+          { zh: '只想找参考、不需要生成页面，可以单独安装小技能 variant-references：npx skills add YuqingNicole/variant-design-skill --skill variant-references。它不需要 Node.js，但要先按上面的方法接上这个 MCP。完整技能已经包含它，不用再装一次。', en: 'If you only want references and no generated pages, install the small variant-references skill alone: npx skills add YuqingNicole/variant-design-skill --skill variant-references. It needs no Node.js, but connect this MCP server first, as above. The full skill already includes it, so there is no need to install it again.' },
         ],
         link: { href: '/docs/install', label: { zh: '安装技能', en: 'Install the skill' } } },
       { id: 'limits', heading: { zh: '用之前要知道', en: 'Before you rely on it' },

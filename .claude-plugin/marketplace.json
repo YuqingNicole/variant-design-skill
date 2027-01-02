@@ -10,7 +10,7 @@
       "name": "variant-design",
       "source": "./",
       "description": "Turn one brief into three complete, comparable design directions (A/B/C) inside your project. Edit one region with snapshots and undo, then integrate the chosen direction with a rollback path. Needs Node.js 22 or later.",
-      "version": "1.11.1",
+      "version": "1.12.0",
       "author": {
         "name": "Yuqing Nicole",
         "url": "https://github.com/YuqingNicole"
@@ -28,6 +28,29 @@
       "category": "design",
       "skills": [
         "./"
+      ]
+    },
+    {
+      "name": "variant-references",
+      "source": "./",
+      "description": "Find real design references with the source and the day it was checked. Research only, no Node.js. The variant-design plugin already includes this skill.",
+      "version": "1.12.0",
+      "author": {
+        "name": "Yuqing Nicole",
+        "url": "https://github.com/YuqingNicole"
+      },
+      "homepage": "https://variantdesign.xyz/docs/use-the-reference-library-in-your-agent",
+      "repository": "https://github.com/YuqingNicole/variant-design-skill",
+      "license": "MIT",
+      "keywords": [
+        "design",
+        "references",
+        "inspiration",
+        "research"
+      ],
+      "category": "design",
+      "skills": [
+        "./skills/variant-references"
       ]
     }
   ]

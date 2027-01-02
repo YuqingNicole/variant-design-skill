@@ -25,12 +25,13 @@ export function bumpVersion(current, bump) {
   return `${version.major}.${version.minor}.${version.patch + 1}`;
 }
 
-export function replaceManifestVersion(source, current, next, name) {
+// A marketplace repeats the version once per plugin it lists; every one must be the current version.
+export function replaceManifestVersion(source, current, next, name, count = 1) {
   const escaped = current.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const pattern = new RegExp(`("version"\\s*:\\s*")${escaped}(")`);
   const matches = source.match(new RegExp(pattern.source, 'g')) ?? [];
-  if (matches.length !== 1) throw new Error(`${name} must contain exactly one version field set to ${current}.`);
-  return source.replace(pattern, `$1${next}$2`);
+  if (matches.length !== count) throw new Error(`${name} must contain exactly ${count === 1 ? 'one version field' : `${count} version fields`} set to ${current}.`);
+  return source.replace(new RegExp(pattern.source, 'g'), `$1${next}$2`);
 }
 
 // The version under `metadata:` in the SKILL.md frontmatter.
@@ -45,14 +46,14 @@ export function updateVersionRecord(markdown, product, current, next) {
   const lines = markdown.split('\n');
   const index = lines.findIndex(line => line.startsWith(`- **${label}:`));
   if (index < 0 || !lines[index].includes(`\`${current}\``)) throw new Error(`docs/versioning.md does not record the current ${product} version.`);
-  if (product === 'skill') lines[index] = `- **${label}: \`${next}\`** — the canonical value is \`VERSION\`. The Codex manifest at \`plugin/plugin.json\`, the Claude marketplace entry in \`.claude-plugin/marketplace.json\`, the Cursor marketplace entry in \`.cursor-plugin/marketplace.json\` and \`metadata.version\` in \`SKILL.md\` must match it. See [CHANGELOG.md](../CHANGELOG.md) for this release's notes.`;
+  if (product === 'skill') lines[index] = `- **${label}: \`${next}\`** — the canonical value is \`VERSION\`. The Codex manifest at \`plugin/plugin.json\`, the Claude marketplace entries in \`.claude-plugin/marketplace.json\`, the Cursor marketplace entry in \`.cursor-plugin/marketplace.json\` and \`metadata.version\` in \`SKILL.md\` and \`skills/variant-references/SKILL.md\` must match it. See [CHANGELOG.md](../CHANGELOG.md) for this release's notes.`;
   else lines[index] = `- **${label}: \`${next}\`** — recorded in \`website/package.json\`. This is package metadata, not a separate public release tag.`;
   return lines.join('\n');
 }
 
 const products = {
   skill: {
-    files: ['VERSION', 'plugin/plugin.json', '.claude-plugin/marketplace.json', '.cursor-plugin/marketplace.json', 'SKILL.md'],
+    files: ['VERSION', 'plugin/plugin.json', '.claude-plugin/marketplace.json', '.cursor-plugin/marketplace.json', 'SKILL.md', 'skills/variant-references/SKILL.md'],
     version: 'VERSION',
   },
   website: {
@@ -73,7 +74,7 @@ export async function release(product, bump, { dryRun = false } = {}) {
   const updated = sources.slice();
   if (product === 'skill') {
     updated[versionIndex] = `${next}\n`;
-    for (let i = 1; i < config.files.length; i++) updated[i] = config.files[i] === 'SKILL.md' ? replaceSkillVersion(sources[i], current, next) : replaceManifestVersion(sources[i], current, next, config.files[i]);
+    for (let i = 1; i < config.files.length; i++) updated[i] = config.files[i].endsWith('SKILL.md') ? replaceSkillVersion(sources[i], current, next) : replaceManifestVersion(sources[i], current, next, config.files[i], JSON.parse(sources[i]).plugins?.length ?? 1);
   } else {
     const manifest = JSON.parse(sources[versionIndex]);
     manifest.version = next;

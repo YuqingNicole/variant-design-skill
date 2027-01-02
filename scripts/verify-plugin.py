@@ -60,7 +60,7 @@ def verify(path):
                 by_name[info.filename] = info
 
             required = {'.codex-plugin/plugin.json', 'CONTENTS.sha256',
-                        SKILL_ROOT + 'SKILL.md', SKILL_ROOT + 'VERSION',
+                        SKILL_ROOT + 'SKILL.md', SKILL_ROOT + 'VERSION', SKILL_ROOT + 'skills/variant-references/SKILL.md',
                         SKILL_ROOT + 'LICENSE', SKILL_ROOT + 'NOTICE'}
             missing = sorted(required - by_name.keys())
             if missing:
@@ -103,6 +103,7 @@ def verify(path):
                 manifest = json.loads(archive.read('.codex-plugin/plugin.json'))
                 version = archive.read(SKILL_ROOT + 'VERSION').decode('utf-8').strip()
                 skill = archive.read(SKILL_ROOT + 'SKILL.md').decode('utf-8')
+                references = archive.read(SKILL_ROOT + 'skills/variant-references/SKILL.md').decode('utf-8')
             except (UnicodeDecodeError, json.JSONDecodeError) as error:
                 raise PackageError(f'Invalid plugin metadata: {error}') from error
             if not isinstance(manifest, dict):
@@ -113,8 +114,9 @@ def verify(path):
                 raise PackageError(f'Version mismatch: plugin manifest {manifest["version"]}, skill {version}')
             if not skill.startswith('---\nname: variant-design\n'):
                 raise PackageError('Packaged entrypoint is not the variant-design skill router')
-            if skill_version(skill) != version:
-                raise PackageError(f'Version mismatch: SKILL.md metadata {skill_version(skill)}, skill {version}')
+            for name, text in (('SKILL.md', skill), ('variant-references', references)):
+                if skill_version(text) != version:
+                    raise PackageError(f'Version mismatch: {name} metadata {skill_version(text)}, skill {version}')
             interface = manifest.get('interface', {})
             if not isinstance(interface, dict):
                 raise PackageError('Plugin interface metadata must be an object')

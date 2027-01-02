@@ -150,13 +150,32 @@ claude plugin marketplace add YuqingNicole/variant-design-skill
 claude plugin install variant-design@variant-design
 ```
 
-插件把完整目录作为一个技能加载，名字是 `variant-design:variant-design`，同时接上免费的[灵感库 MCP](#用-mcp-查灵感库)，名字是 `variant-library`（已在 Claude Code 2.1.354 上验证）。只要技能、不要这个服务：在 `/mcp` 里关掉 `variant-library`。
+插件从完整目录里加载两个技能：`variant-design:variant-design` 和较小的 `variant-design:variant-references`，同时接上免费的[灵感库 MCP](#用-mcp-查灵感库)，名字是 `variant-library`（已在 Claude Code 2.1.354 上验证）。只要技能、不要这个服务：在 `/mcp` 里关掉 `variant-library`。
 
 Cursor：`.cursor-plugin/marketplace.json` 把同一个技能和服务写成插件。它按 Cursor 公开的格式编写，还没有在 Cursor 里实际安装过。在那之前，用上面的 `npx skills add`，或者克隆到 `~/.cursor/skills/variant-design`。
 
+### 只装找参考的技能
+
+`variant-references` 只做一件事：找设计参考，并写明出处。它不改文件，也不需要 Node.js。**主技能已经包含它**，只有不想要其他功能时才需要单独安装。用 skills CLI 安装时，还要接上它所查的[灵感库 MCP](#用-mcp-查灵感库)；Claude Code 插件会自动接上：
+
+```bash
+npx skills add YuqingNicole/variant-design-skill --skill variant-references
+```
+
+```bash
+claude plugin marketplace add YuqingNicole/variant-design-skill
+claude plugin install variant-references@variant-design
+```
+
+克隆或完整安装之后，Codex 会列出两个技能。在主技能旁边再装一次小技能，只会让它在列表里出现两次。
+
+**把本仓库作为插件市场添加到 Codex，两个插件选哪个都只会装上小技能和灵感库服务，不会装上主技能**（已在 Codex 0.153.4 和 0.180.0 上验证）。在 Codex 里用主技能，请按上面的方法克隆，或者用 `npx skills add`。
+
+### 其他 Agent 和更新
+
 不装技能、只想查灵感库：添加免费的[远程 MCP](#用-mcp-查灵感库)，地址是 `https://variantdesign.xyz/api/mcp`。
 
-DeepSeek Harness（`dsh`）：克隆到 `~/.agents/skills/variant-design`。dsh 也读取项目里的 `.agents/skills`，所以上面的 `npx skills add` 项目级安装同样可用。两种方式都已在 dsh 0.2.0-rc.2 上验证，技能列表里只出现一个 `variant-design`。
+DeepSeek Harness（`dsh`）：克隆到 `~/.agents/skills/variant-design`。dsh 也读取项目里的 `.agents/skills`，所以上面的 `npx skills add` 项目级安装同样可用。两种方式都已在 dsh 0.2.0-rc.2 上验证，当时技能列表里只有一个 `variant-design`。1.12.0 加入 `variant-references` 之后还没有重新验证，列表里可能会多出它。
 
 ```bash
 git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.agents/skills/variant-design
@@ -455,7 +474,7 @@ codex mcp add variant-library --url https://variantdesign.xyz/api/mcp
 
 搜索词会到我们的服务器，不保存。技能自带的脚本在你的电脑上查同一批笔记。
 
-Claude Code 插件会自动接上它。Codex 这边，技能在 `agents/openai.yaml` 里声明了这个服务，Codex 因此知道技能可以用它；如果没有接上，用上面那一行添加。
+两个 Claude Code 插件都会自动接上它。Codex 这边，两个技能都在 `agents/openai.yaml` 里声明了这个服务，Codex 因此知道它们可以用它；如果没有接上，用上面那一行添加。
 
 ## Codex 插件候选版
 

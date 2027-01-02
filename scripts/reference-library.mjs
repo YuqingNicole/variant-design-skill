@@ -216,7 +216,7 @@ export async function main(args) {
   return resolvePack(data,locale,v.dir);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main(process.argv.slice(2)).then(result => console.log(typeof result === 'string' ? result : JSON.stringify(result,null,2)))
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }
