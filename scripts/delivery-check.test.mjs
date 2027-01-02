@@ -17,11 +17,11 @@ function project(change = () => {}) {
   const state = { schemaVersion: 2, activeVariant: null, selectedVariant: null,
     taskContract: { primaryJob: 'Read the weekly report', data: 'shared/data.ts', requiredFunctions: ['KPIs', 'trend'] },
     recommendation: { variant: 'A', reason: 'Fits the Monday reader; untested.' },
-    designSystem: { confirmed: true, file: 'src/tokens.css', fonts: ['Inter'] }, variants: {} };
+    designSystem: { confirmed: true, file: 'src/tokens.css', fonts: ['Inter'] }, brandLock: '#14213d on #fff, Inter, plain', variants: {} };
   for (const id of ['A', 'B', 'C']) {
     fs.writeFileSync(path.join(out, `Variant${id}.tsx`), `export default function Variant${id}() { return <main className="v${id}">${id}</main>; }\n`);
     fs.writeFileSync(path.join(out, `Variant${id}.css`), `.v${id}{font-family:var(--font-sans);color:#14213d;border-color:#fff}\n`);
-    state.variants[id] = { entry: `Variant${id}.tsx`, files: [`Variant${id}.tsx`, `Variant${id}.css`], tokens: { fonts: ['Inter'], colors: { ink: '#14213d' } }, comparison: comparison(id), version: 1, history: [], undo: [] };
+    state.variants[id] = { entry: `Variant${id}.tsx`, files: [`Variant${id}.tsx`, `Variant${id}.css`], tokens: { fonts: ['Inter'], colors: { ink: '#14213d' } }, comparison: comparison(id), name: `Direction ${id}`, axis: { A: 'hierarchy', B: 'layout', C: 'density' }[id], version: 1, history: [], undo: [] };
   }
   change(state, out);
   fs.writeFileSync(path.join(out, '.variant-context.json'), JSON.stringify(state, null, 2));
@@ -46,6 +46,20 @@ test('each direction states its own position, cost and fit', () => {
   assert.ok(has(run(s => { s.variants.B.comparison.tradeoff = ' '; }).errors, 'Variant B comparison.tradeoff is empty'));
   assert.ok(has(run(s => { s.variants.C.comparison.optimizes = 'position  a'; }).errors, 'A and C have the same comparison.optimizes'));
   assert.ok(has(run(s => { s.taskContract.requiredFunctions = []; }).errors, 'taskContract needs'));
+});
+
+test('each direction declares its own main axis; older records without one only get a warning', () => {
+  assert.ok(has(run(s => { s.variants.C.axis = 'layout'; }).errors, 'B and C both change layout'));
+  assert.ok(has(run(s => { s.variants.C.axis = 'vibe'; }).errors, 'axis "vibe" is not one of'));
+  const old = run(s => { for (const v of Object.values(s.variants)) { delete v.axis; delete v.name; } delete s.brandLock; });
+  assert.deepEqual(old.errors, []);
+  assert.equal(old.warnings.filter(w => /has no (axis|name)/.test(w)).length, 6); assert.ok(has(old.warnings, 'brandLock is empty'));
+});
+
+test('a Chinese conversation gets a Chinese record', () => {
+  const chinese = s => { s.language = 'zh'; s.recommendation.reason = '适合周一看周报的人，未经测试。'; for (const v of Object.values(s.variants)) v.comparison = Object.fromEntries(Object.entries(v.comparison).map(([k, t]) => [k, `说明 ${t}`])); };
+  assert.deepEqual(run(chinese).errors, []);
+  assert.ok(has(run(s => { chinese(s); s.recommendation.reason = 'Fits the Monday reader.'; }).errors, 'recommendation.reason is not in Chinese'));
 });
 
 test('a recommendation is required and never becomes a selection', () => {

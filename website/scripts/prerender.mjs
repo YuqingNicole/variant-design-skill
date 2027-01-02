@@ -72,7 +72,7 @@ export function notFoundPage(template, lang = 'en', body = `<main><h1>${lang ===
 // Pages whose module brings stylesheets the shared bundle leaves out (src/site-styles.ts): the browser loads them with the page's
 // chunk, and the prerendered HTML links them too, so its markup is styled before the script runs. Keys are public routes in either
 // language; values are the module's key in Vite's build manifest.
-export const routeModules = { '/inspiration/': 'src/DetailMedia.tsx', '/about': 'src/PaperLanding.tsx', '/pricing': 'src/pricing.tsx', '/collections': 'src/CollectionsIndex.tsx', '/collections/': 'src/CollectionPage.tsx',
+export const routeModules = { '/inspiration/': 'src/DetailMedia.tsx', '/about': 'src/PaperLanding.tsx', '/pricing': 'src/pricing.tsx', '/submit': 'src/SubmitPage.tsx', '/collections': 'src/CollectionsIndex.tsx', '/collections/': 'src/CollectionPage.tsx',
   '/docs/install': 'src/ContentPages.tsx', '/docs': 'src/GuidesPage.tsx', '/docs/': 'src/GuidesPage.tsx', '/guides': 'src/GuidesPage.tsx', '/guides/': 'src/GuidesPage.tsx' };
 // Prefix entries style a family of detail pages. Their indexes use different modules.
 export const routeModule = route => {

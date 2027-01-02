@@ -3,7 +3,31 @@
 ## Unreleased
 
 ### Website
-- Website package `0.45.0`: Easier to get around: going back to a list you had scrolled far down returns to the card you left, with the same works loaded. The first Tab on every page skips the header, a search with no result suggests words that work, a section with no match says when another section has one, and the not-found page opens the search directly. On phones, search closes with a button that says Close, and the English header fits one row on 360 px screens.
+- Website package `0.45.0`: A weekly issue on the home: the home now opens with an issue number, its dates and six picks from the last three weeks of additions, each with why we picked it. All works follows, led by the strongest and most varied references, and its tabs no longer show counts. The sponsor place moved from the sixth card to after the first batch. The issue updates itself when new references are published. On tablets and at 200% zoom, the introduction keeps its full width and the tabs are no longer cut off.
+- Website package `0.46.0`: Easier to get around: going back to a list you had scrolled far down returns to the card you left, with the same works loaded. The first Tab on every page skips the header, a search with no result suggests words that work, a section with no match says when another section has one, and the not-found page opens the search directly. On phones, search closes with a button that says Close, and the English header fits one row on 360 px screens.
+
+## 1.10.0 — 2027-01-01
+
+A, B and C each change something different, and say what.
+
+### Directions
+- One main change each: Every direction declares the one thing it changes most: hierarchy, layout, type, color, density or structure. The three are different, and the delivery check fails when two are the same.
+- Brand in one sentence: Before generating, the skill writes down the real brand values from your project, and every direction has to fit them.
+- Squint test: The picture of all three directions now has a small blurred copy of each. A direction that looks like another one, or no longer looks like your brand, is redone.
+- Names and language: Each direction has a short name, shown with its main change on the comparison page. In a Chinese conversation, comparisons and the recommendation reason must be written in Chinese. Projects from earlier versions keep working and get a reminder instead of an error.
+
+## 1.9.0 — 2027-01-01
+
+Three directions reach you with less waiting: a light check first, the strict one for the direction you pick.
+
+### Checks
+- Light check first: One command checks that A, B and C open, keep the locked brand and do not scroll sideways on a phone, and puts them side by side in one picture. It uses an installed Chrome, Chromium or Edge, with no port and no dependency.
+- Full check after the pick: The strict quality gate, interactions, keyboard use and reduced motion are checked for the direction you pick or integrate.
+- What has not run: The comparison page lists for each direction which checks passed, failed or have not run. A result belongs to the files it saw, so an edit or undo clears it, and a check that could not run never counts as passed.
+
+### Workflow
+- Next step included: Preparing, applying, undoing and picking now return the next step with real paths and commands, so the agent does not reopen the instructions to find it. These commands print JSON instead of one line of text.
+- Shorter reports: The agent reports the result, what was not checked and the next commands, without retelling the request or the steps.
 
 ## 1.8.0 — 2027-01-01
 
@@ -15,6 +39,7 @@ Search results say where each reference comes from, so an agent can tell them ap
 ### Website
 - Website package `0.43.0`: Fuller public reference data: the files under `/library/v1` that the skill searches now give each work's maker, original address and check date in search results, its reviewed tags as codes, the list of collections, and a link to our own reduced copy of its cover. Covers stay their owners' work: they are there to identify a work, with credit, and not for use in projects. Installed versions of the skill keep working.
 - Website package `0.44.0`: The library in your agent: a free remote MCP server at `https://variantdesign.xyz/api/mcp` lets Claude Code, Codex and other MCP clients search the library, read a note with its source and check date, find works that share tags and open collections. It needs no account and only reads. We count calls per day by tool, language and whether there was a result, and keep no search text; the privacy page says so.
+- Website package `0.44.1`: MCP call counts work: the daily counts of the MCP tools were refused by the database, so none were kept. They are now added as the privacy page describes, still without search text or addresses. The docs page on using the library in your agent is now in English too.
 
 ## 1.7.0 — 2027-01-01
 

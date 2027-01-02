@@ -39,7 +39,7 @@ const steps:Row[]=[
  inquiriesEnabled
   ?{title:{zh:'发起咨询',en:'Send an inquiry'},text:{zh:'填下面的表单，写明品牌、想介绍的产品和希望的时间。也可以在 GitHub 上开一个「赞助咨询」Issue。',en:'Fill in the form below with your brand, the product and the timing you have in mind. You can also open a “Sponsorship inquiry” issue on GitHub.'}}
   :{title:{zh:'发起咨询',en:'Open an inquiry'},text:{zh:'开一个「赞助咨询」Issue，写明品牌、想介绍的产品和希望的时间。',en:'Open a “Sponsorship inquiry” issue with your brand, the product and the timing you have in mind.'}},
- {title:{zh:'我们回复',en:'We reply'},text:{zh:'附上当时的真实访问数据、可用的位置和方式。目前有两个标注位：首页作品流的第六个位置，和案例页第三个案例之后。其他位置在洽谈时一起确定。',en:'With current traffic data and the placements and formats available. There are two labelled slots today: the sixth place in the home feed, and one in the cases grid after the third case. Anything else is agreed as part of the conversation.'}},
+ {title:{zh:'我们回复',en:'We reply'},text:{zh:'附上当时的真实访问数据、可用的位置和方式。目前有两个标注位：首页「全部作品」的第 27 个位置（第一批作品之后），和案例页第三个案例之后。其他位置在洽谈时一起确定。',en:'With current traffic data and the placements and formats available. There are two labelled slots today: the 27th place in All works on the home page, after the first batch, and one in the cases grid after the third case. Anything else is agreed as part of the conversation.'}},
 ];
 function Rows({rows,language,className,ordered}:{rows:Row[];language:Language;className?:string;ordered?:boolean}){
  const items=rows.map(r=><li key={r.title.en}><strong>{t(r.title,language)}</strong><p>{t(r.text,language)}{r.code&&<> <code>{r.code}</code>{t(copyText.msg,language)}</>}</p></li>);

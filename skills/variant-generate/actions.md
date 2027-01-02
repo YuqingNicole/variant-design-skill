@@ -223,9 +223,9 @@ Combine two variations into one. Accepts forms like "Mix A + B" or "A's layout +
 ## After every action
 
 1. Prepare a new candidate, edit it, and apply it with the history helper (`references/workflow/history.md`). The helper snapshots before replacing files. An edit sets `activeVariant`, never `selectedVariant`; `undo B` leaves A, C and any selection alone.
-2. **Rebuild and reopen the preview** (`references/workflow/preview.md`), then rerun `quality-gate.mjs` and `delivery-check.mjs` on the changed direction.
+2. **Refresh and check** with the command in the `next` of `apply`: the light check of the changed direction, which also rebuilds the comparison. Once the direction is picked, run the full check instead.
 3. **Show a 2-3 line diff summary** in the terminal — what changed, not the full code
-4. Offer the grouped action menu again — the loop never ends until the user moves on
+4. Name at most three next commands that fit this result; do not repeat the whole menu
 5. If the user has iterated 3+ times on the same direction, proactively suggest: "Want to branch? I can apply this to one of the other variations."
 6. **At iteration 2:** Ask a direction-check — *"Still feeling this direction, or want to pivot?"*
 7. **At iteration 4:** Show a change summary — *"Over 4 rounds: [list key changes]. Want to keep refining or export?"*

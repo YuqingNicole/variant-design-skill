@@ -131,10 +131,10 @@ test('the comparison page, cite and the delivery check share one record',async t
   const project=fs.mkdtempSync(path.join(os.tmpdir(),'vd-cite-')), root=path.join(project,'variant-output');
   t.after(()=>fs.rmSync(project,{recursive:true,force:true}));
   fs.mkdirSync(root);
-  const state={schemaVersion:2,language:'zh',taskContract:{primaryJob:'Choose',data:'plans',requiredFunctions:['compare']},recommendation:{variant:'A',reason:'Fits'},variants:{}};
+  const state={schemaVersion:2,language:'zh',taskContract:{primaryJob:'Choose',data:'plans',requiredFunctions:['compare']},recommendation:{variant:'A',reason:'更合适'},variants:{}};
   for (const id of ['A','B','C']) {
     fs.writeFileSync(path.join(root,id+'.html'),`<h1>${id}</h1>`);
-    state.variants[id]={entry:id+'.html',files:[id+'.html'],version:1,comparison:{optimizes:'o'+id,tradeoff:'t'+id,bestFor:'b'+id}};
+    state.variants[id]={entry:id+'.html',files:[id+'.html'],version:1,comparison:{optimizes:'优化'+id,tradeoff:'代价'+id,bestFor:'适合'+id}};
   }
   const save=()=>fs.writeFileSync(path.join(root,'.variant-context.json'),JSON.stringify(state));
   save();

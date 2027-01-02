@@ -17,22 +17,100 @@ test.beforeAll(async()=>{const dir=fixtureDir;fs.rmSync(dir,{recursive:true,forc
 });
 test.afterAll(async()=>{await server?.close();fs.rmSync(fixtureDir,{recursive:true,force:true})});
 test.beforeEach(async({page})=>{await page.route(/^https:\/\//,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.request().resourceType()==='media'?r.fulfill({contentType:'video/webm',path:new URL('./fixtures/inspiration-motion.webm',import.meta.url).pathname}):r.abort());});
-async function fill(page,language='zh',kind='image'){const values={title:'My own artwork',url:'https://work.example/project','media.url':'https://media.example/'+kind,'media.alt':'A self-generated test composition','credit.name':'Test artist','credit.url':'https://artist.example/','permission.grantor':'Test artist','permission.date':'2026-11-04','permission.authority':'I created this regression fixture.'};await page.goto(language==='en'?'/submit':'/zh/submit');await expect(page.locator('button[type=submit]')).toBeEnabled();if(kind==='video')await page.locator('[name="media.kind"]').selectOption('video');for(const [name,value] of Object.entries(values))await page.locator(`[name="${name}"]`).fill(value);if(kind==='video')await page.locator('[name="media.poster"]').fill('https://media.example/poster.png');await page.locator('[name="permission.display"]').check();}
+// The form on /submit asks one question at a time. The question that is leaving is a copy outside the form, so everything here is scoped to the form.
+const values=kind=>({url:'https://work.example/project',title:'My own artwork',category:kind==='video'?'practice':'landing','media.url':'https://media.example/'+kind,'media.kind':kind,...(kind==='video'?{'media.poster':'https://media.example/poster.png'}:{}),'media.alt':'A self-generated test composition',notes:'','credit.name':'Test artist','credit.url':'https://artist.example/','permission.grantor':'Test artist','permission.authority':'I created this regression fixture.','permission.date':'2026-11-04','permission.withdrawal':null,'permission.display':true});
+const at=(page,step)=>expect(page.locator('.sf')).toHaveAttribute('data-step',step);
+const go=page=>page.locator('.sf form .sf-actions .sf-go').click();
+const field=(page,name)=>page.locator(`.sf form [name="${name}"]`);
+async function open(page,language='zh'){await page.goto(language==='en'?'/submit':'/zh/submit');await expect(page.locator('.sf-go')).toBeEnabled()}
+async function reply(page,name,value){await at(page,name);if(value===true)await field(page,name).check();else if(name==='category'||name==='media.kind'){await page.locator(`.sf form .sf-choice:has([value="${value}"])`).click();return}else if(value!==null)await field(page,name).fill(value);await go(page)}
+async function fill(page,language='zh',kind='image',until='review'){await open(page,language);await go(page);for(const [name,value] of Object.entries(values(kind))){if(name===until)return;await reply(page,name,value)}await at(page,'review')}
+const stored=page=>page.evaluate(()=>localStorage.getItem('variant-submission-draft'));
 
-test('authors prepare bilingual image/video drafts locally, recover clipboard failure and download the JSON',async({page})=>{
- const writes=[];page.on('request',r=>{if(!['GET','HEAD'].includes(r.method()))writes.push(r.url())});await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))}}));
- for(const language of ['zh','en'])for(const kind of ['image','video']){await fill(page,language,kind);await page.locator('button[type=submit]').click();const body=page.locator('#submission-body');await expect(body).toHaveValue(/- \[x\] I can permit/);await expect(body).toHaveValue(/not a real grant|regression fixture/);await expect(body).toHaveValue(new RegExp(kind==='video'?'Video / 视频':'Image / 图片'));await expect(page.locator('.submission-draft')).toBeFocused();
-  const buttons=page.locator('.submission-draft button');await buttons.nth(0).click();await expect(page.locator('.submission-draft [role=status]')).toContainText(language==='zh'?'手动':'manually');
-  const saved=page.waitForEvent('download');await buttons.nth(1).click();const file=await saved;expect(file.suggestedFilename()).toBe('variant-submission.json');const json=JSON.parse(fs.readFileSync(await file.path(),'utf8'));expect(json.permission.display).toBe(true);expect(json.media.kind).toBe(kind);expect(json.credit.name).toBe('Test artist');
-  await expect(page.locator('.submission-draft a')).toHaveAttribute('href',/github\.com\/YuqingNicole\/variant-design-skill\/issues\/new\?template=submission.md/);await buttons.nth(2).click();await expect(page.locator('.submission-media')).toBeVisible();
+test('authors answer one question at a time in both languages, recover from a clipboard failure and download the JSON; nothing is sent',async({page,context})=>{
+ test.setTimeout(90000);
+ const writes=[];page.on('request',r=>{if(!['GET','HEAD'].includes(r.method()))writes.push(r.url())});await context.route(/^https:\/\/github\.com\//,r=>r.fulfill({contentType:'text/html',body:'stub'}));await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))}}));
+ for(const [language,kind] of [['zh','image'],['zh','video'],['en','image'],['en','video']]){await fill(page,language,kind);await expect(page.locator('.sf form h2')).toBeFocused();
+  await expect(page.locator('.sf dl>div')).toHaveCount(kind==='video'?15:14);await expect(page.locator('.sf')).toContainText(language==='zh'?'我有权授权以上媒体在本站作品流和详情页展示，并可以随时撤回。':'I have the right to permit these media on this site’s feed and detail pages, and can withdraw permission at any time.');
+  await page.getByRole('button',{name:language==='zh'?'预览媒体':'Preview media'}).click();await expect(page.locator('.sf-media')).toBeVisible();
+  const saved=page.waitForEvent('download');await page.getByRole('button',{name:language==='zh'?'下载草稿文件':'Download draft file'}).click();const file=await saved;expect(file.suggestedFilename()).toBe('variant-submission.json');const json=JSON.parse(fs.readFileSync(await file.path(),'utf8'));expect(model.submissionErrors(json)).toEqual([]);expect(json.permission.display).toBe(true);expect(json.media.kind).toBe(kind);expect(json.language).toBe(language);expect(json.permission.withdrawal).toContain(language==='zh'?'撤下请求':'takedown request');
+  await go(page);const body=page.locator('#sf-body');await expect(body).toBeFocused();await expect(page.getByRole('alert')).toContainText(language==='zh'?'没让我们复制':'did not let us copy');await expect(body).toHaveValue(/- \[x\] I can permit/);await expect(body).toHaveValue(/regression fixture/);await expect(body).toHaveValue(new RegExp(kind==='video'?'Video / 视频':'Image / 图片'));
+  // Nothing is forgotten until the author goes to GitHub.
+  expect(await stored(page)).toContain('My own artwork');const link=page.locator('.sf form a.sf-go');await expect(link).toHaveAttribute('href',/github\.com\/YuqingNicole\/variant-design-skill\/issues\/new\?template=submission.md&title=/);const tab=context.waitForEvent('page');await link.click();await (await tab).close();
+  await at(page,'done');await expect(page.locator('.sf form h2')).toContainText(language==='zh'?'谢谢你的作品':'Thank you');expect(await stored(page)).toBeNull();
  }
  expect(writes).toEqual([]);
 });
 
-test('invalid consent, insecure URLs and missing video posters cannot become a draft; edits invalidate old drafts',async({page})=>{
- await fill(page,'zh','video');await page.locator('[name="permission.display"]').uncheck();await page.locator('[name="media.url"]').fill('http://media.example/video');await page.locator('[name="media.poster"]').fill('');await page.locator('button[type=submit]').click();await expect(page.getByRole('alert')).toContainText('展示授权');await expect(page.getByRole('alert')).toContainText('HTTPS');await expect(page.locator('#submission-errors')).toBeFocused();await expect(page.locator('.submission-draft')).toHaveCount(0);
- await page.locator('[name="permission.display"]').check();await page.locator('[name="media.url"]').fill('https://media.example/video');await page.locator('[name="media.poster"]').fill('https://media.example/poster.png');await page.locator('button[type=submit]').click();await expect(page.locator('.submission-draft')).toBeVisible();await page.locator('[name="title"]').fill('Changed');await expect(page.locator('.submission-draft')).toHaveCount(0);
- for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
+test('sending copies the text, opens the GitHub editor and ends on what happens next; the answers are gone after a reload',async({page,context})=>{
+ await context.route(/^https:\/\/github\.com\//,r=>r.fulfill({contentType:'text/html',body:'stub'}));await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.copied=t}}}));
+ await fill(page,'en');const tab=context.waitForEvent('page');await page.keyboard.press('ControlOrMeta+Enter');const github=await tab;await github.waitForURL(/^https:/);expect(github.url()).toContain('/YuqingNicole/variant-design-skill/issues/new?template=submission.md');await github.close();
+ await at(page,'done');await expect(page.locator('.sf-then li')).toHaveCount(3);await expect(page.locator('.sf form h2')).toBeFocused();expect(await page.evaluate(()=>window.copied)).toContain('My own artwork');
+ await page.reload();await expect(page.locator('.sf-go')).toBeEnabled();await at(page,'welcome');await expect(page.locator('.sf-go')).toHaveText('Start');
+});
+
+test('the whole form works by keyboard: Enter goes on, letters and numbers choose, ↑ and Shift+Tab go back, ⌘Enter leaves a text area',async({page})=>{
+ await open(page,'en');const key=k=>page.keyboard.press(k),type=t=>page.keyboard.type(t);
+ await key('Enter');await at(page,'url');await expect(field(page,'url')).toBeFocused();await expect(page.getByLabel('First, paste the link to your work')).toBeFocused();
+ await type('x.com/someone/status/1');await key('Enter');await at(page,'title');await key('ArrowUp');await at(page,'url');await expect(field(page,'url')).toHaveValue('https://x.com/someone/status/1');await key('Enter');
+ await type('Lantern');await key('Enter');await at(page,'category');await expect(page.locator('.sf form input[value=landing]')).toBeFocused();
+ // Arrows move between the options without leaving; the first one's ↑ goes back.
+ await key('ArrowDown');await expect(page.locator('.sf form input[value=product]')).toBeChecked();await at(page,'category');await key('d');await at(page,'media.url');await key('Shift+Tab');await at(page,'category');await expect(page.locator('.sf form input[value=practice]')).toBeChecked();await key('2');await at(page,'media.url');
+ await type('https://media.example/clip');await key('Enter');await at(page,'media.kind');await key('ArrowUp');await at(page,'media.url');await type('.mp4');await key('Enter');await at(page,'media.poster');await type('https://media.example/p.png');await key('Enter');
+ await at(page,'media.alt');await type('One');await key('Enter');await type('Two');await expect(field(page,'media.alt')).toHaveValue('One\nTwo');await key('ControlOrMeta+Enter');await at(page,'notes');await expect(page.locator('.sf form .sf-go')).toHaveText('Skip');await key('ControlOrMeta+Enter');
+ // The pasted post names its author, so the credit and the grantor are suggestions to confirm.
+ await expect(field(page,'credit.name')).toHaveValue('@someone');await expect(page.locator('.sf form')).toContainText('Filled in from an earlier answer');await key('Enter');await expect(field(page,'credit.url')).toHaveValue('https://x.com/someone');await key('Enter');await expect(field(page,'permission.grantor')).toHaveValue('@someone');await key('Enter');
+ await type('I made it.');await key('ControlOrMeta+Enter');await at(page,'permission.date');await page.locator('.sf-today').focus();await key('Enter');await expect(field(page,'permission.date')).toHaveValue(/^\d{4}-\d{2}-\d{2}$/);await expect(field(page,'permission.date')).toBeFocused();await key('Enter');
+ await at(page,'permission.withdrawal');await key('ControlOrMeta+Enter');await at(page,'permission.display');await key('Enter');await expect(page.getByRole('alert')).toBeVisible();await at(page,'permission.display');await key('Space');await key('Enter');await at(page,'review');
+ // Plain Enter does not send from the review.
+ await key('Enter');await at(page,'review');
+});
+
+test('an answer that will not do is explained beside its field, and never passes; consent stays off by itself',async({page})=>{
+ await open(page,'zh');await go(page);await go(page);await at(page,'url');const url=field(page,'url');await expect(page.getByRole('alert')).toContainText('https://');await expect(url).toBeFocused();await expect(url).toHaveAttribute('aria-invalid','true');await expect(url).toHaveAttribute('aria-describedby',/sf-error/);
+ for(const bad of ['http://work.example/a','https://name:password@work.example/','not a link']){await url.fill(bad);await expect(page.getByRole('alert')).toBeVisible();await go(page);await expect(page.getByRole('alert')).toBeVisible();await at(page,'url')}
+ // It goes as soon as the answer will do, before Continue; no message shows a field's internal name.
+ await url.fill('https://work.example/a');await expect(page.getByRole('alert')).toHaveCount(0);await expect(url).not.toHaveAttribute('aria-invalid','true');await go(page);await at(page,'title');await page.evaluate(()=>localStorage.clear());
+ await fill(page,'zh','video','permission.display');await at(page,'permission.display');await expect(field(page,'permission.display')).not.toBeChecked();await go(page);await expect(page.getByRole('alert')).toBeVisible();await expect(page.locator('.sf')).not.toContainText(/permission\.|credit\.|media\./);await field(page,'permission.display').check();await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
+test('a change from the review comes straight back, asks only what it opened, and a reload or a language switch keeps the answers',async({page})=>{
+ await fill(page,'zh');const change=name=>page.getByRole('button',{name:'修改：'+name}).click();
+ await change('作品名称');await expect(field(page,'title')).toBeFocused();await field(page,'title').fill('Changed');await go(page);await at(page,'review');await expect(page.locator('.sf dl')).toContainText(['Changed',/./]);
+ await change('媒体类型');await page.locator('.sf form .sf-choice').nth(1).click();await at(page,'media.poster');await page.reload();await at(page,'media.poster');await field(page,'media.poster').fill('https://media.example/p.png');
+ await page.locator('.site-language').click();await expect(page).toHaveURL(/\/submit$/);await at(page,'media.poster');await expect(field(page,'media.poster')).toHaveValue('https://media.example/p.png');
+ await go(page);await at(page,'review');await expect(page.locator('.sf dl').last()).toContainText('I have the right to permit');
+ await page.getByRole('button',{name:'Clear and start over'}).click();await at(page,'welcome');expect(await stored(page)).toBeNull();
+});
+
+test('on a phone every question and its button fit above the keyboard, with targets a thumb can hit',async({browser})=>{
+ test.setTimeout(60000);const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),page=await context.newPage();await page.route(/^https:\/\//,r=>r.abort());
+ await open(page,'en');await page.locator('.sf-go').tap();
+ for(const [name,value] of Object.entries(values('video'))){await at(page,name);
+  // What is left of a 390×844 phone once its keyboard is up.
+  await page.setViewportSize({width:390,height:470});const typed=!['category','media.kind','permission.display'].includes(name);
+  if(typed){await expect(field(page,name)).toBeFocused();await expect.poll(()=>page.evaluate(n=>{const low=Math.min(innerHeight,document.querySelector('.site-tabbar').getBoundingClientRect().top),box=s=>document.querySelector(s).getBoundingClientRect(),f=box(`.sf form [name="${n}"]`),b=box('.sf form .sf-go');return f.top>=0&&f.bottom<=low&&b.bottom<=low},name),name).toBe(true)}
+  const small=await page.locator('.sf form :is(button,.sf-choice,.sf-input)').evaluateAll(a=>a.map(e=>e.getBoundingClientRect().height).filter(h=>h<44));expect(small,name).toEqual([]);
+  await page.setViewportSize({width:390,height:844});
+  if(name==='category'||name==='media.kind')await page.locator(`.sf form .sf-choice:has([value="${value}"])`).tap();else{if(value===true)await field(page,name).tap();else if(value!==null)await field(page,name).fill(value);await page.locator('.sf form .sf-actions .sf-go').tap()}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name).toBe(true);
+ }
+ await at(page,'review');await context.close();
+});
+
+test('what is filled in for the author shows whole on a phone, with and without field-sizing',async({browser})=>{
+ test.setTimeout(90000);
+ for(const sized of [true,false])for(const language of ['zh','en']){const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),page=await context.newPage();await page.route(/^https:\/\//,r=>r.abort());
+  if(!sized)await page.addInitScript(()=>{const real=CSS.supports.bind(CSS);CSS.supports=(...a)=>a[0]!=='field-sizing'&&real(...a);addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='textarea{field-sizing:fixed!important}';document.head.append(s)})});
+  const whole=async name=>{await at(page,name);expect(await field(page,name).evaluate(e=>[e.scrollHeight-e.clientHeight,e.scrollWidth-e.clientWidth].map(n=>n<=1)),`${name} ${language} ${sized}`).toEqual([true,true])};
+  await open(page,language);await go(page);for(const [name,value] of Object.entries({...values('image'),url:'https://www.threads.net/@a_rather_long_account_name_30/post/1'})){
+   if(['credit.name','credit.url','permission.grantor','permission.withdrawal'].includes(name)){await whole(name);await go(page)}else await reply(page,name,value)}
+  await at(page,'review');await context.close()}
+});
+
+test('with reduced motion a question is simply replaced, and the submission script loads on no other page',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await open(page,'en');await go(page);await at(page,'url');await expect(page.locator('.sf-screen')).toHaveCount(1);expect(await page.locator('.sf-screen').evaluate(e=>e.getAnimations().length)).toBe(0);
+ for(const url of ['/','/zh','/skills']){const files=[],seen=r=>files.push(new URL(r.url()).pathname);page.on('request',seen);await page.goto(url);await expect(page.locator('nav.site-tabbar')).toBeAttached();page.off('request',seen);expect(files.filter(f=>/Submi|submi/.test(f)),url).toEqual([])}
 });
 
 test('reviewed image/video media render with distinct permission, credit, scoped briefs and draft-language filtering',async({page})=>{

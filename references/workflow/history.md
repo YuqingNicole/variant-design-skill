@@ -1,8 +1,10 @@
 # History: edits, undo and selection
 
-Read this before any edit to an existing direction (a variation action, a zone edit, a fix after review), and for `undo B`, `pick B` or `recover`. After a successful `select`, derive the design system from the picked direction: `skills/variant-design-system/ROUTE.md` → Step 1b. Editing is not selecting: apply and undo set `activeVariant`; only the user's explicit pick runs `select` and sets `selectedVariant`.
+Read this before any edit to an existing direction (a variation action, a zone edit, a fix after review), and for `undo B`, `pick B` or `recover`. After a successful `select`, run the full check it names, then derive the design system from the picked direction: `skills/variant-design-system/ROUTE.md` → Step 1b. Editing is not selecting: apply and undo set `activeVariant`; only the user's explicit pick runs `select` and sets `selectedVariant`.
 
 ## Prepare, apply, undo, select
+
+`prepare`, `apply`, `undo` and `select` print JSON. Its `next` names the next step with this project's real paths: the candidate files to edit, the change file to write, the command to run. Follow it instead of assembling commands from the examples below; they explain the rules and the cases `next` does not cover.
 
 After a system edit, rerun `ds-check.mjs` on the generated file and any extensions, with `--brand <file>` for an existing brand lock. Missing or unresolvable contrast pairs remain unverified; component tokens must alias semantic tokens, not primitives or other components. Regenerate the DTCG file in its existing format after `ds confirm` or `ds edit`. These read-only checks do not select, apply or undo a direction.
 
@@ -66,7 +68,7 @@ Checker implementation changes also stale existing observations. A shared online
 
 After shared imports/resources, compiler inputs or reviewed dependency-resolution facts change, rerun artifact verification; an owned file's unchanged bytes do not keep its old observations current. Integration preparation reads that closure again. This does not replace the history helper's own immediate candidate/undo baselines or change selection.
 
-Before a scoped edit, record representative non-target behavior with the browser plan in `references/workflow/artifact-verification.md`, then rerun the same assertions after applying. Byte preservation alone does not prove rendered behavior. Retain pre-edit project-check failures so delivery can distinguish identical prior diagnostics from new or changed errors.
+Before a scoped edit of a picked direction, record representative non-target behavior with the browser plan in `references/workflow/artifact-verification.md`, then rerun the same assertions after applying. Byte preservation alone does not prove rendered behavior. Retain pre-edit project-check failures so delivery can distinguish identical prior diagnostics from new or changed errors.
 
 Project integration uses the same `.variant-lock` and a separate prepared source/target baseline. See `skills/shared/export.md` before generating integration files. Candidate preparation for edits does not replace integration preparation.
 
@@ -82,7 +84,7 @@ For explicit `apply ds B`, prepare a new candidate as above, align its code and 
 
 Candidate baselines now cover every design-system extension and any binding. Artifact verification also fingerprints these automatically; prior reports become stale on their changes and must be rerun. Integration preparation binds extension content and the variant binding too; old plans missing this coverage are rejected and must be prepared again. A legacy baseline without extension coverage is refused explicitly; keep it for comparison and prepare a new one. System changes invalidate pending/applied bindings until the current system is explicitly approved and registered again. A pending generated source is reported as not yet adopted; it is not certified against the future font/color set. Legacy contexts without a binding retain strict checks.
 
-Before a scoped edit, derive/record a runtime baseline with `references/workflow/runtime-plans.md` when tools are available. The edit/undo stales the old bundle; after semantic review seal a new comparison against the original measured actions/expectations. Do not rewrite a baseline to match the new output. Preserve plan bundles and report input hashes; they neither authorize selection nor replace content snapshots.
+Before a scoped edit of a picked direction, derive/record a runtime baseline with `references/workflow/runtime-plans.md` when tools are available. The edit/undo stales the old bundle; after semantic review seal a new comparison against the original measured actions/expectations. Do not rewrite a baseline to match the new output. Preserve plan bundles and report input hashes; they neither authorize selection nor replace content snapshots.
 
 When reporting failed project checks, preserve actual structured diagnostics and compare them individually using `references/workflow/artifact-verification.md`. Keep original logs and old/new classifications; an observed-before failure still fails and never establishes delivery acceptance.
 

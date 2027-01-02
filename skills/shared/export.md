@@ -25,6 +25,8 @@ When the user says "export to [framework]" or `react [A/B/C]`, transform the cho
 
 ## Integrate into the project
 
+First run `node <skill-root>/scripts/variant-check.mjs full variant-output B` if the comparison page still lists the strict quality gate as not checked for this direction, and fix confirmed findings through the history helper.
+
 Before generating integration files, list the intended project-relative targets in `.variant-work/targets.json` (a JSON array, for example `["src/App.tsx", "src/variant.css"]`). Prepare a new plan to capture the current source revision, owned-file hashes, brand constraints, every registered system extension, any adoption binding and target hashes. Then write every final project file into staging with matching paths, such as `.variant-work/integrate-B/src/App.tsx`. Use the bundled helper:
 
 ```bash

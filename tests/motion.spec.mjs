@@ -7,8 +7,9 @@ test('one line under the filter tabs travels to the chosen tab', async ({ page }
   const at = () => page.locator('.insp-types').evaluate(row => { const chosen = row.querySelector('[aria-pressed=true]'); return [parseFloat(getComputedStyle(row, '::after').left), chosen.offsetLeft]; });
   const [from] = await at(), tab = page.locator('.insp-types button').nth(2);
   // Hold the transition half way: the line is then between the two tabs, not on either.
-  await tab.click(); await expect(tab).toHaveAttribute('aria-pressed', 'true');
-  const middle = await page.evaluate(() => { const move = document.getAnimations().find(a => a.transitionProperty === 'left' && a.effect.pseudoElement === '::after'); if (!move) return null; move.pause(); move.currentTime = 60; const left = parseFloat(getComputedStyle(document.querySelector('.insp-types'), '::after').left); move.finish(); return left; });
+  // Click and hold in one step inside the page: on a slow machine the transition can end before a second call arrives.
+  const middle = await tab.evaluate(async button => { button.click(); let move; for (let frame = 0; frame < 30 && !move; frame++) { move = document.getAnimations().find(a => a.transitionProperty === 'left' && a.effect.pseudoElement === '::after'); if (!move) await new Promise(requestAnimationFrame); } if (!move) return null; move.pause(); move.currentTime = 60; const left = parseFloat(getComputedStyle(document.querySelector('.insp-types'), '::after').left); move.finish(); return left; });
+  await expect(tab).toHaveAttribute('aria-pressed', 'true');
   const [to, chosen] = await at(); expect(Math.abs(to - chosen)).toBeLessThan(1.5); expect(to).toBeGreaterThan(from);
   expect(middle).toBeGreaterThan(from); expect(middle).toBeLessThan(to);
 });

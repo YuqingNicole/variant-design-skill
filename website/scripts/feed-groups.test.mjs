@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { importTs } from './ts-module.mjs';
-import { cardLocales, cardOf, cardsSource, libraryOptions, readLibrary, splitReferences } from './inspiration-split.mjs';
+import { cardLocales, cardOf, cardsSource, homeWorks, libraryOptions, readLibrary, splitReferences } from './inspiration-split.mjs';
 
 const load = name => importTs(new URL(`../src/${name}`, import.meta.url).pathname);
 const { pageSize, pageSlots, perPage, sponsorAt, withSponsor } = await load('feed-groups.ts');
@@ -13,9 +13,9 @@ test('a batch and a page fill whole rows of three columns and of two', () => {
   assert.equal(perPage % pageSize, 0); assert.ok(perPage <= 100);
 });
 
-test('the sponsor card takes the sixth place of the home, the end of a row, and the works around it keep their order', () => {
-  const list = Array.from({ length: 20 }, (_, i) => i);
-  assert.equal(sponsorAt, 5); assert.equal(withSponsor(list).indexOf(null), 5); assert.deepEqual(withSponsor(list).filter(x => x !== null), list); assert.deepEqual(withSponsor([1, 2, 3]), [1, 2, 3]);
+test('the sponsor card stands after the first batch of the home, at the end of a row, and the works around it keep their order', () => {
+  const list = Array.from({ length: 40 }, (_, i) => i);
+  assert.equal(sponsorAt, 26); assert.ok(sponsorAt >= pageSize, 'after the first batch'); assert.equal((sponsorAt + 1) % 3, 0, 'ends a row of three'); assert.equal(withSponsor(list).indexOf(null), 26); assert.deepEqual(withSponsor(list).filter(x => x !== null), list); assert.deepEqual(withSponsor([1, 2, 3]), [1, 2, 3]);
 });
 
 test('the page bar keeps the first, current and last page, and at most four numbers on a phone', () => {
@@ -40,7 +40,7 @@ test("the home's first cards keep the feed's order, and every card has the same 
   const lib = readLibrary(), split = splitReferences(lib.items, sectionOf, { ...lib, ...libraryOptions(pageOf, true) });
   for (const locale of Object.keys(cardLocales)) {
     const part = split.firsts[locale], cards = JSON.parse(cardsSource(part, locale).match(/^export const items=(.*?);export const previews=/s)[1]);
-    assert.deepEqual(cards.map(c => c.id), part.items.map(r => r.id)); assert.equal(cards.length, pageSize - 1);
+    assert.deepEqual(cards.map(c => c.id), part.items.map(r => r.id)); assert.equal(cards.length, homeWorks);
     for (const c of cards) { assert.ok(c.focus.zh, c.id); assert.equal('technique' in c, false); }
   }
 });

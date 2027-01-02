@@ -13,12 +13,13 @@ import { rankLibrary, readScores } from './library-rank.mjs';
 import { readRegistry } from './reference-records.mjs';
 import { localise } from './covers.mjs';
 import { withCrops } from './cover-crop.mjs';
+import { homeFront, picks, readIssue } from './home-front.mjs';
 
 const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
-const { pageSize, perPage, withSponsor } = await importTs(path.join(src, 'feed-groups.ts'));
-export { pageSize, perPage, withSponsor };
-// The works on the home's first batch: one of its places is the sponsor card's (src/feed-groups.ts withSponsor).
-export const homeWorks = pageSize - 1;
+const { pageSize, perPage, withSponsor, homeOrder } = await importTs(path.join(src, 'feed-groups.ts'));
+export { pageSize, perPage, withSponsor, homeOrder };
+// The works the home starts with: the issue's picks and the first batch of the grid.
+export const homeWorks = picks + pageSize;
 // What the tabs, counts, sort orders, topics, pack and prev/next order need without the record itself.
 // `rank`, `by` and `gallery` are the default Curated order's inputs, computed here at build time (scripts/library-rank.mjs).
 // `translations` keeps only the languages whose text is a draft (RFC-005 §3.5), so the browser can leave those references
@@ -68,7 +69,7 @@ export const homeSummary = (index, first, sectionOf, listed, view = '') => { con
   // Filter codes stay with the index: a filter waits for it anyway (InspirationPage `pastDefault`), so the home does not carry them.
   return { first: first.items.map(r => { const { fx, ...rest } = row.get(r.id); return rest; }), total: rows.length, counts, ...(Object.keys(types).length ? { types } : {}) }; };
 // `all` is how many references the library has; the topics are hand-written and few.
-export const homeSource = (all, topics, ssr = false) => `${ssr ? `export{index}from${JSON.stringify(`${prefix}rows`)};` : 'export const index=null;'}export const loadIndex=()=>import(${JSON.stringify(`${prefix}rows`)});export const all=${all};export const topics=${JSON.stringify(topics)};`;
+export const homeSource = (all, topics, ssr = false, fronts = null) => `${ssr ? `export{index}from${JSON.stringify(`${prefix}rows`)};` : 'export const index=null;'}export const loadIndex=()=>import(${JSON.stringify(`${prefix}rows`)});export const all=${all};export const topics=${JSON.stringify(topics)};export const fronts=${JSON.stringify(fronts)};`;
 const empty = { items: [], previews: {}, media: {} };
 const prefix = 'virtual:inspiration/', resolved = '\0' + prefix;
 
@@ -100,6 +101,15 @@ export function splitReferences(items, sectionOf, { previews = {}, media = {}, f
   };
 }
 
+// What the home opens with, per language (scripts/home-front.mjs), and its first works in the order it draws them. `lib` has its crops.
+export function homeFirsts(split, lib, sectionOf, { onHome, listed }) {
+  const record = new Map(publicItems(lib.items).map(r => [r.id, r])), fronts = {}, firsts = {}, of = (from, ids) => Object.fromEntries(ids.flatMap(id => from[id] ? [[id, from[id]]] : []));
+  for (const l of Object.keys(cardLocales)) { const rows = split.index.filter(r => onHome(r) && listed[l](r));
+    fronts[l] = homeFront(rows.map(r => record.get(r.id)), lib, sectionOf, l, readScores(), readIssue(), fronts.zh?.no); const ids = homeOrder(curatedOrder(rows, sectionOf), fronts[l]).slice(0, homeWorks).map(r => r.id);
+    firsts[l] = { items: ids.map(id => record.get(id)), previews: of(lib.previews, ids), media: of(lib.media, ids) }; }
+  return { fronts, firsts };
+}
+
 // Videos are the owner's alone (owner, 2026-12-28; src/videos-access.ts). `publicSplit` is what every visitor's files are built from, and
 // `videosSplit` the rest. Both take their ranks from the whole library, so leaving the videos out moves no other reference.
 await importTs(path.join(src, 'videos-section.ts'));// the section's own words, for its quick-jump tags
@@ -123,7 +133,7 @@ export const inLanguage = (value, locale) => { if (Array.isArray(value)) return 
 // its row, the cards of its "more like this", its neighbours in the home's feed and in its section's, and its collections; the cards of
 // each section in batches; and each published collection's works. No page's script names a reference, so adding one changes no page but
 // those that list it. A draft translation has a file too (its page redirects, but a decision topic may name it) and no neighbours.
-export function libraryJson({ index, all }, { facets, showDrafts, registry = readRegistry() }) {
+export function libraryJson({ index, all }, { facets, showDrafts, fronts = {}, registry = readRegistry() }) {
   const files = new Map(), rows = publishedRows(index, registry), items = [...all.items, ...registry.filter(r => r.status === 'published')], record = new Map(items.map(r => [r.id, r])), row = new Map(rows.map(r => [r.id, r]));
   const { sectionOf, pageOf } = sectionsModule, compact = r => JSON.parse(JSON.stringify(r)), bare = id => { const { fx, rank, by, gallery, zhAt, ...rest } = compact(row.get(id)); return rest; };
   const pick = ids => ({ previews: Object.fromEntries(ids.flatMap(id => all.previews[id] ? [[id, all.previews[id]]] : [])), media: Object.fromEntries(ids.flatMap(id => all.media[id] ? [[id, all.media[id]]] : [])) });
@@ -131,7 +141,7 @@ export function libraryJson({ index, all }, { facets, showDrafts, registry = rea
     const listed = rows.filter(listedIn(l, showDrafts)), put = (name, value) => files.set(`${l}/${name}.json`, JSON.stringify(value)), near = new Map();
     // Each page's own feed and every section's, in the order the reader sees.
     const pages = [...new Set(listed.map(pageOf))], views = [...new Set([...pages, ...listed.map(sectionOf)])];
-    for (const view of views) { const list = curatedOrder(listed.filter(r => (pages.includes(view) ? pageOf(r) : sectionOf(r)) === view), sectionOf);
+    for (const view of views) { const sorted = curatedOrder(listed.filter(r => (pages.includes(view) ? pageOf(r) : sectionOf(r)) === view), sectionOf), list = view ? sorted : homeOrder(sorted, fronts[l]);
       list.forEach((r, i) => near.set(r.id, { ...near.get(r.id), [view]: [list.at(i - 1).id, list[(i + 1) % list.length].id] })); }
     const packs = new Map(), named = cardPacks(listed.filter(r => r.source !== 'permission'));
     for (const [id, name] of named) packs.set(name, [...packs.get(name) ?? [], id]);
@@ -215,12 +225,12 @@ export async function quickJump(index, facets, showDrafts) {
 }
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache, articles = new Map(), dev = false, ssrBuild = false, out = '';
-  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = await withCrops(localise(readLibrary())), options = libraryOptions(pageOf, showDrafts), split = publicSplit(lib, sectionOf, options);
-    const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
+  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = await withCrops(localise(readLibrary())), options = libraryOptions(pageOf, showDrafts), split = publicSplit(lib, sectionOf, options), home = homeFirsts(split, lib, sectionOf, options);
+    const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, { ...homeSummary(split.index, home.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r)), front: home.fronts[l] }]));
     // Each section's first page, by view; an own page counts only its own references, as the home counts only its.
     const viewSummaries = Object.fromEntries(Object.entries(split.views).map(([id, firsts]) => [id, Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, firsts[l], sectionOf, r => pageOf(r) === (sectionById(id).ownPage ? id : '') && options.listed[l](r), id)]))]));
-    const files = new Map([...libraryJson(split, { facets: lib.facets, showDrafts }), ...await searchFiles(split, { facets: lib.facets, showDrafts, sectionOf, pageOf, articles })]);
-    return { ...split, summaries, viewSummaries, files, base: libraryBase(files), topics: lib.topics, items: publicItems(lib.items), lib, facets: lib.facets, sectionOf, pageOf }; })();
+    const files = new Map([...libraryJson(split, { facets: lib.facets, showDrafts, fronts: home.fronts }), ...await searchFiles(split, { facets: lib.facets, showDrafts, sectionOf, pageOf, articles })]);
+    return { ...split, ...home, summaries, viewSummaries, files, base: libraryBase(files), topics: lib.topics, items: publicItems(lib.items), lib, facets: lib.facets, sectionOf, pageOf }; })();
   return {
     name: 'variant-inspiration-split',
     resolveId(id) { if (id.startsWith(prefix)) return '\0' + id; },
@@ -239,7 +249,7 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       for (const f of libraryFiles) this.addWatchFile(f);
       const what = id.slice(resolved.length), s = await data();
       // `home` is in every page's script; `rows`, the index, is its own chunk in the browser and part of `home` in the SSR build.
-      if (what === 'home') return homeSource(s.index.length, s.topics, options?.ssr);
+      if (what === 'home') return homeSource(s.index.length, s.topics, options?.ssr, options?.ssr ? s.fronts : null);
       if (what === 'rows') return indexSource(s.index);
       if (what === 'files') return `export const base=${JSON.stringify(dev ? '/assets/library-dev/' : s.base)};`;
       // The browser has a reference's collections from its file; the owner's part and the SSR build work from the whole list.
