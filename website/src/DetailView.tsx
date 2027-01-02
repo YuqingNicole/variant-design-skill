@@ -47,6 +47,8 @@ const f={
  textCaption:{zh:(host:string,at:string,swatches:boolean)=>`${host} 没有公开分享预览图，这里只用文字${swatches?`和色块代替：色块是我们筛选时在它前三屏量出的主要颜色（${at}）`:'代替'}，不展示原站的任何图片。`,en:(host:string,at:string,swatches:boolean)=>`${host} publishes no share image, so this card is text only${swatches?`: the swatches are the main colours we measured on its first three screens (${at})`:''}; no image from the site is shown.`},
  via:{zh:(host:string)=>`经 ${host} 发现`,en:(host:string)=>`found via ${host}`}};
 type Analysis={checkedAt:string;structure:Localized<string>;measured:Localized<string[]>;learn:Localized<string>;avoid:Localized<string>};
+// A date stays on one line: a browser may otherwise break it after a hyphen ("2026-12-" / "29").
+const dated=(s:string):ReactNode=>s.split(/(\d{4}-\d\d-\d\d)/).map((p,i)=>i%2?<span key={i} className="insp-date">{p}</span>:p);
 const upper=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
 
 // `section` is the grid the detail came from: '' for the home, or a section's id. `rows` are the references of the detail's page.
@@ -58,7 +60,7 @@ function Crumbs({item,language,section,onClose}:DetailProps){const id=sectionOf(
  const back=(to:string)=>(e:MouseEvent)=>{if(to!==section||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();onClose()};
  return <nav className="insp-crumbs" aria-label={t(m.crumbs,language)}><a href={localePath('/',language)} onClick={back('')}><span>{t(m.crumbHome,language)}</span><Icon d={icons.prev}/></a> / <a href={localePath(sectionPath(id),language)} onClick={back(id)}>{t(sectionById(id)!.name,language)}</a></nav>}
 function sourceKind(item:Item,language:Locale){const pv=platformOf(item),pf=portfolioOf(item);return pv?t(f.platformVideo,language)(t(platformName(pv),language)):pf?t(f.portfolioPost,language)(t(portfolioName(pf),language)):t(kinds[item.kind],language)}
-function Source({item,language}:{item:Item;language:Locale}){const via=viaOf(item);return <><a href={item.url} target="_blank" rel="noreferrer">{item.publisher}</a> · {sourceKind(item,language)} · {item.checkedAt}{via&&<> · <a href={via} target="_blank" rel="noreferrer">{t(f.via,language)(new URL(via).hostname)}</a></>}</>}
+function Source({item,language}:{item:Item;language:Locale}){const via=viaOf(item);return <><a href={item.url} target="_blank" rel="noreferrer">{item.publisher}</a> · {sourceKind(item,language)} · {dated(item.checkedAt)}{via&&<> · <a href={via} target="_blank" rel="noreferrer">{t(f.via,language)(new URL(via).hostname)}</a></>}</>}
 
 // The player, cover or post a reference has, or nothing for a plain site or an X post, which the two layouts draw their own way.
 function embedOf(item:Item,language:Locale):ReactNode{const yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),permission=permissionOf(item),common={alt:altOf(item,language),title:titleOf(item,language),url:item.url,locale:language};
@@ -124,13 +126,13 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
   <div className="insp-work-body">
    <div className="insp-work-notes"><Sub className="material-heading">{l('notes')}</Sub><dl className="insp-parts">{takeaway&&<div className="material-study"><dt>{l('reading')}</dt><dd>{takeaway}</dd></div>}{notes?.slice(1).map(n=><div key={n.label}><dt>{n.label}</dt><dd>{upper(n.body)}</dd></div>)}<div><dt>{l('apply')}</dt><dd>{t(item.application,language)}</dd></div></dl>
     {post&&!permission&&<section className="insp-work-post" aria-label={l('originalPost')}><XPost key={item.id} post={post} url={item.url} locale={language}/></section>}
-    {asPage&&analysis&&<section className="insp-analysis" aria-labelledby={`analysis-${item.id}`}><h2 id={`analysis-${item.id}`}>{l('breakdown')} <small>{l('bdChecked')} {analysis.checkedAt}</small></h2><h3>{l('bdStructure')}</h3><p>{t(analysis.structure,language)}</p><h3>{l('bdMeasured')}</h3><ul>{t(analysis.measured,language).map(v=><li key={v}>{v}</li>)}</ul><h3>{l('bdLearn')}</h3><p>{t(analysis.learn,language)}</p><h3>{l('bdAvoid')}</h3><p>{t(analysis.avoid,language)}</p><p className="insp-analysis-note">{l('bdUnchecked')}</p></section>}</div>
+    {asPage&&analysis&&<section className="insp-analysis" aria-labelledby={`analysis-${item.id}`}><h2 id={`analysis-${item.id}`}>{l('breakdown')} <small>{l('bdChecked')} {dated(analysis.checkedAt)}</small></h2><h3>{l('bdStructure')}</h3><p>{t(analysis.structure,language)}</p><h3>{l('bdMeasured')}</h3><ul>{t(analysis.measured,language).map(v=><li key={v}>{v}</li>)}</ul><h3>{l('bdLearn')}</h3><p>{t(analysis.learn,language)}</p><h3>{l('bdAvoid')}</h3><p>{t(analysis.avoid,language)}</p><p className="insp-analysis-note">{l('bdUnchecked')}</p></section>}</div>
    <div className="insp-work-facts"><Sub className="material-heading">{l('details')}</Sub><dl className="insp-facts">
      <div><dt>{l('type')}</dt><dd>{item.tag}{aiMade(item)&&<> · <span className="insp-detail-ai">{l('aiMade')}</span></>}</dd></div>
      <div><dt>{l(makerIsSource?'makerSource':'source')}</dt><dd><Source item={item} language={language}/></dd></div>
      {item.designer&&!makerIsSource&&<div><dt>{l('designer')}</dt><dd>{item.designer}</dd></div>}
      <div><dt>{l('stillUnknown')}</dt><dd>{upper(unknowns(item,language))}</dd></div></dl>
-    {(preview&&isSite(item)||site)&&<p className="insp-caption">{preview?t(preview.capture?f.captureCaption:f.caption,language)(host,preview.capture??preview.fetchedAt??item.checkedAt):t(f.textCaption,language)(host,item.checkedAt,paletteOf(item).length>0)}</p>}
+    {(preview&&isSite(item)||site)&&<p className="insp-caption">{dated(preview?t(preview.capture?f.captureCaption:f.caption,language)(host,preview.capture??preview.fetchedAt??item.checkedAt):t(f.textCaption,language)(host,item.checkedAt,paletteOf(item).length>0))}</p>}
     {permission&&<AuthorizationDetails record={permission}/>}</div>
   </div>
   {asPage&&<Related item={item} rows={rows} locale={language}/>}

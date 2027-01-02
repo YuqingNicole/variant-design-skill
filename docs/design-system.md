@@ -859,3 +859,12 @@ The date under a screenshot belongs to the capture. An earlier observation retai
 - **标点**：英文的搜索标签和读屏名称用 `: `，不用全角冒号。
 - **测试**：`tests/inspiration-browsing.spec.mjs` 末尾标着 12.39 的几条。
 - **未验证**：Safari、Firefox、真机、屏幕阅读器。
+
+### 12.40 设计决策页的间距（2027-01-01）
+
+- **一把尺子**：页顶到标题 24px（手机 16px，原来桌面 120px）；大段之间 72px（手机 48px）；分组之间 48px，分组标题离自己的案例 12px，所以标题总是靠近它说明的内容。手机上导语离下一个标题 32px。
+- **案例的文字**：名称、「示意图」、适合、别用，依次往下，不再给这里没有的评语留空行（`.topic-feed .work-text` 高度随内容）。「示意图」从图上移到名称下面，不再压着线条。
+- **点按**：手机上做法、表格和相关指南里的链接至少 44px 高；做法的链接写在句子里，用上下内边距加大点按范围，行距不变。
+- **日期不断行**：参考详情里的日期用 `.insp-date`，不会在连字符处折成两行。
+- **测试**：`tests/landing.spec.mjs` 里 a decision topic keeps one spacing scale 一条，英文 1440px、中文 390px。
+- **未验证**：Safari、Firefox、真机、屏幕阅读器。

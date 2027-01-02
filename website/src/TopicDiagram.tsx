@@ -47,6 +47,8 @@ function Plan({ p, box, top, bottom, headline }: { p: DiagramPlan; box: Box; top
   return <g>{out}</g>;
 }
 
+// Said under the example's name, not on the drawing, where it covered lines.
+export const DiagramTag = ({ locale }: { locale: Locale }) => <small className="topic-diagram-tag">{t(m.tag, locale)}</small>;
 export function TopicDiagram({ diagram: d, locale, alt }: { diagram: Diagram; locale: Locale; alt: string }) {
   const n = d.plans.length, planBottom = d.extra ? 374 : 404, boxes = columns(n, X0, X1, d.frame === 'cards' ? 20 : 0), shapes = [], y = 26, top = PLAN_TOP;
   // The top strip: product chips and a currency picker, then the billing toggle.
@@ -87,5 +89,5 @@ export function TopicDiagram({ diagram: d, locale, alt }: { diagram: Diagram; lo
         : has ? <circle key={`c${row}-${i}`} className="m" cx={cx} cy={ry + 5} r={8}/> : <Bar key={`c${row}-${i}`} x={cx - 12} y={ry + 3} w={24} h={5}/>); });
     ry += rh + 8;
   }
-  return <span className="topic-diagram"><svg className="ts" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt} preserveAspectRatio="xMidYMid slice">{shapes}</svg><small className="topic-diagram-tag">{t(m.tag, locale)}</small></span>;
+  return <span className="topic-diagram"><svg className="ts" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt} preserveAspectRatio="xMidYMid slice">{shapes}</svg></span>;
 }

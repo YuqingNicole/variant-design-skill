@@ -25,6 +25,8 @@
 .collection-draft{border:1px dashed var(--site-line);border-radius:var(--radius-control);padding:var(--space-2) var(--space-3);font-size:13px;line-height:1.6;color:var(--site-muted);margin:0 0 var(--space-4)}
 .collection-works{padding-bottom:var(--section)}
 .topic-feed{align-items:start}
+/* The name, then whose picture it is, then when to use it: no room is kept for a note these cards do not have. */
+.topic-feed .work-text{height:auto;grid-template-rows:auto 20px;row-gap:var(--space-1)}.topic-feed .work-text small{grid-row:2}
 .collection-card:focus-visible{outline:2px solid var(--site-brand);outline-offset:var(--editorial-focus-gap)}
 /* A group's name and its one line, over its own grid; the questions hang like the page top, heading left. */
 .collection-group{scroll-margin-top:72px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-3) var(--space-7);align-items:baseline;border-top:1px solid var(--site-line);padding-block:var(--space-5) var(--space-6)}
@@ -54,15 +56,16 @@
 /* Decision topics (TopicPage.tsx): the collection page's type and cards, plus sections, a "use / avoid" list under each card,
    a table of observations that scrolls sideways on a phone, and the copyable brief. */
 .topic-section{padding-bottom:72px}.topic-section h2{font-size:32px;margin:0 0 var(--space-4)}.topic-section h3{font-size:24px;margin:var(--space-5) 0 var(--space-3)}
+/* One scale for the page: a part starts 72px below the last (48px on a phone), a group 48px, a group's name sits 12px over its own works. */
+.topic-page .topic-approach{scroll-margin-top:var(--space-5)}.topic-page .topic-approach>h3{margin-top:var(--space-7)}.topic-page .topic-note+.topic-approach>h3{margin-top:var(--space-5)}
 .topic-lede{font-size:18px;line-height:1.7;max-width:680px;margin:0}.topic-note{color:var(--site-muted);line-height:1.75;max-width:680px;margin:0 0 var(--space-4)}
 .topic-approaches{margin:0;padding-left:1.4em;max-width:760px}.topic-approaches li{margin:0 0 var(--space-2);line-height:1.7;color:var(--site-muted)}.topic-approaches b{font-weight:500;color:var(--site-ink)}.topic-approaches small{white-space:nowrap}
 @media(max-width:600px){.collection-page .collection-hero{padding-block:var(--space-4) var(--space-2)}.collection-page .collection-hero h1{font-size:32px;margin-bottom:var(--space-3)}.collection-hero .collection-intro{font-size:14px;line-height:1.6}}
-/* An example's structure diagram (TopicDiagram.tsx): drawn in the page's tokens so it follows light and dark mode; the corner tag says it is ours. */
+/* An example's structure diagram (TopicDiagram.tsx): drawn in the page's tokens so it follows light and dark mode; the line under the name says it is ours. */
 .topic-diagram{position:relative;display:block;background:var(--site-card)}.ts{display:block;width:100%;height:100%;font-family:var(--font-serif)}
 .ts .k{fill:var(--site-ink)}.ts .m{fill:var(--site-muted);opacity:.55}.ts .s{fill:var(--site-surface)}.ts .p{fill:var(--site-card)}
 .ts .l{fill:none;stroke:var(--site-line);stroke-width:3}.ts .l.s{fill:var(--site-surface)}.ts .o{fill:none;stroke:var(--site-ink);stroke-width:3}.ts .thick{stroke-width:5}.ts .o.s{fill:var(--site-surface)}.ts .o.p{fill:var(--site-card);stroke-width:2}.ts .dash{stroke-dasharray:6 6}
 .ts .raised{stroke:var(--site-line);stroke-width:3}.ts .mt{fill:var(--site-muted)}
-.topic-diagram-tag{position:absolute;left:var(--space-2);bottom:var(--space-2);padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-muted);font-size:12px;line-height:1.5}
 .topic-when{margin:var(--space-2) 0 0;font-size:14px;line-height:1.65;color:var(--site-muted)}.topic-when dt{color:var(--site-ink);font-weight:500;margin-top:var(--space-2)}.topic-when dd{margin:0}
 .topic-table{overflow-x:auto;border-top:1px solid var(--site-line)}.topic-table table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;line-height:1.6}
 .topic-table :is(th,td){text-align:left;vertical-align:top;padding:var(--space-2) var(--space-3) var(--space-2) 0;border-bottom:1px solid var(--site-line)}.topic-table thead th{font-weight:500;color:var(--site-muted)}.topic-table tbody th{font-weight:500;white-space:nowrap}.topic-table td{color:var(--site-muted)}
@@ -70,6 +73,8 @@
 .topic-copy{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font-size:16px;font-weight:500}
 .topic-notice{min-height:1.6em;font-size:13px;color:var(--site-muted)}
 .topic-guides{margin:0;padding-left:1.2em}.topic-guides li{margin:var(--space-2) 0;line-height:1.7}
+.content-page.topic-page .collection-hero{padding-block:var(--space-5) var(--space-7)}
+@media(max-width:650px){.content-page.topic-page .collection-hero{padding-block:var(--space-4) var(--space-6)}.topic-page :is(.topic-table tbody th,.topic-guides) a{display:inline-flex;align-items:center;min-height:44px}.topic-approaches a{padding-block:14px}.topic-table tbody th{padding-top:0}.topic-guides li{margin:0}}
 @media(max-width:600px){.topic-section{padding-bottom:48px}.topic-section h2{font-size:26px}.topic-table table{min-width:640px}}
 /* The index's list of decision topics: plain links under the feed, one per line. */
 .collection-topics{border-top:1px solid var(--site-line);padding-block:var(--space-6) var(--section)}.collection-topics h2{font-size:var(--type-section-size);line-height:var(--type-section-lh);margin:0 0 var(--space-3)}.collection-topics p{color:var(--site-muted);line-height:1.75;max-width:640px;margin:0 0 var(--space-3)}

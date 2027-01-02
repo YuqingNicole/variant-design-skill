@@ -2207,6 +2207,25 @@ test('a ready decision topic renders its approaches, examples, table and copyabl
  }
 });
 
+// A name belongs to what follows it (docs/design-system.md 12.40): each heading is nearer its own works than the group before, and no card keeps an empty line.
+test('a decision topic keeps one spacing scale, phone links take a finger, and a date in a reference never breaks', async ({page})=>{
+ for(const [width,path] of [[1440,'/collections/saas-pricing-page-examples'],[390,'/zh/collections/saas-pricing-page-examples']]){
+  await page.setViewportSize({width,height:900});await page.goto(path);await hydrated(page);await page.evaluate(()=>document.fonts.ready);
+  const s=await page.evaluate(()=>{const b=e=>e.getBoundingClientRect(),q=x=>document.querySelector(x),groups=[...document.querySelectorAll('.topic-approach')];
+   return {top:b(q('h1')).top-b(q('.site-nav')).bottom,lead:b(q('.topic-section h2')).top-b(q('.collection-intro')).bottom,
+    before:groups.slice(1).map((g,i)=>b(g.querySelector('h3')).top-b(groups[i].querySelector('ul')).bottom),after:groups.map(g=>b(g.querySelector('ul')).top-b(g.querySelector('h3')).bottom),
+    words:[...document.querySelectorAll('.topic-feed>li')].map(li=>b(li.querySelector('dt')).top-b(li.querySelector('.topic-diagram-tag')).bottom),
+    covered:[...document.querySelectorAll('.topic-feed>li')].filter(li=>b(li.querySelector('.topic-diagram-tag')).top<b(li.querySelector('.topic-diagram')).bottom).length,
+    links:[...document.querySelectorAll('.topic-approaches a,.topic-table tbody a,.topic-guides a')].map(a=>b(a).height)}});
+  expect(s.top,`${path} top`).toBeLessThanOrEqual(40);expect(s.lead,`${path} lead`).toBeGreaterThanOrEqual(32);
+  for(const g of s.before)expect(g,`${path} before a group`).toBeGreaterThanOrEqual(2*Math.max(...s.after));
+  for(const g of s.words)expect(g,`${path} name to advice`).toBeLessThanOrEqual(20);expect(s.covered,`${path} tags over a drawing`).toBe(0);
+  if(width<650)for(const h of s.links)expect(h,`${path} link`).toBeGreaterThanOrEqual(44);
+ }
+ await page.setViewportSize({width:1440,height:900});await page.goto('/inspiration/linear');await hydrated(page);
+ const dates=await page.locator('.insp-date').evaluateAll(els=>els.map(e=>e.getClientRects().length));expect(dates.length).toBeGreaterThanOrEqual(3);expect(dates.every(n=>n===1)).toBe(true);
+});
+
 // Where the published topic is linked from: the collections index, and two of the entries it uses (not every pricing entry).
 test('the collections index and two of its example entries link to the published topic', async ({page})=>{
  const href='a[href="/zh/collections/saas-pricing-page-examples"]';
