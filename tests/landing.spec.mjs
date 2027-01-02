@@ -2177,6 +2177,8 @@ test('a detail page links its collections, browse pages and the footer link the 
   await page.setViewportSize({width:1280,height:900});await link.click();await expect(page).toHaveURL(new RegExp(`${prefix}/collections/dark-websites$`));
   // Let the collection page finish loading, or its own script request is counted against the next language's home.
   await hydrated(page);
+  // The pointer still rests where the link was, which is a card on the next home: hovering it would fetch the detail's code.
+  await page.mouse.move(0,0);
  }
 });
 
