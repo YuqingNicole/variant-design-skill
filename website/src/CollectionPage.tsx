@@ -1,4 +1,4 @@
-import { Fragment, lazy, Suspense, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { t, type Localized } from './i18n/localized';
 import { locales, type Locale } from './i18n/locales';
@@ -19,7 +19,7 @@ const m = {
   ...copy, all: { zh: '全部', en: 'All' }, everyOne: { zh: '所有合集', en: 'All collections' },
   draft: { zh: '预览：这一页的属性还是初稿，没有人打开作品核对过，正式站不会显示这一页。', en: 'Preview: the attributes on this page are drafts nobody has checked against the work yet. The live site does not show this page.' },
   yours: { zh: '做出你的版本', en: 'Make your version' }, yoursNote: { zh: '挑几条加入参考包，让 variant-design 技能在你自己的项目里生成 A/B/C 三个方向。', en: 'Pick a few for your reference pack and let the variant-design skill generate three A/B/C directions in your own project.' },
-  criteria: { zh: '收录标准：', en: 'What is included: ' },
+  criteria: { zh: '收录标准：', en: 'What is included: ' }, more: { zh: '展开介绍', en: 'Read more' }, less: { zh: '收起', en: 'Show less' },
   sponsored: { zh: '赞助', en: 'Sponsored' }, install: { zh: '安装技能', en: 'Install the skill' }, questions: { zh: '常见问题', en: 'Questions' },
 } satisfies Record<string, Localized>;
 const seeAll = { zh: (n: number) => `查看全部 ${n} 个`, en: (n: number) => `See all ${n}` };
@@ -46,7 +46,7 @@ export async function collectionPage(slug: string, locale: Locale) {
 // `otherwise` replaces the lazy index in the SSR build, which cannot wait for it.
 export function CollectionPage({ slug, otherwise = unpublished }: { slug: string; otherwise?: ReactNode }) {
   const asked = useLocale(); useSyncExternalStore(subscribe, snapshot, snapshot);
-  const day = useSponsorDay(), strip = useRef<HTMLDivElement>(null), publishes = (at: Locale) => visibleCollections(facets, referencesFor(at), showDrafts);
+  const day = useSponsorDay(), [open, setOpen] = useState(false), strip = useRef<HTMLDivElement>(null), publishes = (at: Locale) => visibleCollections(facets, referencesFor(at), showDrafts);
   // A collection with too few references in reviewed English has no English page: that address serves the Chinese one (the
   // prerender, noindex), so the script renders the same rather than draft text.
   const own = publishes(asked), language = !own.some(c => c.slug === slug) && publishes('zh').some(c => c.slug === slug) ? 'zh' : asked;
@@ -73,8 +73,9 @@ export function CollectionPage({ slug, otherwise = unpublished }: { slug: string
   const grid = (list: typeof works[number]) => <ul className="site-shell work-grid collection-works">{list.map(r => <li key={r.id} className={r === wide ? 'is-sponsored' : undefined}><a className="collection-card" href={localePath(`/inspiration/${r.id}`, language)}>
     <Cover item={r} locale={language}/>{sponsoredNow(r, day) && <span className="insp-card-ai" aria-hidden="true">{l('sponsored')}</span>}<CardText item={r} locale={language}>{sponsoredNow(r, day) && ` · ${l('sponsored')}`}{facets[r.id]?.status === 'draft' && <em>{l('draftTag')}</em>}</CardText></a></li>)}</ul>;
   return <main className="content-page collection-page collection-set collection-one"><SiteHeader language={language}/>
-    <header className="site-shell collection-top">{crumbs}<h1>{t(current.title, language)}</h1><div className="collection-lede"><p className="collection-intro">{t(current.intro, language)}</p>{guide && <p className="collection-intro">{linked(guide.more, language)}</p>}</div>
-      <div className="collection-facts"><p>{t(count, language)(current.items.length)}</p><p className="collection-criteria">{l('criteria')}{t(current.criteria, language)}</p></div></header>
+    {/* Phones start with two lines of the introduction, so the works come first; the rest opens in place (collections.css). */}
+    <header className="site-shell collection-top" data-open={open || undefined}>{crumbs}<h1>{t(current.title, language)}</h1><div className="collection-lede" id="collection-lede"><p className="collection-intro">{t(current.intro, language)}</p>{guide && <p className="collection-intro">{linked(guide.more, language)}</p>}</div>
+      <div className="collection-facts"><p>{t(count, language)(current.items.length)}</p><button type="button" className="collection-fold" aria-expanded={open} aria-controls="collection-lede" onClick={() => setOpen(!open)}>{l(open ? 'less' : 'more')}</button><p className="collection-criteria">{l('criteria')}{t(current.criteria, language)}</p></div></header>
     {channels}
     {!current.ready && <div className="site-shell"><p className="collection-draft" role="note">{l('draft')} {t(reviewedCount, language)(current.reviewed)}</p></div>}
     {groups.map((g, i) => g.id ? <section key={g.id} aria-labelledby={g.id}><header className="site-shell collection-group"><h2 id={g.id}>{g.name}</h2><p>{g.note}</p></header>{grid(works[i])}</section> : <Fragment key="all">{grid(works[i])}</Fragment>)}

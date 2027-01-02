@@ -80,7 +80,7 @@ test('with reduced motion nothing in the wheel animates', async ({ page }) => {
 test('the button keeps clear of the content, the search field, Feedback, the version pill and the last lines of a page', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('variant-seen-version', '1.2.0'));
   const over = list => page.evaluate(list => { const a = document.querySelector('.site-jump').getBoundingClientRect(), hit = [...document.querySelectorAll(list)].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }); return [...hit.map(e => e.className || e.textContent), ...(a.right > innerWidth || a.width < 36 || a.height < 44 ? ['size'] : [])]; }, list);
-  const chrome = '.site-feedback-button,.version-pill,.site-tabbar,.search-dock button';
+  const chrome = '.site-feedback-button,.version-pill,.site-tabbar a,.search-dock button';
   for (const width of [801, 1024, 1440]) for (const route of ['/', '/zh']) { await page.setViewportSize({ width, height: 844 }); await page.goto(route); await ready(page); await expect(page.locator('.version-pill')).toBeVisible();
     expect(await over(`${chrome},.site-nav,main .site-shell`), `${route} ${width}`).toEqual([]); }
   for (const width of [360, 390, 700]) for (const route of ['/', '/zh/skills']) { await page.setViewportSize({ width, height: 844 }); await page.goto(route); await ready(page); await expect(page.locator('.version-pill')).toBeVisible(); await page.waitForTimeout(400);

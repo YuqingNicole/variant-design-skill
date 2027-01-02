@@ -116,6 +116,12 @@ test('with the Videos tab the owner’s header still fits from 651 to 1280px', {
       expect(await page.evaluate(() => { const n = document.querySelector('.site-nav').getBoundingClientRect(); return Math.max(document.documentElement.scrollWidth - innerWidth, ...[...document.querySelectorAll('.site-nav-links a,.site-nav-end>*')].map(e => Math.round(e.getBoundingClientRect().right - n.right))); }), `${url} ${width}px`).toBeLessThanOrEqual(0); } }
 });
 
+// Five tabs share the phone's bar with Jump and Feedback (docs/design-system.md 12.41).
+test('with the Videos tab the phone’s tab bar still fits beside Jump and Feedback', { tag: '@owner' }, async ({ page }) => {
+  for (const url of ['/', '/zh']) for (const width of [320, 360, 390]) { await page.setViewportSize({ width, height: 844 }); await page.goto(url); await expect(page.locator('.site-tabbar a')).toHaveCount(5); await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => { const r = e => { const t = document.createRange(); t.selectNodeContents(e); return t.getBoundingClientRect(); }, tabs = [...document.querySelectorAll('.site-tabbar a')].map(r), jump = document.querySelector('.site-jump').getBoundingClientRect().left; return Math.min(...tabs.slice(1).map((t, i) => t.left - tabs[i].right), jump - tabs.at(-1).right, tabs[0].left); }), `${url} ${width}px: room between the words`).toBeGreaterThanOrEqual(3); }
+});
+
 test('when the videos file does not load, the owner is told and can reload', { tag: '@owner' }, async ({ page }) => {
   let blocked = true; await page.route(/\/assets\/videos-(?!access)[^/]*\.js/, r => blocked ? r.abort() : r.continue());
   await page.goto('/browse/videos'); const alert = page.getByRole('alert'); await expect(alert).toContainText('did not load');

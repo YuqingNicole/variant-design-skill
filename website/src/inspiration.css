@@ -475,7 +475,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .insp-work-tools{display:flex;gap:var(--space-2);margin-left:auto}
 .insp-page-detail:has(.insp-work){padding-top:var(--space-2)}
 .insp-work .insp-crumbs a{display:inline-flex;align-items:center;min-height:44px}
-.insp-work-lead,.insp-work-body,.insp-work-end{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--work-gap);align-items:start}
+.insp-work-lead,.insp-work-body,.insp-work-end,.insp-analysis>div{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--work-gap);align-items:start}
 .insp-work-body{margin-top:64px}
 .inspiration-page .insp-work-say :is(h1,h2){max-width:none;margin:0;font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
 .insp-work-say .inspiration-host{margin-top:var(--space-1)}
@@ -492,11 +492,13 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .inspiration-page .insp-work .insp-facts dd{max-width:48ch;line-height:1.6}
 .insp-date{white-space:nowrap}
 .insp-caption{max-width:48ch;margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--site-muted)}
-.insp-work-post,.insp-work .insp-analysis{max-width:62ch;margin-top:var(--space-7)}
-.insp-work .insp-analysis{gap:var(--space-2)}.inspiration-page .insp-work .insp-analysis h3{margin-top:var(--space-4)}.insp-work .insp-analysis li+li{margin-top:var(--space-1)}
+.insp-work-post{max-width:62ch;margin-top:var(--space-7)}
+/* The breakdown runs the page's width under the notes, two and two on the same columns as everything above it. */
+.insp-work .insp-analysis{gap:var(--space-5);margin-top:64px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}.insp-work .insp-analysis>div{row-gap:var(--space-6)}
+.inspiration-page .insp-work .insp-analysis h3{margin:0 0 var(--space-2)}.insp-work .insp-analysis :is(p,ul){max-width:62ch}.insp-work .insp-analysis li+li{margin-top:var(--space-1)}
 .insp-more-like{display:block;margin-top:64px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
 .insp-more-like>header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 var(--space-4);margin-bottom:var(--space-4)}
-.inspiration-page .insp-work :is(.insp-more-like,.insp-work-end) h2{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}
+.inspiration-page .insp-work :is(.insp-analysis,.insp-more-like,.insp-work-end) h2{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}
 .insp-more-like>header a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-underline-offset:6px}
 .insp-work-end{margin-top:64px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
 .insp-work-links{display:grid;gap:var(--space-6)}
@@ -515,7 +517,8 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
  .insp-page-detail:has(.insp-work){padding-top:0}
  .insp-work-top{padding-bottom:var(--space-2)}
  .insp-save-bar{display:none}.insp-save-row{display:inline-flex}
- .insp-work-lead,.insp-work-body,.insp-work-end{grid-template-columns:minmax(0,1fr)}
+ .insp-work-lead,.insp-work-body,.insp-work-end,.insp-analysis>div{grid-template-columns:minmax(0,1fr)}
+ .insp-work .insp-analysis{margin-top:var(--space-7)}
  .insp-idea{margin:var(--space-4) 0 var(--space-5)}.insp-idea[data-size=body]{margin-top:var(--space-4);font-size:16px}
  .insp-work-act .insp-pill{flex:1}
  .insp-work-body{margin-top:var(--space-7);gap:var(--space-6)}.inspiration-page .insp-work dl{gap:var(--space-5)}.inspiration-page .insp-work .insp-parts dd{font-size:16px}
@@ -526,7 +529,8 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 @media(max-width:650px){.inspiration-page .insp-screen :is(h1,h2):not(.insp-related h2){font-size:32px}.insp-detail .insp-crumbs a,.insp-detail dd a,.insp-detail .x-post figcaption a,.insp-detail .reference-permission a{display:inline-flex;align-items:center;min-height:44px}.insp-detail .x-post figcaption button{min-height:44px}}
 /* Filter panel (FilterPanel.tsx, 2026-12-12): every facet group as a row of values with counts. It reuses the bar's sizes and
    colours (16px labels, 14px values, 13px counts, ink and muted, pill radius) so the style budget holds; targets stay 44px on phones.
-   Desktop: it opens under the bar, in the flow. Phones: a full-screen sheet like the search sheet, with a "show results" button. */
+   Desktop (1024px and up): a column beside the works, which stay in view and change as values are chosen; it keeps its place while the
+   works scroll and scrolls by itself. Narrower: under the bar, in the flow. Phones: a full-screen sheet like the search sheet, with a "show results" button. */
 .insp-filter-open{display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 var(--space-2);border:0;background:none;color:var(--site-muted);font:inherit;font-size:16px;cursor:pointer}
 .insp-filter-open[aria-expanded=true],.insp-filter-open:has(small){color:var(--site-ink)}
 .insp-filter-open small{font-size:13px;font-variant-numeric:tabular-nums}
@@ -547,6 +551,18 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .filter-values .filter-more{border-style:dashed;color:var(--site-muted)}
 @media(hover:hover){.filter-values button:hover,.filter-chips button:hover{border-color:var(--site-ink)}}
 .filter-panel-foot{display:none}
+@media(min-width:1024px){
+ /* The last, flexible row takes what the column is taller than the works, so nothing beside it spreads. */
+ .insp-body:has(>#filter-panel){display:grid;grid-template:repeat(12,auto) 1fr/240px minmax(0,1fr);column-gap:var(--space-7)}
+ .insp-body:has(>#filter-panel)>*{grid-column:2;min-width:0}
+ /* A section with its own row of types has a taller bar. */
+ .inspiration-page:has(.insp-bar>.site-shell+.site-shell){--rail-top:132px}
+ .insp-body>#filter-panel{grid-column:1;grid-row:1/-1;position:sticky;top:var(--rail-top,80px);align-self:start}
+ #filter-panel .filter-panel{display:flex;flex-direction:column;max-height:calc(100dvh - var(--rail-top,80px) - var(--space-5));margin:0;padding:0;border:0}
+ .filter-panel-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-inline:-4px;padding-inline:4px var(--space-2)}
+ .filter-group{grid-template-columns:minmax(0,1fr);gap:var(--space-2);padding-block:var(--space-3)}
+}
+@media(min-width:1024px) and (max-width:1279px){.insp-body:has(>#filter-panel)>.work-grid{--card-columns:2}}
 .filter-chips{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3)}
 .filter-chip-group{color:var(--site-muted)}
 .filter-chip-group::after{content:'·';margin-left:4px}

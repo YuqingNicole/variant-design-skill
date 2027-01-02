@@ -1,6 +1,6 @@
 // The feed's filter panel (2026-12-12): every facet group with its values and how many references each would show, several
 // values at once. Loaded on demand from InspirationPage the first time it opens or a link carries `?f=`, so the home script
-// stays the same. On desktop it opens under the bar; on phones it is a full-screen sheet with a "show results" button, the way
+// stays the same. On desktop it is a column beside the works; on phones it is a full-screen sheet with a "show results" button, the way
 // shopping apps filter. The choice lives in the URL (filter-match.ts), so a filtered feed can be shared.
 import { useEffect, useRef, useState } from 'react';
 import { t, type Localized } from './i18n/localized';

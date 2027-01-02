@@ -121,9 +121,9 @@ body:has(.version-pill) .site-footer-bottom{padding-bottom:96px}
 @media(hover:hover){.version-pill a:hover{text-decoration:underline;text-underline-offset:3px}}
 }
 /* Feedback button (FeedbackButton.tsx). From 801px it is an upright pill centred in the page's right margin (48px, wider past 1376px),
-   at most 24px from the edge, so it stays outside the content. Below that the margin is too narrow: a round icon in the corner, and on
-   phones it sits above the tab bar, in the same row as the home's search field, which gives up that width. Under the dialogs and the
-   version pill. The quick-jump button (JumpButton.tsx) is the same pill, 8px above it, or as an icon 8px to its left, in the same row. Page layer and .content-page for the same reasons as the pill above. */
+   at most 24px from the edge, so it stays outside the content. Below that the margin is too narrow: a round icon in the corner. On phones
+   it is an icon at the end of the tab bar, which keeps that end free, so it never lies over the page. Under the dialogs. The quick-jump
+   button (JumpButton.tsx) is the same pill, 8px above it, or an icon to its left. Page layer and .content-page for the same reasons as the pill above. */
 @layer page {
 .site-feedback.content-page{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;display:flex;gap:8px;width:auto;min-height:0;margin:0;padding:0;background:none}
 .site-feedback>button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-ink);font:inherit;font-size:13px;line-height:1;cursor:pointer}
@@ -131,7 +131,10 @@ body:has(.version-pill) .site-footer-bottom{padding-bottom:96px}
 .site-feedback .site-feedback-failed{position:absolute;right:0;bottom:calc(100% + 8px);width:220px;margin:0;padding:12px 16px;border:1px solid var(--site-line);border-radius:var(--radius-panel);background:var(--site-paper);color:var(--site-ink);font-size:13px;line-height:1.5}
 .site-feedback>button:focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
 @media(hover:hover){.site-feedback>button:hover{border-color:var(--site-ink)}}
-@media(max-width:650px){.site-feedback.content-page{bottom:calc(64px + env(safe-area-inset-bottom))}body:has(.site-feedback) .search-dock.content-page{padding-right:116px}body:has(.site-feedback):not(:has(.search-dock)) .version-pill.content-page{--lift:120px}body:has(.version-pill) .site-footer>.site-footer-bottom{padding-bottom:180px}}
+@media(max-width:650px){.site-feedback.content-page{z-index:31;right:calc(4px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));gap:0}.site-feedback>button{border-color:transparent;background:none}
+body:has(.site-feedback) .site-tabbar{padding-inline:4px calc(96px + env(safe-area-inset-right));grid-auto-columns:minmax(max-content,1fr)}
+body:has(.version-pill) .site-footer>.site-footer-bottom{padding-bottom:128px}}
+@media(max-width:380px){body:has(.site-feedback) .site-tabbar{padding-inline:2px calc(92px + env(safe-area-inset-right));grid-auto-columns:auto}body:has(.site-feedback) .site-tabbar a{font-size:12px}}
 @media(min-width:801px){.site-feedback.content-page{right:min(24px,(max(48px,(100% - 1280px)/2) - 36px)/2);bottom:24px;flex-direction:column}.site-feedback>button{width:36px;height:auto;padding:16px 0;writing-mode:vertical-rl}.site-feedback>button svg{display:none}.site-feedback>button span{display:block}}
 .site-feedback>.site-jump{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .feedback-dialog textarea{display:block;width:100%;min-height:132px;margin-bottom:16px;padding:12px 16px;border:1px solid var(--site-line);border-radius:var(--radius-control);background:var(--fill-1);color:var(--site-ink);font:inherit;font-size:16px;line-height:1.5;resize:vertical}

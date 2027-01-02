@@ -116,12 +116,4 @@ body:has(.material-viewer[open]){overflow:hidden}
  .insp-work .insp-crumbs{font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px}
  .insp-work .insp-work-tools{gap:1px}
 }
-
-/* Keep the two utilities clear of the material notes on a phone. */
-@media(max-width:650px){
- body:has(.insp-page-detail .insp-work):has(.site-tabbar):has(.site-feedback):not(:has(.search-dock)) .site-tabbar{padding-inline:4px calc(100px + env(safe-area-inset-right));grid-auto-columns:minmax(max-content,1fr)}
- body:has(.insp-page-detail .insp-work):has(.site-tabbar):not(:has(.search-dock)) .site-feedback.content-page{z-index:31;right:calc(4px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));gap:4px}
-}
-@media(max-width:380px){body:has(.insp-page-detail .insp-work) .site-tabbar a{font-size:12px}}
-
 }

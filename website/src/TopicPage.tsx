@@ -39,24 +39,24 @@ export function TopicPage({ topic, ready }: { topic: Topic; ready: boolean }) {
   const nameOf = (id: string) => { const r = referenceOf(id); return r ? titleOf(r, at) : id; }, title = branded(c(topic.metaTitle));
   useEffect(() => { document.title = title; document.documentElement.lang = locales[language].htmlLang; }, [language, title]);
   return <main className="content-page collection-page topic-page" lang={at === language ? undefined : 'zh-CN'}><SiteHeader language={language}/>
-    <header className="content-hero site-shell collection-hero"><h1>{c(topic.title)}</h1><p className="collection-intro is-open">{c(topic.intro)}</p></header>
+    <header className="content-hero site-shell topic-hang collection-hero"><h1>{c(topic.title)}</h1><p className="collection-intro is-open">{c(topic.intro)}</p></header>
     {!ready && <div className="site-shell"><p className="collection-draft" role="note">{l('draft')}</p></div>}
-    <section className="site-shell topic-section"><h2>{l('intent')}</h2><p className="topic-lede">{c(topic.intent)}</p>
-      <h3>{l('approaches')}</h3><ol className="topic-approaches">{topic.approaches.map(a => <li key={a.id}><a href={`#${a.id}`}><b>{c(a.name)}</b></a> <span>{c(a.summary)}</span> <small>{t(count, language)(topic.examples.filter(e => e.approach === a.id).length)}</small></li>)}</ol></section>
-    <section className="site-shell topic-section"><h2>{l('examples')}</h2><p className="topic-note">{l('diagrams')}</p>
+    <section className="site-shell topic-section topic-hang"><h2>{l('intent')}</h2><p className="topic-lede">{c(topic.intent)}</p></section>
+    <section className="site-shell topic-section topic-hang"><h2>{l('approaches')}</h2><ol className="topic-approaches">{topic.approaches.map(a => <li key={a.id}><a href={`#${a.id}`}><b>{c(a.name)}</b></a> <span>{c(a.summary)}</span> <small>{t(count, language)(topic.examples.filter(e => e.approach === a.id).length)}</small></li>)}</ol></section>
+    <section className="site-shell topic-section"><header className="topic-hang"><h2>{l('examples')}</h2><p className="topic-note">{l('diagrams')}</p></header>
       {topic.approaches.map(a => { const list = topic.examples.filter(e => e.approach === a.id); return list.length ? <div key={a.id} id={a.id} className="topic-approach">
-        <h3>{c(a.name)}</h3><ul className="work-grid topic-feed">{list.map(e => { const r = referenceOf(e.id); return r ? <li key={e.id}>
+        <h3>{c(a.name)}</h3><ul className="topic-feed">{list.map(e => { const r = referenceOf(e.id); return r ? <li key={e.id}>
           <a className="collection-card" href={localePath(`/inspiration/${e.id}`, language)}><span className="collection-cover"><TopicDiagram diagram={e.diagram} locale={language} alt={c(e.diagram.alt)}/></span>
             <span className="work-text"><b>{titleOf(r, at)}</b><DiagramTag locale={language}/></span></a>
-          <dl className="topic-when"><dt>{l('use')}</dt><dd>{c(e.useWhen)}</dd><dt>{l('avoid')}</dt><dd>{c(e.avoidWhen)}</dd></dl></li> : null; })}</ul></div> : null; })}</section>
-    <section className="site-shell topic-section"><h2>{l('also')}</h2><p className="topic-note">{linked(c(topic.alsoNote), language)}</p>
+          <dl className="topic-when"><div><dt>{l('use')}</dt><dd>{c(e.useWhen)}</dd></div><div><dt>{l('avoid')}</dt><dd>{c(e.avoidWhen)}</dd></div></dl></li> : null; })}</ul></div> : null; })}</section>
+    <section className="site-shell topic-section"><header className="topic-hang"><h2>{l('also')}</h2><p className="topic-note">{linked(c(topic.alsoNote), language)}</p></header>
       <ul className="topic-also">{topic.also.map(e => <li key={e.id}><a href={localePath(`/inspiration/${e.id}`, language)}>{nameOf(e.id)}</a> <span>{c(e.line)}</span></li>)}</ul></section>
-    <section className="site-shell topic-section"><h2>{l('compare')}</h2><p className="topic-note">{c(topic.comparison.note)}</p>
+    <section className="site-shell topic-section"><header className="topic-hang"><h2>{l('compare')}</h2><p className="topic-note">{c(topic.comparison.note)}</p></header>
       <div className="topic-table" tabIndex={0} role="region" aria-label={l('compare')}><table><thead><tr><th scope="col">{l('page')}</th>{topic.comparison.columns.map(col => <th key={col.key} scope="col">{c(col.label)}</th>)}</tr></thead>
         <tbody>{topic.comparison.rows.map(row => <tr key={row.id}><th scope="row"><a href={localePath(`/inspiration/${row.id}`, language)}>{nameOf(row.id)}</a></th>{topic.comparison.columns.map(col => <td key={col.key}>{c(row.cells[col.key])}</td>)}</tr>)}</tbody></table></div></section>
-    <section className="site-shell topic-section"><h2>{l('brief')}</h2><p className="topic-note">{l('briefNote')}</p>
-      <pre className="guide-code topic-brief">{brief}</pre><button type="button" className="topic-copy" onClick={copy}>{l('copy')}</button><p className="topic-notice" role="status" aria-live="polite">{notice}</p></section>
+    <section className="site-shell topic-section topic-hang"><div><h2>{l('brief')}</h2><p className="topic-note">{l('briefNote')}</p></div>
+      <div><pre className="guide-code topic-brief">{brief}</pre><button type="button" className="topic-copy" onClick={copy}>{l('copy')}</button><p className="topic-notice" role="status" aria-live="polite">{notice}</p></div></section>
     <section className="site-shell collection-faq" aria-labelledby="topic-faq"><h2 id="topic-faq">{l('questions')}</h2><div>{topic.faq.map(([q, a]) => <div key={q.en}><h3>{c(q)}</h3><p>{linked(c(a), language)}</p></div>)}</div></section>
-    {topic.guides.length > 0 && <section className="site-shell topic-section collection-yours"><h2>{l('guides')}</h2><ul className="topic-guides">{topic.guides.map(g => { const title = guideTitles[g]; return title ? <li key={g}><a href={localePath(g, language)}>{t(title, language)}</a></li> : null; })}</ul></section>}
+    {topic.guides.length > 0 && <section className="site-shell topic-section topic-hang collection-yours"><h2>{l('guides')}</h2><ul className="topic-guides">{topic.guides.map(g => { const title = guideTitles[g]; return title ? <li key={g}><a href={localePath(g, language)}>{t(title, language)}</a></li> : null; })}</ul></section>}
     <SiteFooter language={language}/></main>;
 }

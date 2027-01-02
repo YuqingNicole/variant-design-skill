@@ -125,8 +125,7 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
   </div>
   <div className="insp-work-body">
    <div className="insp-work-notes"><Sub className="material-heading">{l('notes')}</Sub><dl className="insp-parts">{takeaway&&<div className="material-study"><dt>{l('reading')}</dt><dd>{takeaway}</dd></div>}{notes?.slice(1).map(n=><div key={n.label}><dt>{n.label}</dt><dd>{upper(n.body)}</dd></div>)}<div><dt>{l('apply')}</dt><dd>{t(item.application,language)}</dd></div></dl>
-    {post&&!permission&&<section className="insp-work-post" aria-label={l('originalPost')}><XPost key={item.id} post={post} url={item.url} locale={language}/></section>}
-    {asPage&&analysis&&<section className="insp-analysis" aria-labelledby={`analysis-${item.id}`}><h2 id={`analysis-${item.id}`}>{l('breakdown')} <small>{l('bdChecked')} {dated(analysis.checkedAt)}</small></h2><h3>{l('bdStructure')}</h3><p>{t(analysis.structure,language)}</p><h3>{l('bdMeasured')}</h3><ul>{t(analysis.measured,language).map(v=><li key={v}>{v}</li>)}</ul><h3>{l('bdLearn')}</h3><p>{t(analysis.learn,language)}</p><h3>{l('bdAvoid')}</h3><p>{t(analysis.avoid,language)}</p><p className="insp-analysis-note">{l('bdUnchecked')}</p></section>}</div>
+    {post&&!permission&&<section className="insp-work-post" aria-label={l('originalPost')}><XPost key={item.id} post={post} url={item.url} locale={language}/></section>}</div>
    <div className="insp-work-facts"><Sub className="material-heading">{l('details')}</Sub><dl className="insp-facts">
      <div><dt>{l('type')}</dt><dd>{item.tag}{aiMade(item)&&<> · <span className="insp-detail-ai">{l('aiMade')}</span></>}</dd></div>
      <div><dt>{l(makerIsSource?'makerSource':'source')}</dt><dd><Source item={item} language={language}/></dd></div>
@@ -135,6 +134,9 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
     {(preview&&isSite(item)||site)&&<p className="insp-caption">{dated(preview?t(preview.capture?f.captureCaption:f.caption,language)(host,preview.capture??preview.fetchedAt??item.checkedAt):t(f.textCaption,language)(host,item.checkedAt,paletteOf(item).length>0))}</p>}
     {permission&&<AuthorizationDetails record={permission}/>}</div>
   </div>
+  {asPage&&analysis&&<section className="insp-analysis" aria-labelledby={`analysis-${item.id}`}><h2 id={`analysis-${item.id}`}>{l('breakdown')} <small>{l('bdChecked')} {dated(analysis.checkedAt)}</small></h2>
+   <div><div><h3>{l('bdStructure')}</h3><p>{t(analysis.structure,language)}</p></div><div><h3>{l('bdMeasured')}</h3><ul>{t(analysis.measured,language).map(v=><li key={v}>{v}</li>)}</ul></div><div><h3>{l('bdLearn')}</h3><p>{t(analysis.learn,language)}</p></div><div><h3>{l('bdAvoid')}</h3><p>{t(analysis.avoid,language)}</p></div></div>
+   <p className="insp-analysis-note">{l('bdUnchecked')}</p></section>}
   {asPage&&<Related item={item} rows={rows} locale={language}/>}
   {asPage&&<div className="insp-work-end"><div className="insp-work-links"><DetailLinks id={item.id} locale={language}/></div>
    <section className="insp-yours" aria-labelledby={`yours-${item.id}`}><h2 id={`yours-${item.id}`}>{l('yours')}</h2><p>{l('yoursNote')}</p><a className="insp-pill" href={localePath('/docs/install',language)}>{l('installSkill')}</a></section></div>}

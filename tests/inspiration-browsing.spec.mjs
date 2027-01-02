@@ -448,23 +448,25 @@ test('the first row of work stands high on the first screen, on a desktop and on
  }
 });
 
-// M7: on phones the Jump and Feedback buttons, and the home's search field, stood on the text whichever way the reader went.
-for(const reducedMotion of ['no-preference','reduce'])test(`phones: what floats over the text leaves on the way down and is back on the way up, ${reducedMotion}`,async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion});
- for(const route of ['/zh','/docs/install']){
-  await page.goto(route);await hydrated(page);const round=page.locator('.site-feedback>button'),search=page.locator('.search-dock .insp-search-open'),bar=page.locator('nav.site-tabbar');
-  const shown=async()=>[...await round.evaluateAll(bs=>bs.map(b=>getComputedStyle(b).opacity)),...await search.evaluateAll(bs=>bs.map(b=>getComputedStyle(b).opacity))],all=v=>Array(route==='/zh'?3:2).fill(v);
+// M7: the home's search field on phones, and the Jump and Feedback buttons on small tablets, stood on the text whichever way the reader went.
+// On phones the two buttons are part of the tab bar and stay (docs/design-system.md 12.41).
+for(const reducedMotion of ['no-preference','reduce'])test(`narrow screens: what floats over the text leaves on the way down and is back on the way up, ${reducedMotion}`,async({page})=>{
+ await page.emulateMedia({reducedMotion});
+ for(const [route,width] of [['/zh',390],['/docs/install',700]]){
+  await page.setViewportSize({width,height:844});await page.goto(route);await hydrated(page);const round=page.locator('.site-feedback>button'),search=page.locator('.search-dock .insp-search-open'),bar=page.locator('nav.site-tabbar');
+  const float=width<651?search:round,shown=()=>float.evaluateAll(bs=>bs.map(b=>getComputedStyle(b).opacity)),all=v=>Array(width<651?1:2).fill(v);
   await expect.poll(shown,`${route} top`).toEqual(all('1'));
-  await page.mouse.move(195,400);await page.mouse.wheel(0,900);await expect.poll(shown,`${route} down`).toEqual(all('0'));await expect(bar).toBeVisible();
+  await page.mouse.move(195,400);await page.mouse.wheel(0,900);await expect.poll(shown,`${route} down`).toEqual(all('0'));if(width<651)await expect(bar).toBeVisible();
   // Out of the way for the finger too, and never out of reach of a keyboard.
-  expect(await round.first().evaluate(b=>{const r=b.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('.site-feedback')}),route).toBeNull();
-  if(reducedMotion==='reduce')expect(await round.first().evaluate(b=>getComputedStyle(b).translate)).toBe('none');
-  await page.keyboard.press('Tab');await round.first().focus();await expect.poll(()=>round.first().evaluate(b=>getComputedStyle(b).opacity),`${route} focused`).toBe('1');await round.first().evaluate(b=>b.blur());
+  expect(await float.first().evaluate(b=>{const r=b.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('.site-feedback,.search-dock')}),route).toBeNull();
+  if(reducedMotion==='reduce')expect(await float.first().evaluate(b=>getComputedStyle(b).translate)).toBe('none');
+  await page.keyboard.press('Tab');await float.first().focus();await expect.poll(()=>float.first().evaluate(b=>getComputedStyle(b).opacity),`${route} focused`).toBe('1');await float.first().evaluate(b=>b.blur());
   await page.mouse.wheel(0,-200);await expect.poll(shown,`${route} up`).toEqual(all('1'));
  }
- // A reference's page keeps both inside the tab bar, over nothing, so they stay.
- await page.goto('/zh/inspiration/linear');await hydrated(page);await page.mouse.move(195,400);await page.mouse.wheel(0,900);await expect(page.locator('html[data-away]')).toHaveCount(1);
+ for(const route of ['/zh','/docs/install','/zh/inspiration/linear']){
+ await page.setViewportSize({width:390,height:844});await page.goto(route);await hydrated(page);await page.mouse.move(195,400);await page.mouse.wheel(0,900);await expect(page.locator('html[data-away]')).toHaveCount(1);
  const bar=await page.locator('nav.site-tabbar').boundingBox();for(const b of await page.locator('.site-feedback>button').all()){const box=await b.boundingBox();expect(box.y).toBeGreaterThanOrEqual(bar.y-1);await expect.poll(()=>b.evaluate(e=>getComputedStyle(e).opacity)).toBe('1')}
+ }
 });
 
 // M7: on phones the way into the reference pack was a bare bookmark.
