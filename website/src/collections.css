@@ -10,6 +10,8 @@
 .collection-top h1{grid-column:1/-1;max-width:none;margin:var(--space-2) 0 var(--space-5);font-size:48px;line-height:1.08;letter-spacing:-.015em}
 .collection-top .collection-intro{max-width:62ch;color:var(--site-ink);line-height:1.7}
 .collection-lede{display:grid;gap:var(--space-3);align-content:start}.collection-lede a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+/* Phones only, and only where the button can work: without JavaScript the whole introduction is there. */
+.collection-fold{display:none}
 .collection-facts{padding-top:3px;display:grid;gap:var(--space-2);align-content:start}.collection-facts p{margin:0;max-width:44ch;font-size:13px;line-height:1.6;color:var(--site-muted)}
 /* The index has no criteria, so its count sits under the introduction. */
 .collection-set:not(.collection-one) .collection-facts{grid-column:1;padding-top:var(--space-3)}
@@ -24,9 +26,6 @@
 .collection-channels a[aria-current=page]{color:var(--site-ink);border-bottom-color:var(--site-ink)}.collection-channels .collection-see-all{color:var(--site-ink)}
 .collection-draft{border:1px dashed var(--site-line);border-radius:var(--radius-control);padding:var(--space-2) var(--space-3);font-size:13px;line-height:1.6;color:var(--site-muted);margin:0 0 var(--space-4)}
 .collection-works{padding-bottom:var(--section)}
-.topic-feed{align-items:start}
-/* The name, then whose picture it is, then when to use it: no room is kept for a note these cards do not have. */
-.topic-feed .work-text{height:auto;grid-template-rows:auto 20px;row-gap:var(--space-1)}.topic-feed .work-text small{grid-row:2}
 .collection-card:focus-visible{outline:2px solid var(--site-brand);outline-offset:var(--editorial-focus-gap)}
 /* A group's name and its one line, over its own grid; the questions hang like the page top, heading left. */
 .collection-group{scroll-margin-top:72px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-3) var(--space-7);align-items:baseline;border-top:1px solid var(--site-line);padding-block:var(--space-5) var(--space-6)}
@@ -49,32 +48,54 @@
 @media(max-width:900px){:is(.collection-group,.collection-faq){grid-template-columns:minmax(0,1fr)}.collection-top{grid-template-columns:minmax(0,1fr);row-gap:var(--space-4)}.collection-top h1{margin-bottom:0}.collection-end ul{columns:3}}
 @media(max-width:650px){
   .collection-set{--g:12px;--section:48px}.collection-top{padding-block:0 var(--space-4);row-gap:var(--space-3)}.collection-top h1{margin-top:0;font-size:32px;line-height:1.12}.collection-crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .collection-facts:has(.collection-fold){grid-template-columns:auto 1fr;align-items:center}.collection-criteria{grid-column:1/-1}
   .collection-channels{margin-bottom:var(--space-5)}.collection-strip{gap:var(--space-4)}.collection-strip a{min-height:44px}.collection-channels .collection-see-all{display:none}
   .collection-end{padding-bottom:64px}.collection-end ul{columns:2}.collection-end li a{min-height:44px}.collection-end .collection-yours{flex-direction:column;align-items:flex-start;gap:var(--space-3)}
   .collection-one .site-footer>.site-footer-bottom{padding-top:64px}
 }
-/* Decision topics (TopicPage.tsx): the collection page's type and cards, plus sections, a "use / avoid" list under each card,
-   a table of observations that scrolls sideways on a phone, and the copyable brief. */
+@media(max-width:650px) and (scripting:enabled){
+  .collection-fold{display:inline-flex;align-items:center;justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--site-ink);font:inherit;font-size:14px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .collection-top:not([data-open]) .collection-intro:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .collection-top:not([data-open]) :is(.collection-intro+.collection-intro,.collection-criteria){display:none}
+}
+/* Decision topics (TopicPage.tsx): every part hangs like the questions of a collection, its heading left and its words right, and the
+   examples keep the same two columns, picture left and words right, one a row and all one size. The table and the list of more pages
+   take the full width; the table scrolls sideways on a phone. */
+.topic-hang{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-3) var(--space-7);align-items:start}
+.content-page.topic-page .topic-hang>:is(h1,h2){margin:0}
+@media(max-width:900px){.topic-hang{grid-template-columns:minmax(0,1fr)}}
+/* At 40px the title takes two lines of its column. */
+@media(min-width:901px){.content-page.topic-page .collection-hero h1{font-size:40px;line-height:1.15}}
+.topic-page .topic-hang h2+.topic-note{padding-top:5px}
+.topic-feed{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-7)}
+/* The link holds the picture and the name; "use / avoid" stands under the name, outside the link, in the link's second row. */
+.topic-feed>li{display:grid;grid-template:auto 1fr/minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-7)}
+.topic-feed .collection-card{grid-area:1/1/3/3;display:grid;grid-template:subgrid/subgrid;color:inherit;text-decoration:none}
+.topic-feed .collection-cover{grid-row:1/3;align-self:start;aspect-ratio:var(--card-ratio);border-radius:var(--editorial-cover-radius);overflow:hidden}
+.topic-feed .work-text{grid-column:2;height:auto;padding:0;grid-template-rows:auto 20px;row-gap:var(--space-1)}.topic-feed .work-text small{grid-row:2}
 .topic-section{padding-bottom:72px}.topic-section h2{font-size:32px;margin:0 0 var(--space-4)}.topic-section h3{font-size:24px;margin:var(--space-5) 0 var(--space-3)}
 /* One scale for the page: a part starts 72px below the last (48px on a phone), a group 48px, a group's name sits 12px over its own works. */
-.topic-page .topic-approach{scroll-margin-top:var(--space-5)}.topic-page .topic-approach>h3{margin-top:var(--space-7)}.topic-page .topic-note+.topic-approach>h3{margin-top:var(--space-5)}
-.topic-lede{font-size:18px;line-height:1.7;max-width:680px;margin:0}.topic-note{color:var(--site-muted);line-height:1.75;max-width:680px;margin:0 0 var(--space-4)}
-.topic-approaches{margin:0;padding-left:1.4em;max-width:760px}.topic-approaches li{margin:0 0 var(--space-2);line-height:1.7;color:var(--site-muted)}.topic-approaches b{font-weight:500;color:var(--site-ink)}.topic-approaches small{white-space:nowrap}
+.topic-page .topic-approach{scroll-margin-top:var(--space-5)}.topic-page .topic-approach>h3{margin-top:var(--space-7)}
+.topic-lede{font-size:18px;line-height:1.7;max-width:680px;margin:0}.topic-note{color:var(--site-muted);line-height:1.75;max-width:680px;margin:0}.topic-hang div>h2{margin-bottom:var(--space-3)}
+.topic-approaches{margin:0;padding-left:1.4em}.topic-approaches li{margin:0 0 var(--space-3);line-height:1.7;color:var(--site-muted)}.topic-approaches b{font-weight:500;color:var(--site-ink)}.topic-approaches small{white-space:nowrap}
 @media(max-width:600px){.collection-page .collection-hero{padding-block:var(--space-4) var(--space-2)}.collection-page .collection-hero h1{font-size:32px;margin-bottom:var(--space-3)}.collection-hero .collection-intro{font-size:14px;line-height:1.6}}
 /* An example's structure diagram (TopicDiagram.tsx): drawn in the page's tokens so it follows light and dark mode; the line under the name says it is ours. */
 .topic-diagram{position:relative;display:block;background:var(--site-card)}.ts{display:block;width:100%;height:100%;font-family:var(--font-serif)}
 .ts .k{fill:var(--site-ink)}.ts .m{fill:var(--site-muted);opacity:.55}.ts .s{fill:var(--site-surface)}.ts .p{fill:var(--site-card)}
 .ts .l{fill:none;stroke:var(--site-line);stroke-width:3}.ts .l.s{fill:var(--site-surface)}.ts .o{fill:none;stroke:var(--site-ink);stroke-width:3}.ts .thick{stroke-width:5}.ts .o.s{fill:var(--site-surface)}.ts .o.p{fill:var(--site-card);stroke-width:2}.ts .dash{stroke-dasharray:6 6}
 .ts .raised{stroke:var(--site-line);stroke-width:3}.ts .mt{fill:var(--site-muted)}
-.topic-when{margin:var(--space-2) 0 0;font-size:14px;line-height:1.65;color:var(--site-muted)}.topic-when dt{color:var(--site-ink);font-weight:500;margin-top:var(--space-2)}.topic-when dd{margin:0}
-.topic-table{overflow-x:auto;border-top:1px solid var(--site-line)}.topic-table table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;line-height:1.6}
+.topic-when{grid-area:2/2;align-self:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3) var(--space-5);margin:var(--space-4) 0 0;font-size:16px;line-height:1.65;color:var(--site-muted)}.topic-when dt{color:var(--site-ink);font-weight:500}.topic-when dd{margin:0}
+.topic-table{margin-top:var(--space-5);overflow-x:auto;border-top:1px solid var(--site-line)}.topic-table table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;line-height:1.6}
 .topic-table :is(th,td){text-align:left;vertical-align:top;padding:var(--space-2) var(--space-3) var(--space-2) 0;border-bottom:1px solid var(--site-line)}.topic-table thead th{font-weight:500;color:var(--site-muted)}.topic-table tbody th{font-weight:500;white-space:nowrap}.topic-table td{color:var(--site-muted)}
-.topic-brief{max-width:760px;font-size:15px;line-height:1.75}
+.topic-page .topic-brief{margin-top:0;font-size:15px;line-height:1.75}
 .topic-copy{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font-size:16px;font-weight:500}
 .topic-notice{min-height:1.6em;font-size:13px;color:var(--site-muted)}
 .topic-guides{margin:0;padding-left:1.2em}.topic-guides li{margin:var(--space-2) 0;line-height:1.7}
 .content-page.topic-page .collection-hero{padding-block:var(--space-5) var(--space-7)}
 @media(max-width:650px){.content-page.topic-page .collection-hero{padding-block:var(--space-4) var(--space-6)}.topic-page :is(.topic-table tbody th,.topic-guides) a{display:inline-flex;align-items:center;min-height:44px}.topic-approaches a{padding-block:14px}.topic-table tbody th{padding-top:0}.topic-guides li{margin:0}}
+/* A phone stacks an example: the picture across the page, the name, then use and avoid. */
+@media(max-width:650px){.topic-feed>li{grid-template:auto auto auto/minmax(0,1fr)}.topic-feed .collection-card{grid-area:1/1/3/2}.topic-feed .collection-cover{grid-row:1}.topic-feed .work-text{grid-area:2/1;padding-top:var(--space-3)}.topic-when{grid-area:3/1;grid-template-columns:minmax(0,1fr);margin-top:var(--space-3);font-size:14px}}
+@media(max-width:900px) and (min-width:651px){.topic-when{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.topic-section{padding-bottom:48px}.topic-section h2{font-size:26px}.topic-table table{min-width:640px}}
 /* The index's list of decision topics: plain links under the feed, one per line. */
 .collection-topics{border-top:1px solid var(--site-line);padding-block:var(--space-6) var(--section)}.collection-topics h2{font-size:var(--type-section-size);line-height:var(--type-section-lh);margin:0 0 var(--space-3)}.collection-topics p{color:var(--site-muted);line-height:1.75;max-width:640px;margin:0 0 var(--space-3)}

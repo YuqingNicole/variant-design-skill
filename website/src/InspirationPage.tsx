@@ -350,8 +350,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // The filter panel (FilterPanel.tsx) loads the first time it opens or a link carries `?f=`; it needs the index for its counts.
   const loadPanel=()=>import('./FilterPanel').then(mod=>setPanel(mod));
  useEffect(()=>{if(filters.length&&!Panel)void loadPanel()},[filters.length>0]);
- // On desktop the panel stands above the feed: when it goes, the feed glides up into its place.
- const closeFilters=()=>{const h=document.getElementById('filter-panel')?.offsetHeight;setFiltering(false);if(h)settle(gridRef.current,{translate:[`0 ${h}px`,'0 0']})};
+ // Under 1024px the panel stands above the feed: when it goes, the feed glides up into its place.
+ const closeFilters=()=>{const h=innerWidth<1024&&document.getElementById('filter-panel')?.offsetHeight;setFiltering(false);if(h)settle(gridRef.current,{translate:[`0 ${h}px`,'0 0']})};
  const openFilters=()=>{if(filtering){closeFilters();return}void Promise.all([loadPanel(),loadIndex().catch(()=>{})]).then(()=>setFiltering(true))};
  const changeFilters=(next:string[])=>filter(()=>setFilters(next));
  const fromSheet=(update:()=>void)=>{setSearching(false);scrollTo({top:0,behavior:'instant'});filter(update)};
