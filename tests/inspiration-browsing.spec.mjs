@@ -56,7 +56,7 @@ test('the curated stream includes every kind on the home (Videos is its own page
 // A busy browser reports "not in view" and "in view" in one go. Reading only the first of them left the feed at the batch it had.
 test('the feed loads more when the browser reports the marker leaving and entering together',async({page})=>{
  await page.addInitScript(()=>{const Native=IntersectionObserver;window.IntersectionObserver=class extends Native{constructor(cb,o){super((es,io)=>{const e=es[0];cb(e.target.matches('.insp-more')?[{target:e.target,isIntersecting:false},...es]:es,io)},o)}}});
- await page.goto('/zh');const cards=page.locator('.insp-feed>.insp-card');await expect(cards).toHaveCount(pageSize);await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
+ await page.goto('/zh/browse/web');const cards=page.locator('.insp-feed>.insp-card');await expect(cards).toHaveCount(pageSize);await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
  await page.locator('.insp-more').evaluate(m=>m.scrollIntoView({block:'end'}));await expect.poll(()=>cards.count()).toBeGreaterThan(pageSize);
 });
 
