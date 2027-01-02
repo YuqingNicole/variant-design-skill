@@ -4,6 +4,7 @@
 
 ### Website
 - Website package `0.45.0`: A weekly issue on the home: the home now opens with an issue number, its dates and six picks from the last three weeks of additions, each with why we picked it. All works follows, led by the strongest and most varied references, and its tabs no longer show counts. The sponsor place moved from the sixth card to after the first batch. The issue updates itself when new references are published. On tablets and at 200% zoom, the introduction keeps its full width and the tabs are no longer cut off.
+- Website package `0.46.0`: Easier to get around: going back to a list you had scrolled far down returns to the card you left, with the same works loaded. The first Tab on every page skips the header, a search with no result suggests words that work, a section with no match says when another section has one, and the not-found page opens the search directly. On phones, search closes with a button that says Close, and the English header fits one row on 360 px screens.
 
 ## 1.10.0 — 2027-01-01
 

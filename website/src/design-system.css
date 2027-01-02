@@ -60,7 +60,7 @@
 }
 
 * { box-sizing: border-box; }
-html { color-scheme: dark; scroll-behavior: smooth; background: var(--color-paper); }
+html { color-scheme: dark; background: var(--color-paper); }
 body { margin: 0; min-width: 320px; overflow-x: hidden; color: var(--color-ink); background: var(--color-paper); font-family: var(--font-serif); font-weight: var(--weight-body); line-height: var(--leading-body); }
 button, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }

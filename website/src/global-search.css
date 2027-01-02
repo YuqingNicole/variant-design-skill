@@ -12,7 +12,7 @@
 .gs-field input::placeholder{color:var(--site-muted)}
 .gs-field input::-webkit-search-cancel-button{display:none}
 .gs-close{flex:none;min-width:44px;min-height:44px;border:0;border-radius:var(--radius-control);background:none;color:var(--site-muted);font-family:var(--font-mono);font-size:11px;cursor:pointer}
-.gs-close span{padding:4px 6px;border-radius:4px;background:var(--site-surface)}
+.gs-word{display:none}.gs-key{padding:4px 6px;border-radius:4px;background:var(--site-surface)}
 :is(.gs-close,.gs-chips button,.gs-clear,.gs-retry,.gs-option):focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
 .gs-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 8px 12px}
 .gs-start{padding:16px 12px 8px}
@@ -46,6 +46,7 @@ ul.gs-chips{margin:0;padding:0;list-style:none}
 .gs-retry{margin-left:8px;min-height:36px;padding:0 12px;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;cursor:pointer}
 .gs-empty{padding:32px 12px 24px;text-align:center;color:var(--site-muted);font-size:14px}
 .gs-empty p{margin:0}
+.gs-empty .gs-label{padding:20px 0 10px}.gs-empty .gs-chips{justify-content:center}
 .gs-empty .gs-empty-title{margin-bottom:6px;font-family:var(--font-display);font-size:20px;color:var(--site-ink)}
 .gs-foot{margin:0;padding:10px 20px;border-top:1px solid var(--site-line);font-size:12px;color:var(--site-muted)}
 .gs-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -57,7 +58,9 @@ ul.gs-chips{margin:0;padding:0;list-style:none}
  .gs-panel{width:100%;max-height:none;height:100dvh;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}
  .gs-field{padding-left:16px}
  .gs-field input{height:56px;font-size:17px}
- .gs-foot{display:none}
+ .gs-foot,.gs-key{display:none}
+ /* No Esc key here: the button says what it does. */
+ .gs-close{padding:0 8px;font-family:inherit;font-size:15px;color:var(--site-ink)}.gs-word{display:inline}
  .gs-title{font-size:18px}
 }
 }

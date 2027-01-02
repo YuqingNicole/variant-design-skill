@@ -75,7 +75,7 @@ const m={collections:{zh:'设计合集',en:'Design collections'},withdrawnPack:{
 
  refType:{zh:'参考类型',en:'Reference type'},filters:{zh:'筛选',en:'Filters'},videoType:{zh:'视频类型',en:'Video type'},all:{zh:'全部',en:'All'},search:{zh:'搜索参考',en:'Search references'},searching:{zh:'搜索',en:'Search'},searchPlaceholder:{zh:'搜索作品、风格或品牌',en:'Search work, styles or brands'},clearSearch:{zh:'清除搜索',en:'Clear search'},searchHint:{zh:'筛选 /',en:'Filter /'},
  sort:{zh:'排序',en:'Sort'},curated:{zh:'精选',en:'Curated'},added:{zh:'最近收录',en:'Recently added'},original:{zh:'编辑顺序',en:'Editorial order'},recent:{zh:'最近核对',en:'Recently checked'},byName:{zh:'按名称',en:'By name'},references:{zh:'个参考',en:'references'},openOnX:{zh:'在 X 上打开',en:'Open on X'},
- openSource:{zh:'打开来源',en:'Open source'},noMatches:{zh:'没有匹配结果。试试其他关键词或专题。',en:'No matches. Try another query or topic.'},clear:{zh:'清除筛选',en:'Clear filters'},
+ openSource:{zh:'打开来源',en:'Open source'},noMatches:{zh:'没有匹配结果。试试其他关键词或专题。',en:'No matches. Try another query or topic.'},clear:{zh:'清除筛选',en:'Clear filters'},elsewhere:{zh:'在全部灵感里搜索',en:'Search all inspiration'},
  closing:{zh:'看过之后，做出自己的版本。',en:'After looking, make your own version.'},install:{zh:'安装并开始',en:'Install & start'},studies:{zh:'查看我们的 A/B/C 案例',en:'See our A/B/C cases'},
  checked:{zh:'公开来源核对：2026-10-07；SaaS 首页专题复核：2026-10-29；初创公司首页专题核对：2026-11-01',en:'Public sources checked: 2026-10-07; SaaS homepages topic rechecked: 2026-10-29; startup homepages topic checked: 2026-11-01'},
  unknownDesignerField:{zh:'设计者',en:'designer'},unknownMobile:{zh:'手机端表现',en:'mobile behavior'},unknownRights:{zh:'链接以外的使用权限',en:'rights beyond linking'},listJoin:{zh:'、',en:', '},
@@ -88,6 +88,7 @@ const f={
  pageDescription:{zh:(n:number)=>`精选网站、界面和动效作品，每条都附出处和我们写的笔记：研究什么、用在哪里。目前 ${n} 条。`,en:(n:number)=>`Curated websites, interfaces and motion work, each with its source and our own notes on what to study and where to use it. ${n} so far.`},
  topicNote:{zh:(at:string)=>`链接于 ${at} 复查可访问；研究笔记的观察日期见各条。`,en:(at:string)=>`Links rechecked as reachable on ${at}; each note shows its own observation date.`},
  loadMore:{zh:(n:number)=>`加载更多（还有 ${n} 个）`,en:(n:number)=>`Load more (${n} left)`},
+ colon:{zh:'：',en:': '},
  pageN:{zh:(n:number)=>`第 ${n} 页`,en:(n:number)=>`Page ${n}`}};
 // The video screening room (Videos): its copy sits beside the shared strings above.
 const screen={loading:{zh:'正在加载作品…',en:'Loading works…'},notes:{zh:'正在搜索笔记…',en:'Searching the notes…'},notesFailed:{zh:'笔记没有载入，目前只按名称、作者和标签搜索。',en:'The notes did not load, so only names, makers and tags are searched.'},loadFailed:{zh:'作品没有加载出来，可能是网络中断。',en:'The works did not load. The connection may have dropped.'},retry:{zh:'重试',en:'Try again'}} satisfies Record<string,Localized>;
@@ -140,6 +141,7 @@ export const unknowns=(item:Item,locale:Locale)=>[...(item.designer?[]:[m.unknow
 // Any well-formed id is therefore kept, on this browser and in the account, and the page lists only what it knows, so nobody's notes are lost.
 const wellFormed=(id:string)=>/^[a-z\d][\w-]*$/i.test(id);
 const known=(id:string)=>!indexReady()||references.some(item=>item.id===id)||withdrawnReferences.some(item=>item.id===id);
+const placeKey='variant-feed-place';
 function loadPack():{selection:Pack;error:boolean}{try{const raw=localStorage.getItem(packKey);if(!raw)return {selection:{},error:false};return {selection:parsePack(JSON.parse(raw),wellFormed),error:false}}catch{return {selection:{},error:true}}}
 // Before the first render: what that render shows (main.tsx waits for it). A feed page needs its first batch of cards and a reference its
 // file; a sort, topic, type, filter, query or page number in the address picks other works, so those views load the index and their own.
@@ -368,6 +370,21 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // A type switch scrolls to the top first (instantly), or the shorter list would leave the sentinel in view and page on.
  const moreRef=useRef<HTMLDivElement>(null),countRef=useRef<HTMLParagraphElement>(null),pageFocus=useRef(false);
  const gridRef=useRef<HTMLUListElement>(null);
+ // A reader who goes back (or reloads) far down a feed finds the batches they had and the card they left, where it stood. The browser
+ // restores a height only if the page already has it, and this one starts with one batch, so the tab keeps how many works were drawn,
+ // which one was at the top of the screen and its distance from it (a height would be off once a font or a line wrap changes the page
+ // above). Session storage, because what `pagehide` writes to the history entry is lost on some reloads. The reader's own scroll, key or
+ // tap in the meantime wins. A page kept in the back/forward cache never left.
+ const back=useRef<{n:number;i:number;top:number}|null>(null),here=()=>location.pathname+location.search;
+ useLayoutEffect(()=>{let left;try{left=JSON.parse(sessionStorage.getItem(placeKey)??'null')}catch{/* no storage: the browser does what it can */}
+  if(open||left?.at!==here()||(performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined)?.type==='navigate')return;
+  back.current=left;setVisible(left.n);const stop=()=>{back.current=null},own=['wheel','touchstart','keydown','pointerdown'];own.forEach(e=>addEventListener(e,stop,{passive:true}));return()=>own.forEach(e=>removeEventListener(e,stop))},[]);
+ useLayoutEffect(()=>{const left=back.current;if(!left||pending||waiting||missing||visible<Math.min(left.n,pageLength))return;back.current=null;const card=gridRef.current?.children[left.i];if(card)scrollBy({top:card.getBoundingClientRect().top-left.top,behavior:'instant'})});
+ // Past the first batch the browser leaves the place to us.
+ useEffect(()=>{history.scrollRestoration=visible>pageSize?'manual':'auto'},[visible]);
+ const leaving=useRef(()=>{});leaving.current=()=>{const tops=!open&&visible>pageSize?[...gridRef.current?.children??[]].map(c=>c.getBoundingClientRect().top):[],i=tops.findIndex(y=>y>0);
+  try{if(i<0)sessionStorage.removeItem(placeKey);else sessionStorage.setItem(placeKey,JSON.stringify({at:here(),n:visible,i,top:tops[i]}))}catch{/* as above */}};
+ useEffect(()=>{const go=()=>leaving.current();addEventListener('pagehide',go);return()=>removeEventListener('pagehide',go)},[]);
  // The one card a placement widens (sponsor-slots.ts `sponsoredNow`): none unless a record says so.
  const day=useSponsorDay(),wide=cards.find(c=>c&&sponsoredNow(c,day));
  // A page's cards render only once their batch arrives (reference-library.ts); until then the grid is short and the
@@ -375,7 +392,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const allShown=!missing;
  // A detail opened by its own address renders no feed; closing it mounts the sentinel, which needs a fresh observer.
  const feedMounted=open?.mode!=='page';
- useEffect(()=>{const el=moreRef.current;if(!el||!allShown||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&visible<pageLength)setVisible(v=>v+pageSize)},{rootMargin:'0px 0px 600px 0px'});io.observe(el);return()=>io.disconnect()},[visible,pageLength,allShown,feedMounted]);
+ useEffect(()=>{const el=moreRef.current;if(!el||!allShown||!('IntersectionObserver' in window))return;// One call can hold several reports (a jump while the page is busy); any of them in view counts.
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&visible<pageLength)setVisible(v=>v+pageSize)},{rootMargin:'0px 0px 600px 0px'});io.observe(el);return()=>io.disconnect()},[visible,pageLength,allShown,feedMounted]);
  // Independent filter changes must apply immediately; the shared animation queue keeps only its latest update.
  // Leaving the default view takes the block above the grid away, so the results start at the top.
  const wasHome=useRef(atHome);useEffect(()=>{if(wasHome.current&&!atHome)scrollTo({top:0,behavior:'instant'});wasHome.current=atHome},[atHome]);
@@ -395,6 +413,9 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // On its own page (Videos) the types are the page's only categories, in the place of the Inspiration tabs.
  const countLine=<p className="inspiration-count" role="status" ref={countRef} tabIndex={-1}>{counted} {l('references')}</p>;
  const sortOptions=<><option value="default">{l('curated')}</option><option value="added">{l('added')}</option><option value="curated">{l('original')}</option><option value="checked">{l('recent')}</option><option value="name">{l('byName')}</option></>;
+ const colon=t(f.colon,language);
+ // A section with no match says when another one has some.
+ const elsewhere=Boolean(section&&hits&&counted===0&&rows.some(r=>hits.has(r.id)));
  const clearQuery=()=>{setQuery('');setGlobalScope(false)};
  const clearAll=()=>filter(()=>{setTopic('');setType('');setFilters([]);clearQuery()});
  const Empty=videosPart()?.VideosEmpty,types=(sectionInfo?.types??[]).map(v=>({...v,count:pending?summary.types?.[v.id]??0:rows.filter(r=>sectionOf(r)===section&&videoTypeOf(r)===v.id).length})).filter(v=>v.count);
@@ -416,8 +437,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
       {!section&&<span className="insp-card-in"> · {t(sectionById(sectionOf(item))!.name,language)}</span>}{authorized&&` · ${rightsLabel(item,language)}`}{kind&&<span className="insp-card-kind"> · {t(kind,language)}</span>}
       {!page&&<span className="insp-visually-hidden">{[paid?l('sponsored'):'',authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).map(v=>` · ${v}`)}</span>}</CardText>
     </a>
-    {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${name}`}><Icon d={icons.save}/></button>}
-    <a className="insp-card-out" href={item.url} target="_blank" rel={paid?'sponsored noreferrer':'noreferrer'} aria-label={`${l(post?'openOnX':'openSource')}：${name}`}><Icon d={icons.out}/></a>
+    {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}${colon}${name}`}><Icon d={icons.save}/></button>}
+    <a className="insp-card-out" href={item.url} target="_blank" rel={paid?'sponsored noreferrer':'noreferrer'} aria-label={`${l(post?'openOnX':'openSource')}${colon}${name}`}><Icon d={icons.out}/></a>
    </li>};
  if(withdrawn)return <WithdrawnReferencePage record={withdrawn}/>;
  if(open?.mode==='page'&&openItem)return <main className={`content-page inspiration-page${page?' insp-videos-page':''}`}>{header}<div className="site-shell insp-page-detail">{detailView(openItem,true)}{tail}</div><SiteFooter language={language}/></main>;
@@ -439,7 +460,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
   <section className="site-shell insp-body">
    {/* Phones: results of a search or topic get the query chip and the sort as text tabs, as a notes app's results page does; desktop keeps both in the bar. */}
    {(query||activeTopic||page)&&<div className="insp-result-bar">
-    {query&&<button type="button" className="insp-query-chip" aria-label={`${l('clearSearch')}：${query}`} onClick={()=>filter(clearQuery)}>{l('searching')}：{query}<Icon d={icons.close}/></button>}
+    {query&&<button type="button" className="insp-query-chip" aria-label={`${l('clearSearch')}${colon}${query}`} onClick={()=>filter(clearQuery)}>{l('searching')}{colon}{query}<Icon d={icons.close}/></button>}
     {page&&!waiting&&countLine}
     <div className="insp-result-sort" role="radiogroup" aria-label={l('sort')}>{([['default','curated'],['added','added'],['curated','original'],['checked','recent'],['name','byName']] as const).map(([value,key])=><button key={value} type="button" role="radio" aria-checked={sort===value} onClick={()=>filter(()=>setSort(value))}>{l(key)}</button>)}</div>
     {page&&<select className="insp-result-select" aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}>{sortOptions}</select>}
@@ -459,14 +480,14 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     {pageSlots(pageAt,pages).map(({n,gap,phone,phoneGap})=><span key={n} className="insp-page-slot" data-wide={!phone||undefined}>{(gap||phoneGap)&&<span className="insp-page-gap" data-phone={!gap||undefined} aria-hidden="true">…</span>}<button type="button" aria-label={fl('pageN')(n)} aria-current={n===pageAt?'page':undefined} onClick={()=>goToPage(n)}>{n}</button></span>)}
     <button type="button" disabled={pageAt>=pages} onClick={()=>goToPage(pageAt+1)}><span>{l('pageNext')}</span><Icon d={icons.next}/></button>
    </nav>}
-   {!waiting&&(!waitingNotes||searchFailed)&&counted===0&&!page&&<p className="inspiration-empty">{l('noMatches')} <button type="button" onClick={clearAll}>{l('clear')}</button></p>}
+   {!waiting&&(!waitingNotes||searchFailed)&&counted===0&&!page&&<div className="inspiration-empty"><p>{l('noMatches')}</p><div><button type="button" onClick={clearAll}>{l('clear')}</button>{elsewhere&&<a className="insp-elsewhere" href={`${localePath('/',language)}?${new URLSearchParams({q:typed})}`}>{l('elsewhere')}</a>}</div></div>}
    {!waiting&&(!waitingNotes||searchFailed)&&counted===0&&page&&Empty&&<Empty language={language} query={query} types={types} onType={id=>filter(()=>{clearQuery();setType(id)})} onClear={clearAll}/>}
    {tail}
    <section className="content-closing"><h2>{l('closing')}</h2><a className="content-button" href={localePath('/docs',language)}>{l('install')}</a>{showCases&&<a className="content-secondary" href={localePath('/cases',language)}>{l('studies')}</a>}<p className="inspiration-count">{l('checked')}</p></section>
   </section>
   <div className={`site-shell insp-end${page?' insp-end-videos':''}`}><p className="insp-end-links">{pageLinkItems}</p><p className="insp-end-rights">{rightsItems}</p></div>
   <dialog ref={dialogRef} className="insp-dialog" aria-label={openItem?.name} onCancel={e=>{e.preventDefault();close()}} onKeyDown={e=>{if(e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof Element&&e.target.closest('video,iframe'))return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}}} onClick={e=>{if(e.target===e.currentTarget)close()}}>{open?.mode==='modal'&&openItem&&detailView(openItem,false)}</dialog>
-  {docked&&createPortal(<div className="search-dock content-page"><button type="button" className="insp-search-open" aria-haspopup="dialog" aria-label={query?`${l('search')}：${query}`:l('search')} onClick={openSearch}><Icon d={icons.search}/><span className={query?'':'search-dock-placeholder'}>{query||l('searchPlaceholder')}</span></button></div>,document.body)}
+  {docked&&createPortal(<div className="search-dock content-page"><button type="button" className="insp-search-open" aria-haspopup="dialog" aria-label={query?`${l('search')}${colon}${query}`:l('search')} onClick={openSearch}><Icon d={icons.search}/><span className={query?'':'search-dock-placeholder'}>{query||l('searchPlaceholder')}</span></button></div>,document.body)}
   {searching&&Sheet&&<Sheet language={language} query={query} topics={page?[]:inspirationTopics}
    onSearch={q=>fromSheet(()=>{setGlobalScope(false);setQuery(q);setTopic('')})} onTopic={id=>fromSheet(()=>{setTopic(id);clearQuery()})} onClose={()=>setSearching(false)}/>}
   <SiteFooter language={language}/></main>

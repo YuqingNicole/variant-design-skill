@@ -74,7 +74,9 @@ div.insp-thumb{position:relative;display:grid;grid-template-rows:auto auto auto 
 .insp-more{display:flex;justify-content:center;padding:var(--space-6) 0}
 .insp-more button,.inspiration-empty button,.inspiration-dismiss,.inspiration-pack fieldset button{height:32px;padding:0 var(--space-4);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font-size:14px}
 .inspiration-empty{padding:60px 0;color:var(--site-muted)}
-.inspiration-empty button{margin-left:var(--space-2)}
+.inspiration-empty p{margin:0 0 var(--space-4)}.inspiration-empty>div{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5)}
+.insp-elsewhere{text-underline-offset:6px;text-decoration-thickness:1px}
+@media(max-width:650px){.inspiration-empty{padding:var(--space-5) 0 var(--space-7)}:is(.inspiration-empty button,.insp-elsewhere){min-height:44px}.insp-elsewhere{display:inline-flex;align-items:center}}
 
 .insp-detail-notes{display:flex;flex-direction:column;min-width:0}
 .insp-detail-label{margin:0;font-size:12px;color:var(--site-muted)}
@@ -336,8 +338,10 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
  .insp-end-links{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}.insp-end a{display:inline-flex;align-items:center;min-height:44px}
 }
 /* The smallest phones (320px): the wordmark stays whole (a phone requirement in tests/landing.spec.mjs); the buttons get tighter and,
-   with Sign in as a third button, the header may wrap to a second row as it did before. */
-@media(max-width:360px){.site-nav{gap:6px;flex-wrap:wrap}.site-nav .site-nav-end{gap:2px}.site-nav .site-nav-end>*,.site-nav .site-nav-end .site-connect,.site-nav .site-nav-end .site-language{padding-inline:8px}}
+   with Sign in as a third button, the header may wrap to a second row as it did before. From 340px one row holds it all: many Android phones are 360px wide. */
+@media(max-width:375px){html body .content-page .site-nav .site-nav-end :is(.site-connect,.site-account){padding-inline:14px}}
+@media(min-width:340px) and (max-width:360px){.site-nav{gap:6px}.site-nav .site-nav-end{gap:0}}
+@media(max-width:339px){.site-nav{gap:6px;flex-wrap:wrap}.site-nav .site-nav-end{gap:2px}.site-nav .site-nav-end>*,.site-nav .site-nav-end .site-connect,.site-nav .site-nav-end .site-language{padding-inline:8px}}
 
 /* Phones, notes-app search (2026-11-22, maintainer): the bar is one row of channel tabs and a search icon (not pinned over the list, as before); search and sort
    live in a full-screen sheet (SearchSheet.tsx). Website covers fill a 4:3 frame instead of floating on a grey 4:5 mat. Sizes,

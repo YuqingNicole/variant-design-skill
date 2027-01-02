@@ -2,7 +2,9 @@
  * detail pages, reduced motion, smooth scrolling), so they stay shared while styles.css loads only with the workbench. Same order as before. */
 @layer base {
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Only a link within the page glides (index.html marks it). On every scroll it also animated what nobody asked to watch: a reload finding its
+   place again, and Tab moving to something off the screen. */
+@media (prefers-reduced-motion: no-preference) { html.to-anchor { scroll-behavior: smooth; } }
 body { margin: 0; min-width: 320px; overflow-x: hidden; background: var(--color-paper); font-family: var(--font-serif); font-weight: var(--weight-body); line-height: var(--leading-body); }
 button, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
