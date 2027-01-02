@@ -124,7 +124,9 @@ export const moduleSource = part => `export const items=${JSON.stringify(part.it
 // A card's link preview is its picture and size; the dates are only for the detail.
 const cardPreview = ({ image, width, height }) => ({ image, ...(width && height ? { width, height } : {}) });
 const mapped = (record, fn) => Object.fromEntries(Object.entries(record).map(([id, v]) => [id, fn(v)])), pictures = part => ({ previews: mapped(part.previews, cardPreview), media: mapped(part.media, cardMedia) });
-export const cardsSource = (part, locale, summary = null) => moduleSource({ items: part.items.map(r => cardOf(r, locale)), ...pictures(part) }) + `export const summary=${JSON.stringify(summary)};`;
+// A post's words are only drawn where we have no picture of it (InspirationPage Thumb); with one, they come with the record (2027-01-02).
+const unread = (card, media) => card.post && media[card.id] ? { ...card, post: { ...card.post, text: '' } } : card;
+export const cardsSource = (part, locale, summary = null) => moduleSource({ items: part.items.map(r => unread(cardOf(r, locale), part.media)), ...pictures(part) }) + `export const summary=${JSON.stringify(summary)};`;
 // A record in one language: every text in it keeps only what a page in `locale` shows (src/i18n/localized.ts `t`).
 export const inLanguage = (value, locale) => { if (Array.isArray(value)) return value.map(v => inLanguage(v, locale)); if (!value || typeof value !== 'object') return value;
   if ('zh' in value && Object.keys(value).every(k => k in cardLocales)) { const l = cardLocales[locale].find(k => value[k] !== undefined && value[k] !== '') ?? 'zh'; return { [l]: value[l] }; }
