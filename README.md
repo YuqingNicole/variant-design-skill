@@ -171,7 +171,7 @@ claude plugin install variant-references@variant-design
 
 Codex lists both skills after a clone or a full install. Installing the small one again next to the main one only lists it twice.
 
-**Adding this repository to Codex as a plugin marketplace installs only the small skill and the library server, not the main skill.** For the main skill in Codex, clone it or use `npx skills add` as above.
+**Adding this repository to Codex as a plugin marketplace installs only the small skill and the library server, not the main skill, whichever of the two plugins you pick** (checked with Codex 0.153.4 and 0.180.0). For the main skill in Codex, clone it or use `npx skills add` as above.
 
 ### Other agents and updates
 

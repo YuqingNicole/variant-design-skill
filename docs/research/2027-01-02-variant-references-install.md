@@ -10,7 +10,9 @@
 | skills CLI，`--skill variant-references` | 只有 `variant-references`，文件夹里两个文件 | 同上 |
 | Claude Code 2.1.354 插件 `variant-references` | 插件单独装上 | `claude mcp list` 显示已连接 |
 | 两个 Claude Code 插件都装 | 两个插件都启用 | 只出现一次，已连接 |
-| 把仓库作为 Codex 插件市场（用占位技能测，0.180.0） | 只有 `variant-references` | 已接上 |
+| 把仓库作为 Codex 插件市场（0.153.4、0.180.0），装 `variant-design` 或 `variant-references` 插件 | 都只有 `variant-references` | 已接上 |
+
+第二个插件起初以 `./skills/variant-references` 为来源。Claude Code 正常，但 Codex 只装上灵感库服务，没有技能，因为它只读插件里的 `skills/` 文件夹。改成以仓库根目录为来源、只列出这一个技能之后，两边都正常；代价是插件缓存里有整个仓库。
 
 ## 会不会被调用
 

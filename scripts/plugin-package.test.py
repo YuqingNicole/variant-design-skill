@@ -59,9 +59,8 @@ class PackageTests(unittest.TestCase):
         marketplace = json.loads((root/'.claude-plugin/marketplace.json').read_text())
         [entry, small] = marketplace['plugins']
         self.assertEqual((marketplace['name'], entry['name'], entry['source'], entry['skills']), ('variant-design', 'variant-design', './', ['./']))
-        self.assertEqual((small['name'], small['source'], small['skills']), ('variant-references', './skills/variant-references', ['./']))
-        # Its folder has no .mcp.json, so the entry connects the library when it is installed alone.
-        self.assertEqual(small['mcpServers'], json.loads((root/'.mcp.json').read_text())['mcpServers'])
+        self.assertEqual((small['name'], small['source'], small['skills']), ('variant-references', './', ['./skills/variant-references']))
+        # Codex reads only a plugin's skills/ folder: with the skill's own folder as source it installs the server without the skill.
 
     def test_no_plugin_manifest_sits_beside_the_router(self):
         # Codex names a skill after a plugin manifest next to it: $variant-design would become

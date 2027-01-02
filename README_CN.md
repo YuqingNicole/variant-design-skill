@@ -169,7 +169,7 @@ claude plugin install variant-references@variant-design
 
 克隆或完整安装之后，Codex 会列出两个技能。在主技能旁边再装一次小技能，只会让它在列表里出现两次。
 
-**把本仓库作为插件市场添加到 Codex，只会装上小技能和灵感库服务，不会装上主技能。**在 Codex 里用主技能，请按上面的方法克隆，或者用 `npx skills add`。
+**把本仓库作为插件市场添加到 Codex，两个插件选哪个都只会装上小技能和灵感库服务，不会装上主技能**（已在 Codex 0.153.4 和 0.180.0 上验证）。在 Codex 里用主技能，请按上面的方法克隆，或者用 `npx skills add`。
 
 ### 其他 Agent 和更新
 
