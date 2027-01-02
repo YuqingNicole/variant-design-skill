@@ -20906,6 +20906,30 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/life-magazine/"
+  },
+  {
+    "id": "gass",
+    "name": "GASS Records",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://www.gass.zone/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把唱片厂牌的发行与链接列表做成一面喧闹的海报墙，让一支香烟随滚动越烧越短。 素材：红底花体 GASS 字标与 “sensational record label” → 黑粉欧普图形和香烟 → 棋盘格导航条 → “MAMIKO MOTTO — KIOSK RESIDENCY” 等 LINK 横条 → “CHEVEL — GLASS BRIDGE” 等 RELEASE 横条 → 浅蓝页脚 “INFO@GASS.ZONE”。 手法：每条先用小字标明类别和标题，再用超大细体无衬线字横贯并裁出屏幕；红、墨绿、淡紫换色分行，桃色圆角标签里放两款特制字形；香烟固定在右侧，烟灰位置对应滚动进度。",
+      "en": "Idea: Turn a record label's releases and links into a loud poster wall, with a cigarette that burns down as you scroll. Elements: Swash GASS wordmark on red, \"sensational record label\" → op-art panel and cigarette → checkerboard nav → LINK bands (\"MAMIKO MOTTO — KIOSK RESIDENCY\") → RELEASE bands (\"CHEVEL — GLASS BRIDGE\") → \"INFO@GASS.ZONE\" footer. Technique: Small label rows sit above huge, thin, cropped sans titles; bands change colour; peach tabs hold custom lettering; the cigarette stays at right as a progress bar."
+    },
+    "application": {
+      "zh": "音乐厂牌、活动或文化品牌网站：把滚动进度做成一件会变化的品牌物件，并用小字标题配超大裁切字，让纯文字列表也有画面感。",
+      "en": "music label, event or culture sites: make scroll progress a brand object that changes, and pair small labels with huge cropped titles to enliven a text list."
+    },
+    "publisher": "GASS Records",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2027-01-02",
+    "addedAt": "2027-01-02T07:00:31.302Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://siiimple.com/gass-records/"
   }
 ];
 

@@ -2044,5 +2044,14 @@
     "image": "/covers/new-life-1d406b75",
     "capture": "2027-01-01",
     "source": "https://framerusercontent.com/images/lTSIfq6DKxUTAzXBe2cMgUgw4uw.jpg"
+  },
+  "gass": {
+    "image": "https://www.gass.zone/static/og.jpg",
+    "title": "GASS  Records",
+    "description": "GASS Records, 2022. Featuring Goodnight, Chevel, Body Mechanic, Blaqstarr, Dreamtrak and more.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2027-01-02"
   }
 }

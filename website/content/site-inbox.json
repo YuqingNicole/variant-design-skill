@@ -15461,7 +15461,125 @@
         "at": "2027-01-01T07:00:37.316Z"
       },
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "onepagelove-supah-it",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/supah",
+      "link": "https://supah.it/",
+      "title": "Supah",
+      "publishedAt": "2027-01-01T11:36:40.000Z",
+      "foundAt": "2027-01-02T07:00:19.341Z",
+      "status": "rejected",
+      "reason": "Veto profile / portfolio: The page is the personal portfolio of one individual, introduced as \"Fabio Ottaviani, aka Supah. Creative developer at studiogusto\" above a list of their selected work, not the site of a studio, brand or product.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "profile"
+        ],
+        "scores": {},
+        "at": "2027-01-02T07:00:31.302Z"
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    {
+      "id": "csswinner-lab-daikifujita-com",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/d-lab/19681/",
+      "link": "https://lab.daikifujita.com/",
+      "title": "D-LAB",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "foundAt": "2027-01-02T07:00:19.341Z",
+      "status": "rejected",
+      "reason": "Score 28/45 → reject. Weakest: hierarchy 2 (The eye goes straight to the centre and 'Enter' is the only action, but no title, description or navigation explains what the visitor is entering.); concept 3 (Loading as a trip down a glowing tunnel towards 'Enter' is a clear mood, but nothing on screen says what D-LAB is or ties the tunnel to it.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Loading as a trip down a glowing tunnel towards 'Enter' is a clear mood, but nothing on screen says what D-LAB is or ties the tunnel to it."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Layered translucent rings, colour fringing and fine grain hold together as one rich render, though the small '76' counter is hard to read against the bright centre."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The organic, petal-like tunnel is well made, but a neon shader vortex with a percentage counter and an enter button is a familiar WebGL intro."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "The eye goes straight to the centre and 'Enter' is the only action, but no title, description or navigation explains what the visitor is entering."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Colour, grain and serif type stay the same from counter to 'Enter', but only the loading and entry states are visible, so the system is unproven beyond the gate."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One useful move: put the load counter at the tunnel's vanishing point and turn it into the entry button; nothing further is shown."
+          }
+        },
+        "at": "2027-01-02T07:00:31.302Z"
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    {
+      "id": "siiimple-gass-zone",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/gass-records/",
+      "link": "https://www.gass.zone/",
+      "title": "GASS Records",
+      "publishedAt": "2027-01-02T00:46:00.000Z",
+      "foundAt": "2027-01-02T07:00:19.341Z",
+      "status": "published",
+      "entry": "gass",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 41,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "A branded cigarette burns shorter and smokes as you scroll, a scroll indicator that fits a label called GASS and stays in memory."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Hairline rules, tight grotesque setting, a drawn wordmark and custom LINK/RELEASE lettering are deliberate; the cigarette does cover some of the large type."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "Op-art panel, swash wordmark, oversized title bands and a burning cigarette scrollbar make a combination that looks like no template."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The label and its line read at once and small index rows clarify each band, but every row shouts equally and the large titles are cropped."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "Red, dark green, lilac and peach, the checkerboard and the ruled bands carry unchanged from the hero to the footer."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two clear takeaways: turn scroll progress into a brand object, and pair a small static label with an oversized cropped title."
+          }
+        },
+        "at": "2027-01-02T07:00:31.302Z"
+      },
+      "reviewedAt": "2027-01-02"
     }
   ],
-  "updatedAt": "2027-01-01T09:35:22.538Z"
+  "updatedAt": "2027-01-02T07:00:31.302Z"
 }
