@@ -801,15 +801,13 @@ test('a topic narrows the library to its dated references and states what is unk
  await expect(page).not.toHaveURL(/topic=/);
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.by('design-motion')} 个参考`);
 });
-test('the cases grid keeps one labelled sponsor slot after the third case, and it is not a case', async ({page})=>{
- await page.goto('/zh/cases');await hydrated(page);
- const grid=page.locator('.library-grid'),slot=grid.locator('.library-sponsor');
- await expect(slot).toHaveCount(1);await expect(grid.locator('.library-card')).toHaveCount(8);
- await expect(grid.locator(':scope > *').nth(3)).toHaveClass(/library-sponsor/);
- await expect(slot).toHaveAttribute('aria-label','赞助');await expect(slot.locator('b')).toHaveText('赞助');
- await expect(slot.locator('a')).toHaveAttribute('href','/zh/sponsor');
- await page.goto('/zh/c/landing');await expect(page.locator('.library-sponsor')).toHaveCount(0);
- await page.goto('/cases');await expect(page.locator('.library-sponsor b')).toHaveText('Sponsored');await expect(page.locator('.library-sponsor a')).toHaveAttribute('href','/sponsor');
+test('without a booking the cases grid holds cases only, and a phone shows each case as one picture', async ({page})=>{
+ const today=new Date().toISOString().slice(0,10),booked=JSON.parse(fs.readFileSync(new URL('../website/src/sponsor-slots.json',import.meta.url),'utf8')).filter(s=>(s.placement??'cases')==='cases'&&s.from<=today&&today<s.until).length;
+ for(const route of ['/zh/cases','/cases']){await page.goto(route);await hydrated(page);
+  await expect(page.locator('.library-sponsor')).toHaveCount(booked?1:0);await expect(page.locator('.library-grid>.library-card')).toHaveCount(8);await expect(page.locator('.library-grid>*')).toHaveCount(booked?9:8)}
+ const shown=()=>page.locator('.library-card').evaluateAll(cards=>cards.map(c=>{const box=c.querySelector('.library-card-image').getBoundingClientRect(),on=[...c.querySelectorAll('.library-card-panel')].map(p=>p.getBoundingClientRect()).filter(p=>p.width>0);return [on.length,Math.round(box.width-on[0].width)]}));
+ expect((await shown()).every(([n])=>n===3)).toBe(true);
+ await page.setViewportSize({width:390,height:844});expect(await shown()).toEqual(Array(8).fill([1,0]));
 });
 // The home feed's sponsor place (owner, 2026-12-27): on the default home and only there, after the grid's first batch (2027-01-01; it was the sixth card).
 test('the default home feed keeps one labelled sponsor card after its first batch, and nothing else gives way to it', async ({page})=>{
@@ -1891,7 +1889,7 @@ test('a feedback dialog that cannot be fetched says so, and a reload brings it b
  const alert=page.locator('.site-feedback').getByRole('alert');await expect(alert).toContainText('did not load');await expect(alert.getByRole('link')).toHaveAttribute('href',/issues\/new$/);await expect(alert).toBeInViewport({ratio:1});
  await page.unroute(/\/assets\/FeedbackDialog-/);await page.reload();await hydrated(page);await button.click();await expect(page.getByRole('dialog',{name:'Feedback',exact:true})).toBeVisible();await expect(alert).toHaveCount(0);
 });
-test('the feedback button stays outside the content on desktops, clear of the phone bars, and off the last lines of a page',async({page})=>{
+test('the feedback button stays outside the content on desktops, in the tab bar on phones, and off the last lines of a page',async({page})=>{
  const box=()=>page.evaluate(()=>{const r=s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return{left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}};
   return{button:r('.site-feedback-button'),jump:r('.site-jump'),shell:r('.site-nav.site-shell'),tabs:r('.site-tabbar'),dock:r('.search-dock button'),wide:document.documentElement.scrollWidth-document.documentElement.clientWidth,clientWidth:document.documentElement.clientWidth}});
  for(const route of ['/','/zh'])for(const width of [801,1024,1280,1376,1440,1920]){
@@ -1900,9 +1898,12 @@ test('the feedback button stays outside the content on desktops, clear of the ph
  }
  for(const route of ['/','/zh'])for(const width of [360,390,430]){
   await page.setViewportSize({width,height:844});await page.goto(route);await hydrated(page);await expect(page.locator('.search-dock')).toBeVisible();
-  const b=await box(),at=`${route} ${width}`;expect([b.button.width,b.button.height],at).toEqual([44,44]);expect(b.button.bottom,at).toBeLessThanOrEqual(b.tabs.top);
-  // The search field, quick jump and Feedback share one row, 8px apart.
-  expect(b.jump.left-b.dock.right,`${at}: beside the search field`).toBeCloseTo(8,0);expect(b.button.left-b.jump.right,at).toBeCloseTo(8,0);expect(b.jump.top,at).toBeCloseTo(b.button.top,0);expect(b.button.top,at).toBeCloseTo(b.dock.top,0);expect(b.wide,at).toBeLessThanOrEqual(0);
+  const b=await box(),at=`${route} ${width}`;expect([b.button.width,b.button.height],at).toEqual([44,44]);expect([b.jump.width,b.jump.height],at).toEqual([44,44]);
+  // Quick jump and Feedback stand at the end of the tab bar, after its last link, so the page keeps its text and the search field the full width.
+  for(const r of [b.jump,b.button]){expect(r.top,at).toBeGreaterThanOrEqual(b.tabs.top);expect(r.bottom,at).toBeLessThanOrEqual(b.tabs.bottom)}
+  expect(b.jump.left,`${at}: after the last tab`).toBeGreaterThanOrEqual(await page.locator('.site-tabbar a').last().evaluate(e=>e.getBoundingClientRect().right));
+  expect(await page.locator('.site-tabbar a').evaluateAll(a=>a.filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().height<44).length),`${at}: tabs`).toBe(0);
+  expect(b.button.left,at).toBeGreaterThanOrEqual(b.jump.right);expect(b.dock.right,`${at}: search field`).toBeCloseTo(width-12,0);expect(b.wide,at).toBeLessThanOrEqual(0);
  }
  // At the end of a page no footer text or link is under it. Short pages, so the home's feed does not have to load to its end.
  for(const width of [390,700,1440])for(const route of ['/skills','/zh/privacy','/docs','/inspiration/linear']){
@@ -2216,18 +2217,43 @@ test('a decision topic keeps one spacing scale, phone links take a finger, and a
  for(const [width,path] of [[1440,'/collections/saas-pricing-page-examples'],[390,'/zh/collections/saas-pricing-page-examples']]){
   await page.setViewportSize({width,height:900});await page.goto(path);await hydrated(page);await page.evaluate(()=>document.fonts.ready);
   const s=await page.evaluate(()=>{const b=e=>e.getBoundingClientRect(),q=x=>document.querySelector(x),groups=[...document.querySelectorAll('.topic-approach')];
-   return {top:b(q('h1')).top-b(q('.site-nav')).bottom,lead:b(q('.topic-section h2')).top-b(q('.collection-intro')).bottom,
+   const feed=[...document.querySelectorAll('.topic-feed>li')].map(li=>[b(li.querySelector('.collection-cover')),b(li.querySelector('b')),b(li)]);
+   return {covers:new Set(feed.map(([c])=>`${Math.round(c.width)}x${Math.round(c.height)}`)).size,share:feed.map(([c,,l])=>c.width/l.width),beside:feed.every(([c,t])=>t.left>=c.right&&Math.abs(t.top-c.top)<8),axis:[...document.querySelectorAll('.topic-hang')].map(h=>Math.round(b(h.lastElementChild).left)),name:Math.round(feed[0][1].left),top:b(q('h1')).top-b(q('.site-nav')).bottom,lead:b(q('.topic-section h2')).top-b(q('.collection-intro')).bottom,
     before:groups.slice(1).map((g,i)=>b(g.querySelector('h3')).top-b(groups[i].querySelector('ul')).bottom),after:groups.map(g=>b(g.querySelector('ul')).top-b(g.querySelector('h3')).bottom),
     words:[...document.querySelectorAll('.topic-feed>li')].map(li=>b(li.querySelector('dt')).top-b(li.querySelector('.topic-diagram-tag')).bottom),
-    covered:[...document.querySelectorAll('.topic-feed>li')].filter(li=>b(li.querySelector('.topic-diagram-tag')).top<b(li.querySelector('.topic-diagram')).bottom).length,
+    covered:[...document.querySelectorAll('.topic-feed>li')].filter(li=>b(li.querySelector('.topic-diagram-tag')).top<b(li.querySelector('.topic-diagram')).bottom&&b(li.querySelector('.topic-diagram-tag')).left<b(li.querySelector('.topic-diagram')).right).length,
     links:[...document.querySelectorAll('.topic-approaches a,.topic-table tbody a,.topic-guides a')].map(a=>b(a).height)}});
   expect(s.top,`${path} top`).toBeLessThanOrEqual(40);expect(s.lead,`${path} lead`).toBeGreaterThanOrEqual(32);
+  // One picture size for every example: beside its words on a desktop, on the column every part of the page hangs from, and across a phone.
+  expect(s.covers,`${path} picture sizes`).toBe(1);if(width>900){expect(s.beside,path).toBe(true);expect(new Set([...s.axis,s.name]).size,`${path} ${s.axis}`).toBe(1)}else expect(s.share.every(v=>v>.99),path).toBe(true);
   for(const g of s.before)expect(g,`${path} before a group`).toBeGreaterThanOrEqual(2*Math.max(...s.after));
   for(const g of s.words)expect(g,`${path} name to advice`).toBeLessThanOrEqual(20);expect(s.covered,`${path} tags over a drawing`).toBe(0);
   if(width<650)for(const h of s.links)expect(h,`${path} link`).toBeGreaterThanOrEqual(44);
  }
  await page.setViewportSize({width:1440,height:900});await page.goto('/inspiration/linear');await hydrated(page);
  const dates=await page.locator('.insp-date').evaluateAll(els=>els.map(e=>e.getClientRects().length));expect(dates.length).toBeGreaterThanOrEqual(3);expect(dates.every(n=>n===1)).toBe(true);
+});
+
+// Phones (docs/design-system.md 12.41): the works come before the long introduction, which opens in place and is always in the page for search and for readers without JavaScript.
+test('a collection on a phone starts with two lines of its introduction and opens the rest in place', async ({page,browser})=>{
+ const look=p=>p.evaluate(()=>{const e=document.querySelector('.collection-intro'),h=x=>x?.getBoundingClientRect().height??0;return {lines:Math.round(h(e)/parseFloat(getComputedStyle(e).lineHeight)),second:h(document.querySelectorAll('.collection-intro')[1]),criteria:h(document.querySelector('.collection-criteria')),work:document.querySelector('.collection-works li').getBoundingClientRect().top}});
+ await page.setViewportSize({width:390,height:844});
+ for(const [route,more,less] of [['/zh/collections/dark-websites','展开介绍','收起'],['/collections/dark-websites','Read more','Show less']]){
+  await page.goto(route);await hydrated(page);const button=page.getByRole('button',{name:more,exact:true});await expect(button).toHaveAttribute('aria-expanded','false');expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  const shut=await look(page);expect([shut.lines,shut.second,shut.criteria],route).toEqual([2,0,0]);expect(shut.work,`${route}: works on the first screen`).toBeLessThanOrEqual(480);
+  await button.click();const back=page.getByRole('button',{name:less,exact:true});await expect(back).toHaveAttribute('aria-expanded','true');const open=await look(page);expect(open.lines).toBeGreaterThan(2);expect(open.second).toBeGreaterThan(0);expect(open.criteria).toBeGreaterThan(0);
+  await back.click();expect(await look(page)).toEqual(shut);
+ }
+ await page.setViewportSize({width:1440,height:900});await expect(page.locator('.collection-fold')).toBeHidden();expect((await look(page)).second).toBeGreaterThan(0);
+ const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}}),plain=await ctx.newPage();await plain.goto('/zh/collections/dark-websites');
+ await expect(plain.locator('.collection-criteria')).toBeVisible();await expect(plain.locator('.collection-fold')).toBeHidden();await ctx.close();
+});
+// A reference's breakdown runs the page's width, two parts a row, not down the left column beside an empty one.
+test('the breakdown of a reference uses both columns on a desktop and one on a phone', async ({page})=>{
+ const at=()=>page.locator('.insp-analysis h3').evaluateAll(h=>h.map(e=>{const b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top)]}));
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh/inspiration/linear');await hydrated(page);const [a,b,c,d]=await at(),facts=await page.locator('.insp-work-facts').boundingBox();
+ expect([a[0],b[0],a[1],c[1]]).toEqual([c[0],d[0],b[1],d[1]]);expect(Math.abs(b[0]-facts.x)).toBeLessThanOrEqual(1);expect(c[1]).toBeGreaterThan(a[1]);
+ await page.setViewportSize({width:390,height:844});expect(new Set((await at()).map(([x])=>x)).size).toBe(1);
 });
 
 // Where the published topic is linked from: the collections index, and two of the entries it uses (not every pricing entry).

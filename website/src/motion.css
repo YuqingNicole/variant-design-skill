@@ -43,14 +43,16 @@ a:hover .work-text b,.library-card a:hover strong{text-decoration-color:currentc
 .insp-thumb-media>.insp-thumb-fallback{visibility:hidden}
 
 /* Phones and small tablets: what floats over the text steps aside while the reader scrolls down and comes back on the way up
-   (scroll-away.ts). It stays reachable by keyboard and screen reader, and shows while it has the focus. A reference's page keeps its two
-   buttons inside the tab bar (material.css), where they cover nothing, so there they stay. */
+   (scroll-away.ts). It stays reachable by keyboard and screen reader, and shows while it has the focus. On phones the two
+   buttons are part of the tab bar (site-system.css), cover nothing and stay; only the search field steps aside. */
 @media(max-width:800px){
 :is(.site-feedback>button,.search-dock .insp-search-open){transition-property:color,background-color,border-color,opacity,scale,translate}
-html[data-away] :is(.site-feedback,.search-dock):not(:focus-within){pointer-events:none}
-html[data-away] :is(.site-feedback>button,.search-dock .insp-search-open):not(:focus-visible){opacity:0;translate:0 12px;pointer-events:none}
 }
-@media(max-width:650px){html[data-away] body:has(.insp-page-detail .insp-work):not(:has(.search-dock)) .site-feedback>button:not(:focus-visible){opacity:1;translate:none;pointer-events:auto}}
+@media(max-width:650px){html[data-away] .search-dock .insp-search-open:not(:focus-visible){opacity:0;translate:0 12px;pointer-events:none}}
+@media(min-width:651px) and (max-width:800px){
+html[data-away] .site-feedback:not(:focus-within){pointer-events:none}
+html[data-away] .site-feedback>button:not(:focus-visible){opacity:0;translate:0 12px;pointer-events:none}
+}
 @media(max-width:800px) and (prefers-reduced-motion:reduce){html[data-away] :is(.site-feedback>button,.search-dock .insp-search-open){translate:none!important}}
 
 /* Layers. A native dialog enters and leaves by itself; React's own overlays leave as a copy (leave.ts). */
@@ -65,8 +67,9 @@ dialog[open],dialog[open]::backdrop{opacity:1;scale:none}
 @keyframes leave{to{opacity:0}}
 @media(min-width:651px){
 .filter-panel.is-leaving{display:none}
-#filter-panel{overflow:clip;overflow-clip-margin:4px;transition:var(--dur-slow) var(--ease-out);transition-property:height,opacity;@starting-style{height:0;opacity:0}}
+#filter-panel{transition:var(--dur-slow) var(--ease-out);transition-property:height,opacity;@starting-style{opacity:0}}
 }
+@media(min-width:651px) and (max-width:1023px){#filter-panel{overflow:clip;overflow-clip-margin:4px;@starting-style{height:0}}}
 @media(max-width:650px){:is(.search-sheet,.filter-panel):not(.is-leaving){animation:insp-rise var(--dur-base) var(--ease-out)}}
 @supports(appearance:base-select){
 select::picker(select){opacity:0;translate:0 -4px;transition:var(--dur-fast) var(--ease-out) allow-discrete;transition-property:opacity,translate,display,overlay}

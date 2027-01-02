@@ -8,7 +8,7 @@ const { sizeFor, placeFor, fan, middle, aimAt, aimByKey, piece, labelsOf, fitLab
 const { jumpSections, mostTags } = await src('quick-jump-data.ts');
 const { sectionOf } = await src('inspiration-sections.ts');
 // About the width of Hanken Grotesk and of Chinese characters; the browser test measures the real fonts.
-const measure = font => text => [...text].reduce((w, c) => w + (c > '\u2e7f' ? 1 : .48) * font, 0);
+const measure = font => text => [...text].reduce((w, c) => w + (c > '\u2e7f' ? 1 : /[fijlrt ]/.test(c) ? .3 : .56) * font, 0);
 const label = (w, h = 17) => [{ lines: ['x'], w, h }];
 const deg = d => d * TAU / 360, size = sizeFor(1440, 900);
 
@@ -77,6 +77,13 @@ test('sections, tags and counts are the pages’ own, in both languages', async 
   }
 });
 
+// The page calls them "Official products", so the ring does too: in full from 390px, and by the name's own first word below.
+test('official products keep their name on a phone', () => {
+  const rows = Array.from({ length: 3 }, (_, i) => ({ id: `r${i}`, category: 'interface', tag: 'App', official: true })), none = { collections: [], docs: 1, guides: 1, skills: 1, versions: 1 };
+  const [section] = jumpSections({ rows, ...none }, 'en'), at = w => { const s = sizeFor(w, 800); return fitLabel({ from: TAU * .1, to: TAU * .3 }, s.ring, labelsOf(section, s.font, measure(s.font))); };
+  assert.equal(section.name, 'Official products');
+  for (const [w, lines] of [[1440, ['Official', 'products']], [390, ['Official', 'products']], [360, ['Official']], [320, ['Official']]]) assert.deepEqual([at(w).fits, at(w).label.lines], [true, lines], `${w}px`);
+});
 test('every label fits inside its segment, level, on phones and desktops in both languages', async () => {
   const lib = readLibrary(), misses = [];
   for (const { index } of [publicSplit(lib, sectionOf), splitReferences(lib.items, sectionOf, lib)]) for (const showDrafts of [true, false]) { const jump = await quickJump(index, lib.facets, showDrafts);

@@ -75,3 +75,22 @@ test('⌘K finds a filter value by name and opens the filtered feed',async({page
  await page.getByRole('dialog').getByRole('combobox').fill('pricing table');
  await expect(page.getByRole('group',{name:'Filters'}).getByRole('option',{name:/Pricing table/})).toHaveAttribute('href',/^\/\?f=patterns(%3A|:)pricing-table$/);
 });
+
+// The panel used to push the works off a desktop's first screen (docs/design-system.md 12.41): it is a column beside them now.
+test('on a desktop the panel stands beside the works, keeps its place while they scroll, and closing it gives the width back',async({page})=>{
+ const look=()=>page.evaluate(()=>{const b=e=>e.getBoundingClientRect(),p=document.querySelector('#filter-panel'),cards=[...document.querySelectorAll('.insp-feed>li')].slice(0,6).map(b);
+  return {panel:p&&{right:b(p).right,top:b(p).top,bottom:b(p).bottom,width:b(p).width},bar:b(document.querySelector('.insp-bar')).bottom,first:{left:cards[0].left,top:cards[0].top},widths:new Set(cards.map(c=>Math.round(c.width))).size,columns:new Set(cards.map(c=>Math.round(c.left))).size,wide:document.documentElement.scrollWidth-document.documentElement.clientWidth}});
+ for(const [width,route,columns] of [[1440,'/zh/browse/web',3],[1024,'/browse/design-motion',2]]){
+  await page.setViewportSize({width,height:900});await page.goto(route);await hydrated(page);const before=await look(),open=page.locator('.insp-filter-open');
+  await open.click();await expect(page.locator('#filter-panel')).toBeVisible();const s=await look();
+  expect(s.first.left,`${width}: beside`).toBeGreaterThan(s.panel.right);expect(Math.abs(s.first.top-before.first.top),`${width}: the works stay where they were`).toBeLessThanOrEqual(1);
+  expect([s.widths,s.columns,s.wide],`${width}`).toEqual([1,columns,0]);
+  await page.evaluate(()=>scrollTo({top:1200,behavior:'instant'}));await expect.poll(async()=>(await look()).panel.top,`${width}: under the bar`).toBeGreaterThanOrEqual((await look()).bar);expect((await look()).panel.bottom).toBeLessThanOrEqual(900);
+  // The last group is reached by scrolling the column, not the page.
+  const y=await page.evaluate(()=>scrollY);await page.locator('.filter-values').last().scrollIntoViewIfNeeded();await expect(page.locator('.filter-values').last()).toBeInViewport();expect(await page.evaluate(()=>scrollY)).toBe(y);
+  await page.keyboard.press('Escape');await expect(page.locator('#filter-panel')).toHaveCount(0);expect((await look()).first.left).toBe(before.first.left);
+ }
+ // Few results: nothing beside the long column is spread out.
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/web?f=industry:fintech');await hydrated(page);await page.locator('.insp-filter-open').click();await expect(page.locator('#filter-panel')).toBeVisible();
+ expect(await page.evaluate(()=>document.querySelector('.insp-feed').getBoundingClientRect().top-document.querySelector('.filter-chips').getBoundingClientRect().bottom)).toBeLessThanOrEqual(24);
+});

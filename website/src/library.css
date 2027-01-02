@@ -165,6 +165,8 @@
  .library-card:has(.library-card-image) .library-card-summary,.library-sponsor .library-card-summary{margin-bottom:var(--space-5)}
  .library-run{margin-top:64px}
  .library-related{margin-top:64px}
- .library-brief b,.library-comparison dt,.library-run dt,.library-card-trio small{font-size:12px}
+ .library-brief b,.library-comparison dt,.library-run dt{font-size:12px}
+ /* A phone is too narrow for three pictures in one card: the recommended direction alone, at the card's full width. */
+ .library-card-trio{display:block}.library-card-trio small,.library-card-panel+.library-card-panel{display:none}.library-card-panel{display:block;height:100%}
 }
 }

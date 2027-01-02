@@ -1,7 +1,7 @@
 import type { Localized } from './i18n/localized';
 import slots from './sponsor-slots.json';
-// Paid placements (RFC-003 step 7): one place on the home feed and one in the cases grid. Until one is booked, each shows its house
-// card, which points to /sponsor. A booked placement is a record in sponsor-slots.json with the dates it runs; it is always
+// Paid placements (RFC-003 step 7): one place on the home feed and one in the cases grid. Until one is booked, the home shows its house
+// card, which points to /sponsor, and the cases grid shows nothing. A booked placement is a record in sponsor-slots.json with the dates it runs; it is always
 // labelled "Sponsored" and linked with rel="sponsored" (see the rules on /sponsor). It never changes which works or cases
 // are listed or in what order, and it carries no reader data, so its picture is a file of ours, not one on the sponsor's server.
 // `placement` says which place it books; a record without one is for the cases grid.

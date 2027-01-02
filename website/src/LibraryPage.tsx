@@ -5,7 +5,7 @@ import type { Language } from './direction-engine';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { cardUrl, categories, coverDirection, entries, evidenceUrl, mediaUrl, repository, type Direction, type Entry } from './library-data';
 import { referenceCount } from './reference-library';
-import { activeSponsorSlot } from './sponsor-slots';
+import { activeSponsorSlot, type SponsorSlot } from './sponsor-slots';
 import './content-pages.css';
 import './library.css';
 import { useLocale } from './i18n/LocaleProvider';
@@ -55,19 +55,18 @@ export type LibraryView = { kind: 'feed' } | { kind: 'category'; id: string } | 
 const sourceLabel = (e: Entry, language: Language) => t(e.source === 'own' ? e.kind === 'verified' ? { zh: '技能产出 · 已验证', en: 'Made with the skill · verified' } : { zh: '概念作品', en: 'Concept study' } : e.source === 'permission' ? { zh: '授权投稿', en: 'Licensed submission' } : { zh: '外部参考', en: 'External reference' }, language);
 const categoryName = (id: string, language: Language) => { const name = categories.find(c => c.id === id)?.name; return name ? t(name, language) : id; };
 
-const sponsorCopy={label:{zh:'赞助',en:'Sponsored'},open:{zh:'了解赞助位',en:'About sponsor slots'},houseTitle:{zh:'这个位置可以介绍你的产品',en:'This slot can introduce your product'},houseText:{zh:'赞助内容一律标注，不影响案例的收录和排序。',en:'Sponsored content is always labelled and never changes which cases are listed or in what order.'},houseTile:{zh:'赞助位',en:'Sponsor slot'}} satisfies Record<string,Localized>;
-// The cases grid keeps a fixed place for one labelled placement: after the third case, so it never leads the list. Not a `.library-card`: it is not a case.
-function SponsorCard({ language }: { language: Language }) {
-  const slot = activeSponsorSlot(), c = (k: keyof typeof sponsorCopy) => t(sponsorCopy[k], language);
-  const href = slot ? slot.url : localePath('/sponsor', language), ext = slot ? { target: '_blank', rel: 'sponsored noopener noreferrer' } : {};
-  return <aside className="library-sponsor" aria-label={c('label')}><a href={href} {...ext}>
-    <span className="library-sponsor-tile">{slot?.image ? <img src={slot.image.src} width={slot.image.width} height={slot.image.height} alt={t(slot.image.alt, language)} loading="lazy" decoding="async"/> : <span>{c('houseTile')}</span>}</span>
-    <span className="library-card-meta"><b>{c('label')}</b> · {slot ? slot.brand : c('open')}</span>
-    <strong>{slot ? t(slot.title, language) : c('houseTitle')}</strong><span className="library-card-summary">{slot ? t(slot.text, language) : c('houseText')}</span>
+const sponsorCopy={label:{zh:'赞助',en:'Sponsored'}} satisfies Record<string,Localized>;
+// The place for one labelled placement, after the third case so it never leads the list, and only while one is booked. Not a `.library-card`: it is not a case.
+function SponsorCard({ language, slot }: { language: Language; slot: SponsorSlot }) {
+  const c = (k: keyof typeof sponsorCopy) => t(sponsorCopy[k], language);
+  return <aside className="library-sponsor" aria-label={c('label')}><a href={slot.url} target="_blank" rel="sponsored noopener noreferrer">
+    <span className="library-sponsor-tile">{slot.image ? <img src={slot.image.src} width={slot.image.width} height={slot.image.height} alt={t(slot.image.alt, language)} loading="lazy" decoding="async"/> : <span>{slot.brand}</span>}</span>
+    <span className="library-card-meta"><b>{c('label')}</b> · {slot.brand}</span>
+    <strong>{t(slot.title, language)}</strong><span className="library-card-summary">{t(slot.text, language)}</span>
   </a></aside>;
 }
 function Card({ entry, language }: { entry: Entry; language: Language }) {
-  // All three directions at a glance: the recommended one large, the other two beside it.
+  // All three directions at a glance: the recommended one large, the other two beside it. Phones show the recommended one alone (library.css).
   const cover = coverDirection(entry), trio = [cover, ...entry.directions.filter(d => d !== cover)];
   // The image area follows the cover screenshot's own shape, kept between 5:4 and 9:5 so a tall phone capture cannot make the card tower over its neighbours. 1440×900 gives 16:10, as before.
   const shape = cover.media[0], ratio = Math.min(1.8, Math.max(1.25, shape.width / shape.height)).toFixed(3);
@@ -80,13 +79,13 @@ function Card({ entry, language }: { entry: Entry; language: Language }) {
 }
 
 function Feed({ category, language }: { category?: string; language: Language }) {
-  const shown = entries.filter(e => !category || e.category === category), used = categories.filter(c => entries.some(e => e.category === c.id));
+  const shown = entries.filter(e => !category || e.category === category), used = categories.filter(c => entries.some(e => e.category === c.id)), slot = activeSponsorSlot();
   return <>
     <header className="content-hero site-shell library-hero">
       <h1>{category ? categoryName(category, language) : t(m.oneBriefThreeDirections,language)}</h1><p>{t(category ? m.compareThreeDirectionsFor : m.exploreOurCasesWith,language)}</p></header>
     <section className="site-shell library-feed" id="works">
       <nav className="content-filters" aria-label={t(m.categories,language)}><a href={localePath('/cases',language)} aria-current={!category ? 'page' : undefined}>{t(m.all,language)}</a>{used.map(c => <a key={c.id} href={localePath(`/c/${c.id}`,language)} aria-current={category === c.id ? 'page' : undefined}>{t(c.name,language)}</a>)}</nav>
-      {shown.length ? <div className="library-grid">{shown.flatMap((e, i) => { const card = <Card key={e.slug} entry={e} language={language}/>; return !category && i === 2 ? [card, <SponsorCard key="sponsor" language={language}/>] : [card]; })}</div> : <p className="library-empty">{t(m.nothingInThisCategory,language)}</p>}
+      {shown.length ? <div className="library-grid">{shown.flatMap((e, i) => { const card = <Card key={e.slug} entry={e} language={language}/>; return slot && !category && i === 2 ? [card, <SponsorCard key="sponsor" language={language} slot={slot}/>] : [card]; })}</div> : <p className="library-empty">{t(m.nothingInThisCategory,language)}</p>}
       <p className="library-more"><a href={localePath('/',language)}>{t({zh:`外部参考：${referenceCount()} 个只附链接的公开设计`,en:`External references: ${referenceCount()} public designs, linked only`},language)}</a> <a href={localePath('/submit',language)}>{t(m.submissionsPermissions,language)}</a></p>
     </section></>;
 }

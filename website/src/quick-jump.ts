@@ -32,7 +32,7 @@ export const margin = 16;
 // The wheel fits the smaller side of the window inside that margin, up to 496px across. The second ring is deep enough for a level
 // label at three o'clock, where the ring is only as wide as it is deep.
 export function sizeFor(width: number, height: number): Size {
-  const radius = Math.floor(Math.min(248, Math.min(width, height) / 2 - margin)), deep = radius < 160 ? 58 : radius < 200 ? 66 : 84, outer = radius - deep - gap, hub = Math.round(outer * (radius < 200 ? .4 : .48));
+  const radius = Math.floor(Math.min(248, Math.min(width, height) / 2 - margin)), deep = radius < 160 ? 58 : radius < 200 ? 66 : 84, outer = radius - deep - gap, hub = Math.round(outer * (radius < 200 ? .38 : .48));
   return { radius, hub, ring: [hub + gap, outer], band: [outer + gap, radius], font: radius < 200 ? 12 : 14 };
 }
 // Beside the button that was pressed, moved in until the whole wheel is on screen. Without a button: the middle.
@@ -62,7 +62,7 @@ export function fitLabel(cell: Cell, [inner, outer]: [number, number], labels: L
   for (const label of labels) for (const off of [0, 2, -2, 4, -4, 6, -6, 8, -8, 12, -12]) {
     const at = put(label, mid + off, true);
     if ([-1, 1].every(i => [-1, 1].every(j => { const x = at.x + i * label.w / 2, y = at.y + j * label.h / 2, r = Math.hypot(x, y);
-      return r <= outer - 2 && r >= inner + 2 && (Math.abs(wrap(Math.atan2(x, -y) - a)) < (cell.to - cell.from) / 2 - (gap / 2 + 2) / r); }))) return at;
+      return r <= outer - 1 && r >= inner + 1 && (Math.abs(wrap(Math.atan2(x, -y) - a)) < (cell.to - cell.from) / 2 - (gap / 2 + 2) / r); }))) return at;
   }
   return put(labels.at(-1)!, mid, false);
 }

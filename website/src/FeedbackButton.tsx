@@ -5,8 +5,8 @@ import { toolRoute } from './tool-route';
 import { JumpButton } from './JumpButton';
 import { watchScroll } from './scroll-away';
 // The quiet "Feedback" button on every page but the full-screen tools (docs/design-system.md 12.29). Desktops: an upright pill in the
-// page's right margin, outside the content's edge, so it never lies over a card. Phones: a round icon above the tab bar, in one row with
-// the home's search field; the row steps aside while the reader scrolls down (scroll-away.ts). The dialog, its copy and the request (FeedbackDialog.tsx) load on the first press.
+// page's right margin, outside the content's edge, so it never lies over a card. Phones: an icon at the
+// end of the tab bar. In between, a round icon in the corner that steps aside while the reader scrolls down (scroll-away.ts). The dialog, its copy and the request (FeedbackDialog.tsx) load on the first press.
 // The quick-jump button (JumpButton.tsx) shares its column, above it.
 const label = { zh: '反馈', en: 'Feedback' };
 const failure = { zh: '反馈没有加载出来。请刷新页面，或者', en: 'Feedback did not load. Reload the page, or ' }, issue = { zh: '打开 GitHub Issue', en: 'open a GitHub issue' };
