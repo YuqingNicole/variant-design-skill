@@ -2,25 +2,43 @@
 
 English | **[中文](./README_CN.md)**
 
-> Open-source agent skill for Codex and Claude Code that turns one design brief into three complete, comparable directions (A/B/C) inside your own project, with scoped edits, snapshot undo and an integration step you can roll back.
+[![skills.sh installs](https://skills.sh/b/YuqingNicole/variant-design-skill)](https://skills.sh/YuqingNicole/variant-design-skill) [![License: MIT](https://img.shields.io/badge/license-MIT-2a6f4e)](LICENSE)
 
-The three directions share the same task, data and functions, and each states what it optimizes and what it gives up. Edits are snapshotted first and never overwrite changes you have not seen.
+**One brief in, three complete design directions out, built in your own project.** A free agent skill for Claude Code, Codex and other local coding agents.
 
----
+| You want to | What the skill does |
+|---|---|
+| See options | Makes three working versions, A, B and C. Each changes one main thing and says what it gains and gives up |
+| Compare them | Opens all three side by side and recommends one. You decide |
+| Change one part | Edits only that part and saves a snapshot first, so you can undo it |
+| Start from real work | Looks up [design references](https://variantdesign.xyz/) and names the source and the day we checked it |
+| Use the result | Puts the version you pick into your project, with a way to roll back |
 
-## Interactive website
+## Installation
 
-**[Live website →](https://variantdesign.xyz/)** · [Website source](./website) · [Install the skill](#installation)
-
-Browse design references with sources and check dates, inspect [A/B/C cases](https://variantdesign.xyz/cases), and follow the [installation guide](https://variantdesign.xyz/docs) to use the skill in your own project. The website's [lab](https://variantdesign.xyz/lab) is a separate experiment; it is not a paid hosted plan. Pro and Team are proposals, not available subscriptions.
-
-Run the [React](https://react.dev/) + [Vite](https://vite.dev/) website locally:
+You need Node.js 22 or later. Run this in your project:
 
 ```bash
-git clone https://github.com/YuqingNicole/variant-design-skill.git
-cd variant-design-skill/website
-npm ci && npm run dev
+npx skills add YuqingNicole/variant-design-skill
 ```
+
+Or install the Claude Code plugin, which also connects the reference library:
+
+```bash
+claude plugin marketplace add YuqingNicole/variant-design-skill && claude plugin install variant-design@variant-design
+```
+
+Then open a new agent session. For Codex, Cursor, a user-level install and updates, see [more ways to install](#more-ways-to-install) or the [install guide](https://variantdesign.xyz/docs/install).
+
+## Try asking
+
+- "Make three directions for this pricing page. Keep our brand."
+- "Compare A, B and C for a first-time visitor. Which one fits, and why?"
+- "Change only B's hero: shorter headline, calmer. Leave the rest."
+- "Find two real pricing pages that make plans easy to compare, with sources."
+- "Pick B and put it into the project, with a way to roll back."
+
+**Only want the references?** Connect the free, read-only MCP server at `https://variantdesign.xyz/api/mcp`. It needs no account; see [how to add it](#reference-library-over-mcp).
 
 ---
 
@@ -35,6 +53,10 @@ Three variations from a single prompt — each feels like a different studio:
 ---
 
 ## What it does
+
+An open-source agent skill for Codex and Claude Code that turns one design brief into three complete, comparable directions (A/B/C) inside your own project, with scoped edits, snapshot undo and an integration step you can roll back.
+
+The three directions share the same task, data and functions, and each states what it optimizes and what it gives up. Edits are snapshotted first and never overwrite changes you have not seen.
 
 ### Generate Mode (default)
 
@@ -102,7 +124,7 @@ compare old new          → Side-by-side existing vs. redesigned
 
 ---
 
-## Installation
+## More ways to install
 
 Install the **complete repository**, preserving `SKILL.md`, `skills/`, `references/`, `scripts/`, `assets/`, and `VERSION` together. Copying only `SKILL.md` is insufficient: it routes to sub-skills and executable helpers.
 
@@ -114,15 +136,15 @@ For Codex, clone into its skills directory (use your configured skills root if d
 git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.codex/skills/variant-design
 ```
 
-Or install into the current project for Claude Code and Codex with the [skills CLI](https://github.com/vercel-labs/skills). It copies the complete repository to `.agents/skills/variant-design` and links it for Claude Code (checked with skills 1.7.4):
+Or install into the current project for Claude Code, Codex and Cursor with the [skills CLI](https://github.com/vercel-labs/skills). It copies the complete repository to `.agents/skills/variant-design` and links it for Claude Code (checked with skills 1.13.1). Codex and Cursor read that folder directly:
 
 ```bash
-npx skills add YuqingNicole/variant-design-skill -a claude-code -a codex
+npx skills add YuqingNicole/variant-design-skill -a claude-code -a codex -a cursor
 ```
 
 The skills CLI reports installs to skills.sh unless `DISABLE_TELEMETRY=1` is set.
 
-For Claude Code, you can also install it as a plugin from this repository's marketplace (checked with Claude Code 2.1.316). Inside a session, `/plugin marketplace add YuqingNicole/variant-design-skill` does the same as the first line:
+For Claude Code, you can also install it as a plugin from this repository's marketplace (checked with Claude Code 2.1.354). Inside a session, `/plugin marketplace add YuqingNicole/variant-design-skill` does the same as the first line:
 
 ```bash
 claude plugin marketplace add YuqingNicole/variant-design-skill
@@ -131,7 +153,7 @@ claude plugin install variant-design@variant-design
 
 The plugin loads the complete directory as one skill, `variant-design:variant-design`, and connects the free [reference library MCP server](#reference-library-over-mcp) as `variant-library` (checked with Claude Code 2.1.354). To keep the skill without the server, turn `variant-library` off in `/mcp`.
 
-For Cursor, `.cursor-plugin/marketplace.json` describes the same skill and server as a plugin. It follows Cursor's published format and has not been installed in Cursor yet.
+For Cursor, `.cursor-plugin/marketplace.json` describes the same skill and server as a plugin. It follows Cursor's published format and has not been installed in Cursor yet. Until then, use the `npx skills add` line above, or clone into `~/.cursor/skills/variant-design`.
 
 To search the reference library without installing the skill, add its free [remote MCP server](#reference-library-over-mcp): `https://variantdesign.xyz/api/mcp`.
 
@@ -446,3 +468,17 @@ A self-contained Codex plugin package and fresh-directory smoke test are availab
 The agent can author sealed task-specific [runtime plans](references/workflow/runtime-plans.md) from the task, original brand/source and actual observations. Declarative actions reuse the existing browser checker; baseline scope measurements remain unverified until a real after comparison. Missing tools/expectations stay explicit.
 
 Failed project checks can retain individual diagnostics from actual tool output. Before/after reports distinguish matching prior diagnostics from new or changed ones, while keeping actual logs. A prior failure still fails; the comparison does not establish its cause or approve a delivery. See [verification evidence](references/workflow/artifact-verification.md).
+
+## Interactive website
+
+**[Live website →](https://variantdesign.xyz/)** · [Website source](./website) · [Install the skill](#installation)
+
+Browse design references with sources and check dates, inspect [A/B/C cases](https://variantdesign.xyz/cases), and follow the [installation guide](https://variantdesign.xyz/docs) to use the skill in your own project. The website's [lab](https://variantdesign.xyz/lab) is a separate experiment; it is not a paid hosted plan. Pro and Team are proposals, not available subscriptions.
+
+Run the [React](https://react.dev/) + [Vite](https://vite.dev/) website locally:
+
+```bash
+git clone https://github.com/YuqingNicole/variant-design-skill.git
+cd variant-design-skill/website
+npm ci && npm run dev
+```

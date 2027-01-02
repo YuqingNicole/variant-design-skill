@@ -2,25 +2,43 @@
 
 **[English](./README.md)** | 中文
 
-> 开源的 Agent 技能，用于 Codex 和 Claude Code：把一份设计需求变成你项目里三个完整、可比较的方向（A/B/C），支持局部修改、快照撤回，接入后也能回滚。
+[![skills.sh installs](https://skills.sh/b/YuqingNicole/variant-design-skill)](https://skills.sh/YuqingNicole/variant-design-skill) [![License: MIT](https://img.shields.io/badge/license-MIT-2a6f4e)](LICENSE)
 
-三个方向的任务、数据和功能相同，各自说明优化了什么、放弃了什么。修改前先保存快照，不会覆盖你还没看过的改动。
+**给一份需求，在你自己的项目里得到三个完整的设计方向。** 免费的 Agent 技能，用于 Claude Code、Codex 和其他本地编码 Agent。
 
----
+| 你想做的 | 技能会做的 |
+|---|---|
+| 看几种可能 | 做出 A、B、C 三个能运行的版本。每版有一个主要变化，并写明得到什么、放弃什么 |
+| 比较 | 三版并排打开，给出推荐，由你决定 |
+| 只改一部分 | 只动你说的那一块，改之前先存快照，可以撤回 |
+| 从真实作品出发 | 查[设计参考](https://variantdesign.xyz/zh)，写明出处和我们核对的日期 |
+| 用到项目里 | 把你选定的那一版接入项目，并留好回滚的办法 |
 
-## 交互式网站
+## 安装
 
-**[在线体验 →](https://variantdesign.xyz/)** · [网站源码](./website) · [安装 Skill](#安装)
-
-浏览附有出处与核对日期的设计参考，查看 [A/B/C 案例](https://variantdesign.xyz/cases)，再按[安装指南](https://variantdesign.xyz/docs)在自己的项目里使用技能。网站的[实验室](https://variantdesign.xyz/lab)是独立实验，不是付费托管方案。专业版、团队版仍是计划，尚未开放订阅。
-
-在本地运行 [React](https://react.dev/) + [Vite](https://vite.dev/) 网站：
+需要 Node.js 22 或以上。在你的项目里运行：
 
 ```bash
-git clone https://github.com/YuqingNicole/variant-design-skill.git
-cd variant-design-skill/website
-npm ci && npm run dev
+npx skills add YuqingNicole/variant-design-skill
 ```
+
+或者安装 Claude Code 插件，它会同时接上灵感库：
+
+```bash
+claude plugin marketplace add YuqingNicole/variant-design-skill && claude plugin install variant-design@variant-design
+```
+
+装好后新开一个 Agent 会话。Codex、Cursor、装到所有项目以及更新方法，见[更多安装方式](#更多安装方式)或[安装指南](https://variantdesign.xyz/zh/docs/install)。
+
+## 可以这样说
+
+- “给这个定价页做三个方向，保留我们的品牌。”
+- “站在第一次来的访客角度对比 A、B、C，哪个合适，为什么？”
+- “只改 B 的首屏：标题短一点，安静一点，其他不动。”
+- “找两个把套餐对比讲清楚的真实定价页，附上出处。”
+- “选 B，接入项目，留好回滚的办法。”
+
+**只想查参考？** 连接免费、只读的 MCP：`https://variantdesign.xyz/api/mcp`，不用账号，见[添加方法](#用-mcp-查灵感库)。
 
 ---
 
@@ -35,6 +53,10 @@ npm ci && npm run dev
 ---
 
 ## 功能概览
+
+开源的 Agent 技能，用于 Codex 和 Claude Code：把一份设计需求变成你项目里三个完整、可比较的方向（A/B/C），支持局部修改、快照撤回，接入后也能回滚。
+
+三个方向的任务、数据和功能相同，各自说明优化了什么、放弃了什么。修改前先保存快照，不会覆盖你还没看过的改动。
 
 ### 生成模式（默认）
 
@@ -102,7 +124,7 @@ compare old new          → 现有页面 vs 重新设计的并排对比
 
 ---
 
-## 安装
+## 更多安装方式
 
 必须安装**完整仓库**，将 `SKILL.md`、`skills/`、`references/`、`scripts/`、`assets/` 和 `VERSION` 保持在同一目录。只复制 `SKILL.md` 不足以运行：入口还依赖子技能和脚本。
 
@@ -112,15 +134,15 @@ Codex 可克隆到技能目录（如果配置了其他技能根目录，使用�
 git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.codex/skills/variant-design
 ```
 
-也可以用 [skills CLI](https://github.com/vercel-labs/skills) 安装到当前项目，同时支持 Claude Code 和 Codex。它会把完整仓库复制到 `.agents/skills/variant-design`，并为 Claude Code 建立链接（已在 skills 1.7.4 上验证）：
+也可以用 [skills CLI](https://github.com/vercel-labs/skills) 安装到当前项目，同时支持 Claude Code、Codex 和 Cursor。它会把完整仓库复制到 `.agents/skills/variant-design`，并为 Claude Code 建立链接（已在 skills 1.13.1 上验证）。Codex 和 Cursor 直接读取这个文件夹：
 
 ```bash
-npx skills add YuqingNicole/variant-design-skill -a claude-code -a codex
+npx skills add YuqingNicole/variant-design-skill -a claude-code -a codex -a cursor
 ```
 
 除非设置 `DISABLE_TELEMETRY=1`，skills CLI 会把安装次数上报给 skills.sh。
 
-Claude Code 也可以通过本仓库的插件市场安装（已在 Claude Code 2.1.316 上验证）。在会话里输入 `/plugin marketplace add YuqingNicole/variant-design-skill`，效果和第一行相同：
+Claude Code 也可以通过本仓库的插件市场安装（已在 Claude Code 2.1.354 上验证）。在会话里输入 `/plugin marketplace add YuqingNicole/variant-design-skill`，效果和第一行相同：
 
 ```bash
 claude plugin marketplace add YuqingNicole/variant-design-skill
@@ -129,7 +151,7 @@ claude plugin install variant-design@variant-design
 
 插件把完整目录作为一个技能加载，名字是 `variant-design:variant-design`，同时接上免费的[灵感库 MCP](#用-mcp-查灵感库)，名字是 `variant-library`（已在 Claude Code 2.1.354 上验证）。只要技能、不要这个服务：在 `/mcp` 里关掉 `variant-library`。
 
-Cursor：`.cursor-plugin/marketplace.json` 把同一个技能和服务写成插件。它按 Cursor 公开的格式编写，还没有在 Cursor 里实际安装过。
+Cursor：`.cursor-plugin/marketplace.json` 把同一个技能和服务写成插件。它按 Cursor 公开的格式编写，还没有在 Cursor 里实际安装过。在那之前，用上面的 `npx skills add`，或者克隆到 `~/.cursor/skills/variant-design`。
 
 不装技能、只想查灵感库：添加免费的[远程 MCP](#用-mcp-查灵感库)，地址是 `https://variantdesign.xyz/api/mcp`。
 
@@ -140,6 +162,8 @@ git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.agents/ski
 ```
 
 Claude Code 或其他本地 agent 同样需要完整目录；可以安装到对应技能位置，也可以克隆到工作区后让 agent 读取入口的绝对路径。Hermes/OpenClaw 的 `AGENTS.md` 应指向已安装的入口，而非粘贴入口文本。脚本需要文件访问权限和 Node.js。
+
+想让 Agent 自己装：让它读 https://variantdesign.xyz/install/agent.md 。它会先问装在哪里，检查 Git 和 Node.js 22 或以上，再说明哪些验证过、哪些没有。
 
 网页 Project 或 API 集成需要通过环境的文件检索和执行能力提供引用目录，仅粘贴提示词不能提供预览服务器和快照功能。
 
@@ -439,3 +463,17 @@ Claude Code 插件会自动接上它。Codex 这边，技能在 `agents/openai.y
 Agent 可根据当前任务、原始品牌/源码与真实观察生成并封存[运行检查计划](references/workflow/runtime-plans.md)，用声明式动作复用浏览器检查。基准观察在真实前后对比之前仍标为未验证；缺少工具或期望时明确保留缺口。
 
 项目检查可保留工具实际输出的逐条诊断，前后报告会分别列出此前观察过与新增/变化的诊断，并保留日志。旧错误仍是失败，比较结果不证明根因，也不代表交付已验收。见[验证证据](references/workflow/artifact-verification.md)。
+
+## 交互式网站
+
+**[在线体验 →](https://variantdesign.xyz/)** · [网站源码](./website) · [安装 Skill](#安装)
+
+浏览附有出处与核对日期的设计参考，查看 [A/B/C 案例](https://variantdesign.xyz/cases)，再按[安装指南](https://variantdesign.xyz/docs)在自己的项目里使用技能。网站的[实验室](https://variantdesign.xyz/lab)是独立实验，不是付费托管方案。专业版、团队版仍是计划，尚未开放订阅。
+
+在本地运行 [React](https://react.dev/) + [Vite](https://vite.dev/) 网站：
+
+```bash
+git clone https://github.com/YuqingNicole/variant-design-skill.git
+cd variant-design-skill/website
+npm ci && npm run dev
+```

@@ -2,8 +2,8 @@
 
 The repository has two versioned products. Keep their versions independent:
 
-- **Variant Design skill and plugin: `1.11.0`** — the canonical value is `VERSION`. The Codex manifest at `plugin/plugin.json`, the Claude marketplace entry in `.claude-plugin/marketplace.json`, the Cursor marketplace entry in `.cursor-plugin/marketplace.json` and `metadata.version` in `SKILL.md` must match it. See [CHANGELOG.md](../CHANGELOG.md) for this release's notes.
-- **Website package: `0.47.0`** — recorded in `website/package.json`. This is package metadata, not a separate public release tag.
+- **Variant Design skill and plugin: `1.11.1`** — the canonical value is `VERSION`. The Codex manifest at `plugin/plugin.json`, the Claude marketplace entry in `.claude-plugin/marketplace.json`, the Cursor marketplace entry in `.cursor-plugin/marketplace.json` and `metadata.version` in `SKILL.md` must match it. See [CHANGELOG.md](../CHANGELOG.md) for this release's notes.
+- **Website package: `0.47.1`** — recorded in `website/package.json`. This is package metadata, not a separate public release tag.
 
 ## When to bump
 

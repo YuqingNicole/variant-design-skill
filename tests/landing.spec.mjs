@@ -54,6 +54,19 @@ test('the install page: three level columns, whole commands, and a head button t
  // What a check does not show is a column of its own.
  await expect(page.locator('.manual-table').filter({hasText:'交付凭证'}).locator('thead th').last()).toHaveText('不能说明什么');
 });
+test('each agent tab on the install page shows its other ways to install, and no command is cut off',async({page})=>{
+ const has={Codex:['-a codex','codex mcp add variant-library'],'Claude Code':['claude plugin install variant-design@variant-design','-a claude-code'],Cursor:['-a cursor','"variant-library"']};
+ for(const route of ['/docs/install','/zh/docs/install'])for(const width of [1440,390]){
+  await page.setViewportSize({width,height:900});await page.goto(route);await hydrated(page);
+  for(const [agent,parts] of Object.entries(has)){
+   await page.getByRole('button',{name:agent,exact:true}).click();const extra=page.locator('.docs-extra textarea');await expect(extra).toHaveCount(2);
+   for(const [i,part] of parts.entries())expect(await extra.nth(i).inputValue()).toContain(part);
+   expect(await page.locator('#install textarea').evaluateAll(a=>a.filter(t=>t.scrollHeight>t.clientHeight+1).length),`${route} ${width} ${agent}`).toBe(0);
+   expect(await page.locator('#install textarea').evaluateAll(a=>new Set(a.map(t=>Math.round(t.getBoundingClientRect().width))).size),'command boxes share one width').toBe(1);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+  }
+ }
+});
 // Small items (docs/design-system.md 12.25).
 test('the selected tab on a section with types and the changelog is a line, not a block, and /about keeps the footer gap',async({page})=>{
  for(const [route,tab] of [['/browse/design-motion','.insp-types'],['/changelog','.changelog-filters']]){

@@ -106,6 +106,7 @@
 .docs-pitch p+p{margin-top:0}
 .manual .docs-tabs{gap:var(--space-2);margin:var(--space-5) 0 0}
 .manual .docs-tabs+*{margin-top:var(--space-4)}
+.manual-text section>.docs-extra{max-width:none;margin-top:var(--space-5)}.docs-extra>p{max-width:608px}.docs-extra>:is(p,textarea)+*{margin-top:var(--space-2)}
 .docs-page .manual textarea+.content-button{margin-top:var(--space-4)}
 .manual .manual-text .content-button+*{margin-top:var(--space-5)}
 .docs-page .manual-text section>details{max-width:none;margin:0;border-top:1px solid var(--site-line)}

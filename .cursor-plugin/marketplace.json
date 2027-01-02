@@ -12,7 +12,7 @@
       "displayName": "Variant Design",
       "source": "./",
       "description": "Turn one brief into three complete, comparable design directions (A/B/C) inside your project. Edit one region with snapshots and undo, then integrate the chosen direction with a rollback path. Needs Node.js 22 or later.",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "Yuqing Nicole"
       },

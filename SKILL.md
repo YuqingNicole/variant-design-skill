@@ -1,10 +1,10 @@
 ---
 name: variant-design
-description: Create, vary, review, or extend product interfaces. Review design decisions and record project feedback. Find design references or adapt Variant Design inspiration links and reference packs. Routes design generation, design systems, components, existing-site analysis, UX review, presentations, WeChat layouts, brand color, and anti-AI copywriting to focused references while preserving project context and producing runnable code when requested.
+description: Create, vary, review, or extend product interfaces. Use when the user wants three directions or several options for a page, asks to compare versions, wants only one part of a design changed or an edit undone, or needs design references, in words such as "make three directions", "compare the options", "change only the hero", "find references", 做三个方向, 出几版方案, 对比一下, 只改这一块, 撤回上一步, 找参考. Also for design systems, components, existing-site analysis, UX review, presentations, WeChat layouts, brand color, anti-AI copywriting, design decisions and feedback, and Variant Design inspiration links and reference packs. Preserves project context and produces runnable code when requested. Not for code changes that leave the interface as it is.
 license: MIT
 metadata:
   author: Yuqing Nicole
-  version: "1.11.0"
+  version: "1.11.1"
 ---
 
 # Variant Design
@@ -47,3 +47,21 @@ Choose one route and read its file. Each route file has a load map: read the oth
 - **Helper output:** when a helper's JSON has `next`, do what it says: its paths, ids and commands are real for this project. Do not reopen a workflow file to find the step after it.
 - **Talk less:** do not retell the request, the project or your steps, and do not explain the workflow or write a tutorial-style summary. Report the result, what was not done or not checked, and the next command.
 - **Honesty:** report only checks that ran, and separate what was verified from what is assumed. Never claim WCAG compliance, cross-browser support or a quality score from inspection alone.
+
+## Definition of done
+
+Check the list before you report. Name every line that is open or does not apply; never tick one from memory.
+
+**Three directions**
+
+- [ ] A, B and C each have a different main axis and state what they optimize, give up and suit. `variant-check.mjs light` runs `delivery-check.mjs`, which fails on a repeated axis, an empty or repeated comparison and a missing task contract or recommendation.
+- [ ] Each reference used is cited with its source, what was borrowed and what was not. An incomplete citation fails the same check. The check day comes from the library: leave it out when there is none.
+- [ ] You looked at the `sheet` picture, which shows every direction at desktop and phone width, and nothing overlaps or is cut off.
+- [ ] No winner was picked for the user.
+
+**The picked direction, or any other interface you deliver**
+
+- [ ] You looked at the page at desktop and phone width, not only at the code.
+- [ ] If the project has a dark mode or the brief asks for one, you looked at it too. No script checks this.
+- [ ] The strict checks for its depth ran: `variant-check.mjs full` for a picked direction, `quality-gate.mjs --strict` for anything else.
+- [ ] There is a way back: `undo` for a recorded edit, and the `rollback` command with its backup for an integration. Give the user that command.

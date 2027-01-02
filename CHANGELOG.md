@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 1.11.1 — 2027-01-02
+
+The skill answers to the words people use, and checks a list before it says it is done.
+
+### Workflow
+- Found by what you say: The skill's description now has the phrases people use, in English and Chinese: make three directions, compare the options, change only one part, undo, find references. In one run of 12 such requests in Claude Code it was loaded for 11, up from 6, and for none of 6 unrelated ones. Codex shows only skill names by default, so there you may need to name the skill.
+- Definition of done: Before reporting, the skill goes through a short list: three different main changes, sources cited, pages looked at on desktop and phone, dark mode when the project has one, and a way back. It names what is still open.
+
+### Documentation
+- A shorter start: The README opens with what the skill does, one install command, five things to ask and the address of the reference library. The details are further down.
+
+### Website
+- Website package `0.47.1`: Install page for each agent: the install page now has a Cursor tab, shows the Claude Code plugin commands, and says how to connect the reference library in Codex and Cursor. The Cursor steps follow its documentation and have not been run in Cursor yet.
+
 ## 1.11.0 — 2027-01-02
 
 Install the Claude Code plugin and the reference library comes connected.
