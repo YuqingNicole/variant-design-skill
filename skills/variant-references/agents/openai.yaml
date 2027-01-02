@@ -1,0 +1,12 @@
+interface:
+  display_name: "Variant References"
+  short_description: "Find design references with their sources"
+  default_prompt: "Use $variant-references to find two pricing pages that make plans easy to compare, with sources."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "variant-library"
+      description: "Variant Design reference library: free, read-only, no account"
+      transport: "streamable_http"
+      url: "https://variantdesign.xyz/api/mcp"

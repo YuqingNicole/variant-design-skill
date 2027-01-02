@@ -5,6 +5,19 @@ export const changelogZh: Record<string, { title?: string; blocks: string[] }> =
     title: '未发布',
     blocks: [],
   },
+  '1.12.0': {
+    blocks: [
+      '多了一个只找参考的小技能，可以单独装，也包含在完整技能里。',
+      '工作流',
+      '找参考的技能：`variant-references` 在灵感库里找设计参考，说明可以借鉴什么，并写明出处和核对日期。你粘贴的灵感库链接或参考指令，它也能读。它不改文件，也不需要 Node.js。完整技能包含它，搜索和注明出处现在用同一套规则。',
+      '找真实的例子：完整技能的说明现在也覆盖“找两个真实的定价页”这样的请求。在 Claude Code 里，这句话改之前试了 6 次都没有调用技能，改之后 6 次都调用了。',
+      '修复',
+      '链接安装后的灵感库搜索：`npx skills add` 会用链接把技能装给 Claude Code。通过这个链接运行时，灵感库搜索、方向卡读取和参考检查会直接结束，什么都不做，也不说原因。现在可以正常运行。',
+      '安装',
+      '单独安装小技能：运行 `npx skills add YuqingNicole/variant-design-skill --skill variant-references`，或者在 Claude Code 里安装 `variant-references` 插件，它会一起接上灵感库。装了完整技能就已经有它，Agent 现在可能会列出两个技能。',
+      'Codex 插件市场：把本仓库作为插件市场添加到 Codex，只会装上小技能和灵感库服务。要在 Codex 里用完整技能，请克隆，或者用 `npx skills add`。',
+    ],
+  },
   '1.11.1': {
     blocks: [
       '用平常的话就能叫到技能；说“做完了”之前，它会先过一遍清单。',

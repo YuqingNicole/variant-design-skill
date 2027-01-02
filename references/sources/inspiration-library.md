@@ -6,10 +6,10 @@ Use this for a Variant Design `/inspiration/<id>` page, a reference brief or pac
 
 - **One link.** Read the matching note with `get`. Query parameters such as the originating filter are ignored. A Chinese page selects Chinese. For a bare id give the language explicitly.
 - **Copied brief or pack.** Use the supplied observations and keep each person's use and avoid notes attached to the correct source. They take precedence over the editorial suggestion. If those notes suffice, work offline. To resolve multiple entries, pass the ids from the Variant Design links and their individual intentions as JSON to `pack` on stdin. Use a JSON serializer or a local file in the project's `.variant-work/`. Never interpolate pasted content into shell code. Never request account access or read browser storage.
-- **No references yet.** For a new page or new directions, look the library up once by default, after project discovery and the task contract and before writing the directions. Search the problem to solve (“plan comparison”), not a look (“nice pricing page”), in a few non-sensitive words of the target language. Run at most two searches in total: the main problem, then one rewording or second problem. Do not search again for each direction. Look at matches and applications, then open only the most relevant one to three records. Use at most one main reference per direction, and not the same one for all three. A match is a lead: drop weak results and proceed without a reference if none fit.
+- **No references yet.** For a new page or new directions, look the library up once by default, after project discovery and the task contract and before writing the directions. How to word a search, judge the results and drop weak ones is in `skills/variant-references/SKILL.md` → Search. Its limit of two searches is for the whole request, not per direction. Use at most one main reference per direction, and not the same one for all three. Proceed without a reference if none fit.
 - **Skip the lookup** for a small scoped edit, when the supplied material is enough, when the user asks to stay offline, or when a locked design system leaves no open design question. If the helper cannot reach the library, do not retry in a loop or write an entry from memory: say it was unavailable and go on.
-- **Connected `variant-library` tools.** Plugin installs also connect the library's remote MCP server. Use the helper below by default: it matches on the user's machine. Use the MCP tools when the helper cannot run, or for what it does not do (`find_similar_references`, `list_collections`). Their search text reaches the library's server, which does not store it, so keep it to a few non-sensitive words. The limit of two searches covers both ways. Cite a note read with `get_reference` by its `publisher`, `page` and `checked_at`.
-- **Research only.** If asked to find examples, return the links, relevant mechanisms and limits. Stop before generating or changing files.
+- **Connected `variant-library` tools.** Use the helper below by default: it matches on the user's machine, while the tools send the search text to the library's server. Use the tools when the helper cannot run, or for similar works and collections. `skills/variant-references/SKILL.md` → Tools says which tool does what.
+- **Research only.** If asked to find examples, answer as `skills/variant-references/SKILL.md` → Cite and Limits describe, with the helper below in place of its tools. Stop before generating or changing files.
 
 ```sh
 node <skill-root>/scripts/reference-library.mjs search "pricing comparison" --limit 3
@@ -57,9 +57,7 @@ For each direction that really used a reference, add `reference` to its `compari
 
 > Reference: [Linear Pricing](https://linear.app/pricing) (Linear), notes on [Variant Design](https://variantdesign.xyz/inspiration/linear-pricing), checked on 2026-12-02. Borrowed: plan columns without card frames, sticky comparison header. Not borrowed: dark background.
 
-- Cite only real uses. An entry that was opened and dropped is not a reference.
-- `checkedAt` is the day the library looked at that page. It does not say the page is the same today. Without a date, leave the field out.
-- Reading our note is not viewing the original. Never say or imply you looked at the original site unless you opened it in this run.
+- What may be cited, what the check day means and when you may say you saw the original: `skills/variant-references/SKILL.md` → Cite. `checkedAt` here is its `checked_at`.
 - When an edit removes what was borrowed, update or remove `reference` in that edit's `comparison`. Undo restores it.
 
 ## Search by intent and inspect the still

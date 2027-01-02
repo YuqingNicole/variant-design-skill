@@ -152,13 +152,32 @@ claude plugin marketplace add YuqingNicole/variant-design-skill
 claude plugin install variant-design@variant-design
 ```
 
-The plugin loads the complete directory as one skill, `variant-design:variant-design`, and connects the free [reference library MCP server](#reference-library-over-mcp) as `variant-library` (checked with Claude Code 2.1.354). To keep the skill without the server, turn `variant-library` off in `/mcp`.
+The plugin loads two skills from the complete directory, `variant-design:variant-design` and the smaller `variant-design:variant-references`, and connects the free [reference library MCP server](#reference-library-over-mcp) as `variant-library` (checked with Claude Code 2.1.354). To keep the skill without the server, turn `variant-library` off in `/mcp`.
 
 For Cursor, `.cursor-plugin/marketplace.json` describes the same skill and server as a plugin. It follows Cursor's published format and has not been installed in Cursor yet. Until then, use the `npx skills add` line above, or clone into `~/.cursor/skills/variant-design`.
 
-To search the reference library without installing the skill, add its free [remote MCP server](#reference-library-over-mcp): `https://variantdesign.xyz/api/mcp`.
+### Only the reference skill
 
-For DeepSeek Harness (`dsh`), clone into `~/.agents/skills/variant-design`. dsh also reads a project's `.agents/skills`, so the `npx skills add` project install above works there too. Both were checked with dsh 0.2.0-rc.2; it lists one skill, `variant-design`.
+`variant-references` finds design references and names their sources. It changes no files and needs no Node.js. **The main skill already includes it**, so install it alone only when you do not want the rest. With the skills CLI, also connect the [reference library MCP server](#reference-library-over-mcp) it searches; the Claude Code plugin connects it for you:
+
+```bash
+npx skills add YuqingNicole/variant-design-skill --skill variant-references
+```
+
+```bash
+claude plugin marketplace add YuqingNicole/variant-design-skill
+claude plugin install variant-references@variant-design
+```
+
+Codex lists both skills after a clone or a full install. Installing the small one again next to the main one only lists it twice.
+
+**Adding this repository to Codex as a plugin marketplace installs only the small skill and the library server, not the main skill.** For the main skill in Codex, clone it or use `npx skills add` as above.
+
+### Other agents and updates
+
+To search the reference library without any skill, add its free [remote MCP server](#reference-library-over-mcp): `https://variantdesign.xyz/api/mcp`.
+
+For DeepSeek Harness (`dsh`), clone into `~/.agents/skills/variant-design`. dsh also reads a project's `.agents/skills`, so the `npx skills add` project install above works there too. Both were checked with dsh 0.2.0-rc.2; it listed one skill, `variant-design`. That was before 1.12.0 added `variant-references`, which it may now list too.
 
 ```bash
 git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.agents/skills/variant-design
@@ -456,7 +475,7 @@ codex mcp add variant-library --url https://variantdesign.xyz/api/mcp
 
 The search text reaches our server and is not stored. The skill's own helper searches the same notes on your machine.
 
-The Claude Code plugin connects this server for you. For Codex, the skill declares it in `agents/openai.yaml`, so Codex knows which server the skill can use; if it is not connected, add it with the line above.
+Both Claude Code plugins connect this server for you. For Codex, both skills declare it in `agents/openai.yaml`, so Codex knows which server they can use; if it is not connected, add it with the line above.
 
 ## Local MCP server
 

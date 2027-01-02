@@ -22,13 +22,13 @@ def declared_versions(root=ROOT):
     root = Path(root)
     load = lambda name: json.loads((root / name).read_text(encoding='utf-8'))
     def listed(name):
-        [entry] = load(name)['plugins']
-        return entry.get('version')
+        versions = sorted({str(entry.get('version')) for entry in load(name)['plugins']})
+        return versions[0] if len(versions) == 1 else ' and '.join(versions)
     return {'VERSION': (root / 'VERSION').read_text(encoding='utf-8').strip(),
             '.claude-plugin/marketplace.json': listed('.claude-plugin/marketplace.json'),
             'plugin/plugin.json': load('plugin/plugin.json').get('version'),
             '.cursor-plugin/marketplace.json': listed('.cursor-plugin/marketplace.json'),
-            'SKILL.md': skill_version((root / 'SKILL.md').read_text(encoding='utf-8'))}
+            **{name: skill_version((root / name).read_text(encoding='utf-8')) for name in ('SKILL.md', 'skills/variant-references/SKILL.md')}}
 
 def check_versions(root=ROOT):
     versions = declared_versions(root)
@@ -75,7 +75,7 @@ def package_files(root=ROOT):
         relative = file.relative_to(root).as_posix()
         files[f'skills/variant-design/{relative}'] = read_source(file)
     # All paths inside the existing router remain relative to its own skill root.
-    required = ('SKILL.md', 'agents/openai.yaml', 'skills/variant-generate/ROUTE.md', 'skills/shared/code-output.md',
+    required = ('SKILL.md', 'agents/openai.yaml', 'skills/variant-references/SKILL.md', 'skills/variant-references/agents/openai.yaml', 'skills/variant-generate/ROUTE.md', 'skills/shared/code-output.md',
                 'references/workflow/project-context.md', 'scripts/variant-history.mjs', 'scripts/build-preview.mjs',
                 'scripts/react-preview.mjs', 'scripts/preview-files.mjs', 'scripts/variant-integrate.mjs', 'scripts/quality-gate.mjs', 'scripts/artifact-verification.mjs',
                 'scripts/browser-verification.mjs', 'scripts/verification-plan.mjs', 'scripts/project-profile.mjs', 'scripts/project-dependencies.mjs', 'scripts/dependency-references.mjs', 'scripts/design-task.mjs', 'references/workflow/project-discovery.md',

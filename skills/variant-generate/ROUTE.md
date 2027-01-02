@@ -77,7 +77,7 @@ First define a shared task contract: primary job, identical input data, necessar
 
 **Look up the reference library once, before writing the three directions.** Do this by default for a new page or new directions, following `references/sources/inspiration-library.md`:
 
-1. Search for the problem to solve ("plan comparison", "empty first run"), not for a look ("nice pricing page"). One lookup is at most two searches in total, for the whole page and not per direction; then work with what you found. With the bundled helper, search text stays on the user's machine.
+1. Search as `skills/variant-references/SKILL.md` → Search describes. Its two searches cover the whole page, not each direction; then work with what you found. With the bundled helper, search text stays on the user's machine.
 2. Open the one to three most relevant entries. Give a direction at most one main reference, and do not lean on the same one in all three. A direction may have none.
 3. Record each used reference in `brief.designReferences` (what was borrowed, why it fits, what was not borrowed, source) and as `comparison.reference` of its direction (§4).
 

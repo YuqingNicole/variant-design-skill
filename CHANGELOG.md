@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 1.12.0 — 2027-01-02
+
+A small skill that only finds references, on its own or as part of the full one.
+
+### Workflow
+- References as a skill: `variant-references` finds design references in the library, says what to borrow, and gives the source and the day it was checked. It also reads a library link or a reference brief you paste. It changes no files and needs no Node.js. The full skill includes it and now uses the same rules for searching and citing.
+- Asking for real examples: The full skill's description now also covers requests such as "find two real pricing pages". In Claude Code that sentence did not load the skill in 6 tries before the change, and did in 6 tries after it.
+
+### Fixed
+- Library search after a linked install: `npx skills add` links the skill for Claude Code. Run through that link, the library search, the direction card reader and the reference check ended without doing anything or saying why. They now run.
+
+### Installation
+- Install the small skill alone: Run `npx skills add YuqingNicole/variant-design-skill --skill variant-references`, or install the `variant-references` plugin in Claude Code, which also connects the library. With the full skill you already have it, and your agent may now list two skills.
+- Codex marketplace: Adding this repository to Codex as a plugin marketplace installs only the small skill and the library server. For the full skill in Codex, clone it or use `npx skills add`.
+
 ## 1.11.1 — 2027-01-02
 
 The skill answers to the words people use, and checks a list before it says it is done.
