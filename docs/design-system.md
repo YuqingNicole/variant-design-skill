@@ -860,7 +860,7 @@ The date under a screenshot belongs to the capture. An earlier observation retai
 - **测试**：`tests/inspiration-browsing.spec.mjs` 末尾标着 12.39 的几条。
 - **未验证**：Safari、Firefox、真机、屏幕阅读器。
 
-### 12.38 设计决策页的间距（2027-01-01）
+### 12.40 设计决策页的间距（2027-01-01）
 
 - **一把尺子**：页顶到标题 24px（手机 16px，原来桌面 120px）；大段之间 72px（手机 48px）；分组之间 48px，分组标题离自己的案例 12px，所以标题总是靠近它说明的内容。手机上导语离下一个标题 32px。
 - **案例的文字**：名称、「示意图」、适合、别用，依次往下，不再给这里没有的评语留空行（`.topic-feed .work-text` 高度随内容）。「示意图」从图上移到名称下面，不再压着线条。

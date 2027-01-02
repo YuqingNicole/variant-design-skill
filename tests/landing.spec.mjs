@@ -2207,7 +2207,7 @@ test('a ready decision topic renders its approaches, examples, table and copyabl
  }
 });
 
-// A name belongs to what follows it (docs/design-system.md 12.38): each heading is nearer its own works than the group before, and no card keeps an empty line.
+// A name belongs to what follows it (docs/design-system.md 12.40): each heading is nearer its own works than the group before, and no card keeps an empty line.
 test('a decision topic keeps one spacing scale, phone links take a finger, and a date in a reference never breaks', async ({page})=>{
  for(const [width,path] of [[1440,'/collections/saas-pricing-page-examples'],[390,'/zh/collections/saas-pricing-page-examples']]){
   await page.setViewportSize({width,height:900});await page.goto(path);await hydrated(page);await page.evaluate(()=>document.fonts.ready);
