@@ -9,6 +9,7 @@ declare module 'virtual:inspiration/home' {
   export const index: SplitRow[] | null;
   export const loadIndex: () => Promise<{ index: SplitRow[] }>;
   export const all: number;
+  export const fronts: Record<string, import('./reference-library').Front> | null;
   export const topics: typeof import('./inspiration-data').inspirationTopics;
 }
 declare module 'virtual:inspiration/initial' { export const items: SplitPart['items']; export const previews: SplitPart['previews']; export const media: SplitPart['media']; }

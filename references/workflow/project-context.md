@@ -13,6 +13,8 @@ Paths in `variants.*.files` and `entry` are relative to `variant-output/`. `desi
   "schemaVersion": 2,
   "scenario": "dashboard",
   "framework": "vite-react",
+  "language": "en",
+  "brandLock": "#b45309 accent on #fffbf5, Newsreader with DM Sans, left rail and one wide column, 6px corners, calm and factual",
   "activeVariant": "B",
   "selectedVariant": null,
   "taskContract": {
@@ -23,6 +25,8 @@ Paths in `variants.*.files` and `entry` are relative to `variant-output/`. `desi
   "recommendation": {"variant": "A", "reason": "Alert triage is the stated priority; speed remains a hypothesis until tested."},
   "variants": {
     "A": {
+      "name": "Alerts first",
+      "axis": "hierarchy",
       "entry": "VariantA.tsx",
       "files": ["VariantA.tsx", "VariantA.css"],
       "tokens": {"palette": "Amber Warm", "fonts": ["Newsreader", "DM Sans"]},
@@ -37,6 +41,8 @@ Paths in `variants.*.files` and `entry` are relative to `variant-output/`. `desi
   "components": {"button": "variant-output/component-button.html"}
 }
 ```
+
+`name` is the short name the user sees. `axis` is the one thing the direction changes most: `hierarchy`, `layout`, `type`, `color`, `density` or `structure`; the three directions use different ones, and `delivery-check.mjs` fails on a repeated or unknown axis. `brandLock` is one sentence with the real brand values every direction keeps. `language` is the language of the conversation; names, comparisons and `recommendation.reason` are written in it. Contexts from before 1.10 may lack these fields: that is a warning, not an error, and not a reason to rewrite an old record.
 
 `variants.*.comparison` may also carry one optional `reference`: the main design reference that direction really used, as `{title, url, source: {publisher, page, checkedAt}, borrow, notBorrowed}`. The comparison page prints it and `delivery-check.mjs` validates it; leave it out when no reference was used. See `references/sources/inspiration-library.md` → Cite what was used. An edit that passes `comparison` replaces the whole object, so keep `reference` in it while it still holds.
 

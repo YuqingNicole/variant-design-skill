@@ -1,16 +1,12 @@
-import { SubmissionForm } from './SubmissionForm';
+import { SubmissionFlow } from './SubmissionFlow';
 import { t, type Localized } from './i18n/localized';
 import { useEffect } from 'react';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { useOpenTarget } from './open-target';
-import './content-pages.css';
 import { useLocale } from './i18n/LocaleProvider';
-import { localePath } from './i18n/locale-route';
 const m={submissionsPermissionsVariantDesign:{zh:'投稿与授权 — Variant Design',en:'Submissions & permissions — Variant Design'},
  howTheVariantDesign:{zh:'Variant Design 方向库的收录、授权与撤下规则。',en:'How the Variant Design direction library accepts, licenses and removes work.'},
  submissionsPermissions:{zh:'投稿与授权',en:'Submissions & permissions'},
- inspiration:{zh:'灵感',en:'Inspiration'},
- intro:{zh:'作品怎样进入方向库，投稿时你授权了什么，以及怎样要求撤下。',en:'How work gets into the direction library, what you permit when you send yours, and how to have something taken down.'},
  whatWeAccept:{zh:'我们收录什么',en:'What we accept'},
  rules:{zh:'规则',en:'Rules'},
  aPermissionIncludes:{zh:'授权需要包含',en:'A permission includes'},
@@ -47,12 +43,11 @@ export function SubmitPage(){
  useOpenTarget();
  useEffect(()=>{document.title=t(m.submissionsPermissionsVariantDesign,language);document.documentElement.lang=t({zh:'zh-CN',en:'en'},language);document.querySelector('meta[name="description"]')?.setAttribute('content',t(m.howTheVariantDesign,language));},[language,zh]);
  return <main className="content-page submit-page"><SiteHeader language={language}/>
-  <header className="content-hero site-shell"><p className="article-crumb"><a href={localePath('/',language)}>{t(m.inspiration,language)}</a></p><h1>{t(m.submissionsPermissions,language)}</h1><p>{t(m.intro,language)}</p></header>
+  <SubmissionFlow title={t(m.submissionsPermissions,language)}/>
   <section className="content-reading site-shell">
    <section><h2>{t(m.whatWeAccept,language)}</h2>
    <ul className="submit-sources">{sources.map(s=><li key={s.id} data-source={s.id}><strong>{t(s.name,language)}</strong> — {t(s.rule,language)}</li>)}</ul></section>
-   <SubmissionForm/>
-   <section className="submit-help"><h2>{t(m.rules,language)}</h2>
+   <section className="submit-help"><h2 id="rules">{t(m.rules,language)}</h2>
    {/* Folded, titles always readable; `/submit#display` opens its own (open-target.ts). */}
    <div className="submit-rules">
     <details><summary><h3>{t(m.howToSubmit,language)}</h3></summary><ol>{steps.map((p,i)=><li key={i}>{t(p,language)}</li>)}</ol></details>

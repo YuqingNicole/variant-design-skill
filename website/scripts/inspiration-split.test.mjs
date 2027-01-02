@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, searchFiles, rowFields, searchCollections, splitReferences, libraryBase, libraryJson, collectionIndex, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeFirsts, homeWorks, readLibrary, searchFiles, rowFields, searchCollections, splitReferences, libraryBase, libraryJson, collectionIndex, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
 import { localise } from './covers.mjs';
 import { withCrops } from './cover-crop.mjs';
 
@@ -13,6 +13,8 @@ const { cardPacks } = await importTs(new URL('../src/feed-view.ts', import.meta.
 const library = await withCrops(localise(readLibrary())), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
 // What every visitor's files are built from: the library without the owner's Videos.
 const open = publicSplit(library, sectionOf, { onHome: r => !pageOf(r) });
+// What the home opens with and draws first.
+const home = homeFirsts(open, library, sectionOf, libraryOptions(pageOf, true));
 const first = split.firsts.zh;
 const gzipKb = text => zlib.gzipSync(Buffer.from(text)).length / 1024;
 
@@ -107,7 +109,7 @@ test('the browser gets cards for the first page and the SSR build the whole libr
   assert.equal(await load('initial'), moduleSource({ items: [], previews: {}, media: {} }));
   assert.equal(await load('initial', true), moduleSource(open.all));
   for (const locale of Object.keys(cardLocales)) {
-    assert.equal(await load(`cards-${locale}`), cardsSource(split.firsts[locale], locale, homeSummary(split.index, split.firsts[locale], sectionOf, r => !pageOf(r))), locale);
+    assert.equal(await load(`cards-${locale}`), cardsSource(home.firsts[locale], locale, { ...homeSummary(open.index, home.firsts[locale], sectionOf, r => !pageOf(r)), front: home.fronts[locale] }), locale);
     assert.equal(await load(`cards-${locale}`, true), cardsSource({ items: [], previews: {}, media: {} }, locale), `${locale} SSR`);
   }
   assert.ok((await load('cards')).includes('import("virtual:inspiration/cards-zh")'));
@@ -120,7 +122,7 @@ test('the browser gets cards for the first page and the SSR build the whole libr
   assert.equal(await load('rows'), indexSource(open.index));
   assert.equal(await load('home'), homeSource(open.index.length, library.topics));
   assert.ok(!(await load('home')).includes(JSON.stringify(open.index.at(-1).id)), 'the browser\'s home module has no index');
-  assert.equal(await load('home', true), homeSource(open.index.length, library.topics, true));
+  assert.equal(await load('home', true), homeSource(open.index.length, library.topics, true, home.fronts));
   assert.ok((await load('home', true)).startsWith('export{index}from"virtual:inspiration/rows";'), 'the SSR build has the index from the start');
   assert.equal(plugin.resolveId('./inspiration-data'), undefined);
 });

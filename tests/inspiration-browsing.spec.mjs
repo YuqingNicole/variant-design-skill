@@ -11,10 +11,13 @@ const {sectionOf:sectionOfItem,pageOf:pageOfItem}=await importTs(new URL('../web
 const {curatedOrder}=await importTs(new URL('../website/src/curated-order.ts',import.meta.url).pathname);
 const {rankLibrary,readScores}=await import('../website/scripts/library-rank.mjs');
 const ranks=rankLibrary(items,sectionOfItem,readScores()),curated=list=>curatedOrder(list.map(i=>({...i,...ranks[i.id]})),sectionOfItem);
-const {pageSize,perPage,readLibrary,withSponsor}=await import('../website/scripts/inspiration-split.mjs');
+const {pageSize,perPage,readLibrary,withSponsor,homeOrder,homeFirsts,libraryOptions,publicSplit}=await import('../website/scripts/inspiration-split.mjs');
+const {withCrops}=await import('../website/scripts/cover-crop.mjs'),{localise}=await import('../website/scripts/covers.mjs');
 const library=readLibrary();
-// The default home as it is drawn, one id per place: the sixth is the sponsor card, booked or not.
-const homeIds=list=>withSponsor(list).map(i=>i?i.id:'sponsor');
+// The default home as it is drawn, one id per place: the 27th is the sponsor card, booked or not.
+// The issue's picks stand above this grid and are not in it (scripts/home-front.mjs), so the build's own choice comes from its helpers.
+const homeLibrary=await withCrops(localise(library)),homeOptions=libraryOptions(pageOfItem,true),{fronts}=homeFirsts(publicSplit(homeLibrary,sectionOfItem,homeOptions),homeLibrary,sectionOfItem,homeOptions);
+const homeIds=(list,locale='en')=>withSponsor(homeOrder(list,fronts[locale]).filter(i=>!fronts[locale].ids.includes(i.id))).map(i=>i?i.id:'sponsor');
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 test.beforeEach(async({page})=>{
  await page.route(/https:\/\//,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.request().resourceType()==='media'?r.fulfill({contentType:'video/webm',path:new URL('./fixtures/inspiration-motion.webm',import.meta.url).pathname}):r.abort());
@@ -23,7 +26,7 @@ test.beforeEach(async({page})=>{
 
 test('the curated stream includes every kind on the home (Videos is its own page), pages and preserves shareable filters',async({page})=>{
  await page.setViewportSize({width:1280,height:360});await page.goto('/zh?utm_source=regression');
- const cards=page.locator('.insp-feed>.insp-card');await expect(cards).toHaveCount(pageSize);
+ const cards=page.locator('.insp-feed:not(.home-picks)>.insp-card');await expect(cards).toHaveCount(pageSize);
  const expected=homeIds(curated(items.filter(i=>!pageOfItem(i))));
  expect(await cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.closest('.insp-sponsor')?'sponsor':a.pathname.split('/').pop()))).toEqual(expected.slice(0,pageSize));
  // Scrolling fills a page up to 96 cards (24 at a time); the rest are on numbered pages, so every reference is reachable and website
@@ -60,9 +63,9 @@ test('the feed loads more when the browser reports the marker leaving and enteri
 // The library decides how many pages the feed has, so a longer feed is made from the built row list: copies of a home reference are
 // added until it has the wanted number of pages. Everything else is the real page.
 for(const locale of ['zh','en'])test(`with six pages and more, the page bar stays on one line on phones, ${locale}`,async({page})=>{
- const home=items.filter(i=>!pageOfItem(i)),least=Math.max(6,Math.ceil((home.length+1)/perPage));let pages=least;
+ const home=items.filter(i=>!pageOfItem(i)),picked=fronts[locale].ids.length,least=Math.max(6,Math.ceil((home.length-picked+1)/perPage));let pages=least;
  await page.route(/\/assets\/rows-[^/]+\.js$/,async route=>{const response=await route.fetch(),source=await response.text(),name=source.match(/export\{(\w+) as index\};?\s*$/)?.[1];expect(name).toBeTruthy();
-  const extra=Math.max(0,(pages-1)*perPage-home.length);
+  const extra=Math.max(0,(pages-1)*perPage-home.length+picked);
   await route.fulfill({response,body:source.replace(/export\{\w+ as index\};?\s*$/,`const copied=${name}.find(r=>r.id===${JSON.stringify(home[0].id)});for(let i=0;i<${extra};i++)${name}.push({...copied,id:copied.id+'-copy-'+i});export{${name} as index};`)})});
  const nav=page.locator('.insp-pages'),numbers=nav.locator('button[aria-label]:visible');
  const cases=[least,least+6].flatMap(n=>{const middle=Math.ceil(n/2)+1;return[[n,2,`1 2 ${n}`],[n,middle,`1 ${middle} ${n}`],[n,n,`1 ${n-1} ${n}`]]});
@@ -112,7 +115,7 @@ test('phones get a tab bar fixed to the bottom that marks the current page, and 
 // Owner, 2026-12-04: the default is Curated (score, freshness, no long runs of one section, tag, author or gallery); the old
 // default is Recently added (?sort=added) and ?sort=curated stays the editorial order, so old links keep their meaning.
 test('Curated mixes the first page and every sort is one switch away, kept in the address',async({page})=>{
- const cards=page.locator('.insp-feed>.insp-card'),ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.closest('.insp-sponsor')?'sponsor':a.pathname.split('/').pop()));
+ const cards=page.locator('.insp-feed:not(.home-picks)>.insp-card'),ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.closest('.insp-sponsor')?'sponsor':a.pathname.split('/').pop()));
  const home=items.filter(i=>!pageOfItem(i)),byId=new Map(items.map(i=>[i.id,i]));
  const added=[...home].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)).slice(0,pageSize).map(i=>i.id),editorial=home.slice(0,pageSize).map(i=>i.id),best=homeIds(curated(home)).slice(0,pageSize);
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh');await expect(cards).toHaveCount(pageSize);
@@ -160,7 +163,7 @@ test('motion preference changes stop video downloads and playback; offscreen vid
  await page.emulateMedia({reducedMotion:'reduce'});await page.addInitScript(()=>{window.transitionCalls=0;const start=document.startViewTransition?.bind(document);if(start)document.startViewTransition=update=>{window.transitionCalls++;return start(update)}});
  // The first batch of cards can all be sites or pictures (a week of gallery additions), so load more until a video card arrives.
  // Once every section has loaded, the feed also loads more by itself near the button, so wait for growth instead of an exact count.
- await page.goto('/zh');const first=page.locator('.insp-feed video').first(),cards=page.locator('.insp-feed>.insp-card'),more=page.getByRole('button',{name:/^加载更多/});await expect(cards).toHaveCount(pageSize);
+ await page.goto('/zh');const first=page.locator('.insp-feed video').first(),cards=page.locator('.insp-feed:not(.home-picks)>.insp-card'),more=page.getByRole('button',{name:/^加载更多/});await expect(cards).toHaveCount(pageSize);
  for(let count=pageSize;!await first.count();count=await cards.count()){await more.click({timeout:2000}).catch(()=>{});await expect.poll(async()=>await first.count()>0||await cards.count()>count).toBe(true)}
  await expect(first).not.toHaveAttribute('src');await page.evaluate(()=>scrollTo(0,0));
  await page.locator('.insp-card-open').first().click();await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).not.toBeVisible();expect(await page.evaluate(()=>window.transitionCalls)).toBe(0);
@@ -175,7 +178,7 @@ test('both languages meet the visual budget, show a vertical grid that fills the
  await page.emulateMedia({reducedMotion:'reduce'});
  // Cards on the first row, the first card's width, and whether anything inside the feed scrolls sideways (the feed is a vertical
  // grid since 2026-11-22; the three-row sideways wall and its arrows are gone).
- const grid=()=>page.locator('.insp-feed').evaluate(g=>{const rs=[...g.querySelectorAll(':scope>.insp-card')].map(c=>c.getBoundingClientRect()),top=Math.round(rs[0].top);return {perRow:rs.filter(r=>Math.round(r.top)===top).length,width:Math.round(rs[0].width),sideways:g.scrollWidth>g.clientWidth+1}});
+ const grid=()=>page.locator('.insp-feed:not(.home-picks)').evaluate(g=>{const rs=[...g.querySelectorAll(':scope>.insp-card')].map(c=>c.getBoundingClientRect()),top=Math.round(rs[0].top);return {perRow:rs.filter(r=>Math.round(r.top)===top).length,width:Math.round(rs[0].width),sideways:g.scrollWidth>g.clientWidth+1}});
  for(const language of ['zh','en'])for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:900});await page.goto(language==='en'?'/':'/zh');await expect(page.locator('nav[aria-label="全部参考"]')).toHaveCount(0);await expect(page.locator('.insp-card').first()).toBeVisible();await page.evaluate(()=>document.fonts.ready);
   const sample=await page.evaluate(probe);expect(grade(sample).over,`${language} ${width}`).toEqual([]);
@@ -401,19 +404,19 @@ test('a card reads name, note and source, asks for its picture at its own width,
   if(downloaded)expect(ours.length).toBeGreaterThan(10);
   for(const p of ours){expect(p.src).toMatch(/-640\.webp$/);expect(p.srcset).toBe(widths.map(w=>`${p.src.replace('-640.webp',`-${w}.webp`)} ${w}w`).join(', '));expect(p.sizes).toMatch(/400px$/)}
   await expect(page.locator('.insp-feed video[poster]')).toHaveCount(0);
-  const card=page.locator('.insp-card').first(),id=await card.locator('.insp-card-open').getAttribute('data-id'),note=await card.locator('.work-note').textContent();
+  const card=page.locator('.insp-card').first(),id=await card.locator('.insp-card-open').getAttribute('data-id'),note=(await card.locator('.work-note').textContent()).replace(/^(为什么选它：|Why: )/,'');
   expect(note).not.toMatch(/^(想法|Idea)\s*[：:]/);expect(byId.get(id).focus[locale].toLowerCase()).toContain(note.slice(0,20).toLowerCase());
   await expect(card.locator('.work-note')).toHaveCSS('font-size','16px');await expect(card.locator('.work-text small')).toHaveCSS('font-size','13px');await expect(card.locator('.insp-card-open')).not.toHaveAttribute('aria-label');
   for(const part of ['.work-text b','.work-note','.work-text small'])expect(await page.locator(`.insp-feed ${part}`).evaluateAll(es=>es.filter(e=>!e.textContent.trim()).length),part).toBe(0);
   await expect(page.locator('.insp-head .insp-rights')).toHaveCount(0);await expect(page.locator('.insp-end-rights')).toBeVisible();
-  const feed=await page.locator('.insp-feed').boundingBox();expect((await page.locator('.insp-end-rights').boundingBox()).y).toBeGreaterThanOrEqual(feed.y+feed.height-1);
+  const feed=await page.locator('.insp-feed:not(.home-picks)').boundingBox();expect((await page.locator('.insp-end-rights').boundingBox()).y).toBeGreaterThanOrEqual(feed.y+feed.height-1);
  }
 });
 test('Next follows the order the feed shows',async({page})=>{
- const home=curated(items.filter(i=>!pageOfItem(i)));await page.goto('/zh');await hydrated(page);
- await page.locator(`.insp-card-open[href="/zh/inspiration/${home[4].id}"]`).click();
- // The sponsor card stands between the fifth work and the sixth; it is no work, so Next passes it.
- const dialog=page.getByRole('dialog');await expect(page).toHaveURL(new RegExp(`/${home[4].id}(\\?|$)`));await dialog.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(new RegExp(`/${home[5].id}(\\?|$)`));
+ const home=homeOrder(curated(items.filter(i=>!pageOfItem(i))),fronts.zh),last=fronts.zh.ids.length-1;await page.goto('/zh');await hydrated(page);
+ await page.locator(`.insp-card-open[href="/zh/inspiration/${home[last].id}"]`).click();
+ // After the issue's last pick comes the first of All works.
+ const dialog=page.getByRole('dialog');await expect(page).toHaveURL(new RegExp(`/${home[last].id}(\\?|$)`));await dialog.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(new RegExp(`/${home[last+1].id}(\\?|$)`));
 });
 test('a sponsored entry is labelled and two columns wide, its row stays even, and no entry has the flag now',async({page})=>{
  await page.goto('/zh?sort=name');await hydrated(page);await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(pageSize);await expect(page.locator('.is-sponsored')).toHaveCount(0);
@@ -501,7 +504,7 @@ test('the header offers to install the skill, and fits, at every width',async({p
  }
 });
 
-// Front-end round, 2027-01-01 (docs/design-system.md 12.37).
+// Front-end round, 2027-01-01 (docs/design-system.md 12.39).
 // Playwright turns the browser's back/forward cache off, so going back loads the page again: the case where the place used to be lost.
 test('going back, or reloading, far down a feed returns to the same place with the same works',async({page})=>{
  // The place is the first card in view and where it stands, not the scroll offset: a heading that wraps when its font arrives moves that.

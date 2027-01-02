@@ -52,7 +52,7 @@ For each direction that really used a reference, add `reference` to its `compari
 }
 ```
 
-`build-preview.mjs` prints the line on the comparison page and returns it under `references`; `cite` prints the same lines for a native preview. Use that text in the final summary:
+`build-preview.mjs` prints the line on the comparison page and returns it under `references`, as does the light check that calls it; `cite` prints the same lines for a native preview. Use that text in the final summary:
 
 > Reference: [Linear Pricing](https://linear.app/pricing) (Linear), notes on [Variant Design](https://variantdesign.xyz/inspiration/linear-pricing), checked on 2026-12-02. Borrowed: plan columns without card frames, sticky comparison header. Not borrowed: dark background.
 

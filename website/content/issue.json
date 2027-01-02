@@ -1,0 +1,5 @@
+{
+  "about": "What the home's issue (website/scripts/home-front.mjs, docs/design-system.md 12.38) cannot work out by itself. \"wordmarks\": references whose cover is only a wordmark or logo, chosen by eye; they are never picks. \"notes\": an optional one-line editor's note by issue number, e.g. \"13\": { \"zh\": \"…\", \"en\": \"…\" }, in both languages; an issue without one shows none.",
+  "wordmarks": ["nous-research", "x-jeanxcrj-433387"],
+  "notes": {}
+}

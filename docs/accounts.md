@@ -123,10 +123,15 @@
 - **代码**：`website/server/mcp.mjs`（四个工具）、`website/server/mcp-count.mjs`（计数）、`api/mcp.mjs`（Vercel 入口，单独的函数）。只读构建出的 `library/v1`，所以仅站长可见的视频和英文草稿进不来；测试在 `website/server/mcp.test.mjs`。
 - **存什么**：`mcp_counts` 表按“天、工具、语言、有没有结果”合计次数。超过 13 个月的在之后有新计数时删除。
 - **怎么写**：只有 anon 能调用 `count_mcp_call()`；公开 API 读不到这张表。key 是公开的，别人也能往里加数，所以它只反映大概用量。
-- **配置**：迁移 `supabase/migrations/20270101000000_mcp_counts.sql`，【维护者】推到线上项目。没推之前工具照常可用，只是没有计数。
+- **配置**：迁移 `supabase/migrations/20270101000000_mcp_counts.sql` 已于 2027-01-01 推到线上项目，但里面的函数每次写入都报错（`found` 是 PL/pgSQL 的内置变量，`on conflict` 里有歧义），所以一直没有计数。`20270101010000_mcp_counts_found.sql` 修好它，【维护者】推到线上项目后才开始计数，之前的调用补不回来。
+- **出错时**：计数被拒绝或发不出去，函数日志里有一行 `mcp: count refused` 或 `mcp: count failed`，只有状态码和错误码。
 - **开关**：只有 `VERCEL_ENV=production` 才发送，预览和本地不发。计数在回答之后发出，失败不影响回答。
 - **限速**：不在代码里，是 Vercel 防火墙的一条规则（`/api/mcp`，每个 IP 每分钟 60 次），先只记录。Hobby 套餐每个项目只有一条限速规则。不要用“人机验证”当动作，MCP 客户端过不了。
 - 加新工具要同时改迁移里的名单、说明页和隐私页。
+- **目录登记**：
+  - 官方 MCP Registry 的登记内容是 `website/server/server.json`，名字 `xyz.variantdesign/library`。同一个版本只能发布一次：改了内容就同时升它和 `mcp.mjs` 里的版本号，上线后再用 `mcp-publisher` 发布。
+  - `website/public/.well-known/mcp-registry-auth` 是证明域名归属的公钥，发布时要在线上，不要删。私钥只在维护者的电脑上，不进仓库。丢了就换一把新的：把新公钥写进去，删掉旧的那一行。
+  - `website/public/.well-known/ai-catalog.json` 指向 `website/public/mcp-server-card.json`，PulseMCP 读这两个文件。测试会检查它们和运行中的服务一致。
 
 每周看一次：
 

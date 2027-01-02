@@ -12,6 +12,9 @@ import { citationProblems } from './reference-library.mjs';
 
 const ids = ['A', 'B', 'C'];
 const keys = ['optimizes', 'tradeoff', 'bestFor'];
+// The one thing a direction changes most. Three directions on one axis are one direction in three strengths.
+export const axes = ['hierarchy', 'layout', 'type', 'color', 'density', 'structure'];
+const cjk = /[\u3400-\u9fff]/;
 const text = v => typeof v === 'string' && v.trim().length > 0;
 const norm = v => String(v).trim().replace(/\s+/g, ' ').toLowerCase();
 const generic = new Set(['inherit', 'initial', 'unset', 'revert', 'system-ui', 'sans-serif', 'serif', 'monospace', 'cursive', 'fantasy', 'ui-monospace', 'ui-sans-serif', 'ui-serif', 'ui-rounded', '-apple-system', 'blinkmacsystemfont', 'normal', 'bold', 'bolder', 'lighter', 'italic']);
@@ -112,6 +115,19 @@ export function checkDelivery(root = 'variant-output', { project = path.dirname(
 
   const cited = present.map(id => state.variants[id].comparison?.reference?.url).filter(Boolean);
   if (cited.length === 3 && new Set(cited).size === 1) warnings.push('A, B and C all lean on the same reference; give at least one direction another source or none');
+  // Contexts from before 1.10 have no axis, name or brandLock: ask for them, and fail only on what was declared wrongly.
+  const declared = new Map();
+  for (const id of present) {
+    const { axis, name } = state.variants[id];
+    if (!text(name)) warnings.push(`Variant ${id} has no name; give it a short one in the user's language`);
+    if (axis === undefined) warnings.push(`Variant ${id} has no axis; record the one it changes most: ${axes.join(', ')}`);
+    else if (!axes.includes(axis)) errors.push(`Variant ${id} axis ${JSON.stringify(axis)} is not one of ${axes.join(', ')}`);
+    else if (declared.has(axis)) errors.push(`${declared.get(axis)} and ${id} both change ${axis}; each direction needs its own main axis`);
+    else declared.set(axis, id);
+  }
+  if (state.designSystem?.confirmed && !text(state.brandLock)) warnings.push('brandLock is empty; state the locked primary and accent values, fonts, layout, texture and tone in one sentence');
+  // What the user reads follows the conversation. A Chinese page with an English reason was a real run.
+  if (state.language === 'zh') for (const [label, value] of [['recommendation.reason', state.recommendation?.reason], ...present.flatMap(id => keys.map(key => [`Variant ${id} comparison.${key}`, state.variants[id].comparison?.[key]]))]) if (text(value) && !cjk.test(value)) errors.push(`${label} is not in Chinese, but language is zh; write it in the language of the conversation`);
 
   const contract = state.taskContract;
   if (!text(contract?.primaryJob) || !text(contract?.data) || !Array.isArray(contract?.requiredFunctions) || !contract.requiredFunctions.length) errors.push('taskContract needs primaryJob, data and requiredFunctions shared by all three directions');
