@@ -46,11 +46,12 @@ export const tierOf = (r, owner = new Set()) => owner.has(r.id) ? 1 : isX(r) ? 2
 // at least so many works of a kind: a work that would leave too few places, tags or authors for them is passed over.
 export function spread(list, size, { tier = () => 0, hard = [], soft = [], want }) {
   const left = [...list], out = [], fits = (r, rules, at = out) => rules.every(ok => ok(r, at));
-  // How many works `want` accepts a list that starts with `at` can still end with.
-  const reach = at => { const end = [...at]; for (const r of list) if (end.length < size && want.is(r) && !end.includes(r) && fits(r, hard, end)) end.push(r); return end.filter(want.is).length; };
-  const target = want ? Math.min(want.least, reach([])) : 0;
+  // Whether a list that starts with `at` can still end with `least` works `want` accepts; every combination is tried, three deep at most.
+  const wanted = want ? list.filter(want.is) : [], reaches = (at, least, from = 0) => { const need = least - at.filter(want.is).length; if (need <= 0) return true; if (at.length + need > size) return false;
+    for (let i = from; i <= wanted.length - need; i++) if (!at.includes(wanted[i]) && fits(wanted[i], hard, at) && reaches([...at, wanted[i]], least, i + 1)) return true; return false; };
+  let target = want?.least ?? 0; while (target && !reaches([], target)) target--;
   while (left.length && out.length < size) {
-    const safe = target ? left.filter(r => reach([...out, r]) >= target) : left, pool = safe.length ? safe : left;
+    const safe = target ? left.filter(r => reaches([...out, r], target)) : left, pool = safe.length ? safe : left;
     let can = []; for (let n = hard.length; !can.length; n--) can = pool.filter(r => fits(r, hard.slice(0, n)));
     const top = Math.min(...can.map(tier)), same = can.filter(r => tier(r) === top); let next; for (let n = soft.length; !next; n--) next = same.find(r => fits(r, soft.slice(0, n)));
     out.push(next); left.splice(left.indexOf(next), 1);

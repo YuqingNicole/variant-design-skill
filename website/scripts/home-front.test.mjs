@@ -57,6 +57,9 @@ test('at least three picks come from X when enough qualify, and the owner still 
   // The owner's strongest works carry the very tags of the X posts: they give way to weaker ones, or no X post would fit.
   const tags = ['Motion', 'Poster', 'Print', 'Studio', 'Creative', 'Commerce'], six = tags.map((tag, i) => work(`o${i}`, at, tag)), rank = { scores: scored(six.map((r, i) => [r.id, 95 - i])).scores, owner: new Set(six.map(r => r.id)) };
   const mix = front([...six, ...xs, ...week(1, 8)], rank).ids; assert.equal(mix.filter(id => id[0] === 'x').length, 3); assert.deepEqual(mix.slice(0, 3), ['o3', 'o4', 'o5']);
+  // Taking the strongest X post first would leave room for only two: all three that fit together are found.
+  const by = (id, publisher, tag) => post(id, at, tag, { publisher }), four = [by('x1', 'A', 'Motion'), by('x2', 'A', 'Poster'), by('x3', 'B', 'Motion'), by('x4', 'C', 'Print')];
+  const found = front([...own, ...four], { ...ranks, scores: scored([['x1', 99], ['x2', 98], ['x3', 97], ['x4', 96]]).scores }).ids; assert.deepEqual(found.filter(id => id[0] === 'x'), ['x2', 'x3', 'x4']);
 });
 test('a long run of one section lets one work of a lower tier in, no more', () => {
   const xs = Array.from({ length: 40 }, (_, i) => post(`x${i}`, at, `Tag ${i}`)), lead = front([...xs, ...week(1, 20)]).lead;
