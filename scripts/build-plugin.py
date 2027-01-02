@@ -5,10 +5,37 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
+
+def skill_version(text):
+    # The version under `metadata:` in the SKILL.md frontmatter.
+    head = re.match(r'---\n(.*?\n)---\n', text, re.S)
+    match = head and re.search(r'^metadata:\n(?:  .*\n)*?  version: "([^"\n]+)"$', head[1], re.M)
+    return match and match[1]
+
+def declared_versions(root=ROOT):
+    # VERSION is the source of truth; every other file that states the skill's version must repeat it.
+    root = Path(root)
+    load = lambda name: json.loads((root / name).read_text(encoding='utf-8'))
+    def listed(name):
+        [entry] = load(name)['plugins']
+        return entry.get('version')
+    return {'VERSION': (root / 'VERSION').read_text(encoding='utf-8').strip(),
+            '.claude-plugin/marketplace.json': listed('.claude-plugin/marketplace.json'),
+            'plugin/plugin.json': load('plugin/plugin.json').get('version'),
+            '.cursor-plugin/marketplace.json': listed('.cursor-plugin/marketplace.json'),
+            'SKILL.md': skill_version((root / 'SKILL.md').read_text(encoding='utf-8'))}
+
+def check_versions(root=ROOT):
+    versions = declared_versions(root)
+    wrong = [f'{name} has {version}' for name, version in versions.items() if version != versions['VERSION']]
+    if wrong:
+        raise ValueError(f'Version mismatch: VERSION is {versions["VERSION"]}, but ' + ', '.join(wrong))
+    return versions['VERSION']
 
 def package_files(root=ROOT):
     root = Path(root)
@@ -22,6 +49,7 @@ def package_files(root=ROOT):
         return path.read_bytes()
 
     manifest = json.loads(read_source(root / 'plugin/plugin.json'))
+    check_versions(root)
     files = {'.codex-plugin/plugin.json': (json.dumps(manifest, indent=2) + '\n').encode(),
              'LICENSE': read_source(root / 'LICENSE'), 'NOTICE': read_source(root / 'NOTICE')}
     for name in ('composerIcon', 'logo'):
@@ -32,7 +60,7 @@ def package_files(root=ROOT):
         files[relative[2:]] = read_source(file)
     # NOTICE and the Apache-2.0 text travel with the third-party references they cover (see NOTICE).
     source_files = [root / name for name in ('SKILL.md', 'VERSION', 'LICENSE', 'NOTICE', 'LICENSES/Apache-2.0.txt')]
-    for folder in ('references', 'skills', 'scripts', 'assets'):
+    for folder in ('references', 'skills', 'scripts', 'assets', 'agents'):
         if (root / folder).is_symlink():
             raise ValueError(f'Symlinks are not distributable: {root / folder}')
         for file in sorted((root / folder).rglob('*')):
@@ -40,14 +68,14 @@ def package_files(root=ROOT):
                 raise ValueError(f'Symlinks are not distributable: {file}')
             if not file.is_file() or any(part.startswith('.') for part in file.relative_to(root).parts):
                 continue
-            if file.suffix not in ('.md', '.mjs', '.png', '.svg', '.jpg', '.json') or file.name.endswith('.test.mjs'):
+            if file.suffix not in ('.md', '.mjs', '.png', '.svg', '.jpg', '.json', '.yaml') or file.name.endswith('.test.mjs'):
                 continue
             source_files.append(file)
     for file in source_files:
         relative = file.relative_to(root).as_posix()
         files[f'skills/variant-design/{relative}'] = read_source(file)
     # All paths inside the existing router remain relative to its own skill root.
-    required = ('SKILL.md', 'skills/variant-generate/ROUTE.md', 'skills/shared/code-output.md',
+    required = ('SKILL.md', 'agents/openai.yaml', 'skills/variant-generate/ROUTE.md', 'skills/shared/code-output.md',
                 'references/workflow/project-context.md', 'scripts/variant-history.mjs', 'scripts/build-preview.mjs',
                 'scripts/react-preview.mjs', 'scripts/preview-files.mjs', 'scripts/variant-integrate.mjs', 'scripts/quality-gate.mjs', 'scripts/artifact-verification.mjs',
                 'scripts/browser-verification.mjs', 'scripts/verification-plan.mjs', 'scripts/project-profile.mjs', 'scripts/project-dependencies.mjs', 'scripts/dependency-references.mjs', 'scripts/design-task.mjs', 'references/workflow/project-discovery.md',

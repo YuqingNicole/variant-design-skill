@@ -1,6 +1,6 @@
 # Codex release candidate
 
-Variant Design is a local-project, skills-only plugin. It uses Codex's existing file, shell and browser tools; it does not need a hosted MCP server or a separate model key. Node.js 22+ is required for bundled helpers. Preview support depends on the project stack; browser verification depends on available tools.
+Variant Design is a local-project, skills-only plugin. It uses Codex's existing file, shell and browser tools; it does not need a separate model key. `agents/openai.yaml` declares one optional MCP dependency, the free read-only reference library at `https://variantdesign.xyz/api/mcp`; every workflow also runs without it. Node.js 22+ is required for bundled helpers. Preview support depends on the project stack; browser verification depends on available tools.
 
 Build from repository root (Python 3 standard library):
 
@@ -17,7 +17,7 @@ This is a release candidate, not a published directory listing. Package smoke te
 
 ## Data and updates
 
-Bundled history and preview helpers operate locally and bind preview servers to localhost. Project contents are processed by the host Codex environment and its configured tools. Variant Design has no dedicated telemetry or hosted service. User-requested update checks contact GitHub release metadata. Project dependencies/assets and tools chosen during a task may access the network; follow the host's permissions. Updates must not rewrite a cached installed plugin during design work.
+Bundled history and preview helpers operate locally and bind preview servers to localhost. Project contents are processed by the host Codex environment and its configured tools. Variant Design's helpers have no telemetry. If the reference library MCP server is connected, the search text an agent sends reaches it and is not stored; calls are counted per day by tool, language and whether there was a result. User-requested update checks contact GitHub release metadata. Project dependencies/assets and tools chosen during a task may access the network; follow the host's permissions. Updates must not rewrite a cached installed plugin during design work.
 
 ## Submission reference
 

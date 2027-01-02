@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "variant-library": {
+      "type": "http",
+      "url": "https://variantdesign.xyz/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "variant-design",
+  "owner": {
+    "name": "Yuqing Nicole"
+  },
+  "metadata": {
+    "description": "Variant Design: three comparable interface directions in your own project, with snapshots, undo and rollback."
+  },
+  "plugins": [
+    {
+      "name": "variant-design",
+      "displayName": "Variant Design",
+      "source": "./",
+      "description": "Turn one brief into three complete, comparable design directions (A/B/C) inside your project. Edit one region with snapshots and undo, then integrate the chosen direction with a rollback path. Needs Node.js 22 or later.",
+      "version": "1.11.0",
+      "author": {
+        "name": "Yuqing Nicole"
+      },
+      "homepage": "https://variantdesign.xyz/en/docs",
+      "repository": "https://github.com/YuqingNicole/variant-design-skill",
+      "license": "MIT",
+      "keywords": ["design", "ui", "frontend", "design-system", "variants"],
+      "logo": "plugin/assets/icon.svg",
+      "category": "design",
+      "skills": "./",
+      "mcpServers": {
+        "variant-library": {
+          "url": "https://variantdesign.xyz/api/mcp"
+        }
+      }
+    }
+  ]
+}

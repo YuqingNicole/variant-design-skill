@@ -1,6 +1,10 @@
 ---
 name: variant-design
 description: Create, vary, review, or extend product interfaces. Review design decisions and record project feedback. Find design references or adapt Variant Design inspiration links and reference packs. Routes design generation, design systems, components, existing-site analysis, UX review, presentations, WeChat layouts, brand color, and anti-AI copywriting to focused references while preserving project context and producing runnable code when requested.
+license: MIT
+metadata:
+  author: Yuqing Nicole
+  version: "1.11.0"
 ---
 
 # Variant Design
@@ -13,23 +17,24 @@ Turn one brief into deliberate design options, compare them on shared criteria, 
 
 Choose one route and read its file. Each route file has a load map: read the other files it names at the step that needs them, not before. Load a second route only when its workflow is actually needed.
 
-| Request | Read |
+| File | Read when |
 |---|---|
-| Find design references or explain an inspiration link or reference pack without building UI | `references/sources/inspiration-library.md` |
-| Three directions, a new page, including one based on reference links or a pack, variation actions, undo, pick, export, integration recovery, or preview cleanup | `skills/variant-generate/ROUTE.md` |
-| Tokens, `ds`, design-system confirmation, or page composition | `skills/variant-design-system/ROUTE.md` |
-| A button, form, card, modal, navigation, or component library | `skills/variant-component/ROUTE.md` |
-| Audit existing code, extract tokens, match a site, or plan migration | `skills/variant-analyze/ROUTE.md` |
-| UX, accessibility, cognitive load, heuristics, research, or conversion review | `skills/variant-ux/ROUTE.md` |
-| Pitch deck or slides | `references/tasks/presentation.md` |
-| WeChat article layout | `references/tasks/wechat.md` |
-| Chinese cultural or Wu Xing brand color | `references/tasks/wuxing-colors.md` |
-| Copywriting or removing AI tone | `references/tasks/voice.md` |
-| Record feedback, confirm or withdraw adoption, review previous design decisions, or get a local decision report | `references/workflow/design-feedback.md` |
-| Checking for skill updates | run `node <skill-root>/scripts/check-update.mjs --quiet` (contacts GitHub) and give the command it prints; Codex and Claude Code plugin installs update through their plugin manager. Never edit the installed files |
+| `references/sources/inspiration-library.md` | Find design references or explain an inspiration link or reference pack without building UI |
+| `skills/variant-generate/ROUTE.md` | Three directions, a new page, including one based on reference links or a pack, variation actions, undo, pick, export, integration recovery, or preview cleanup |
+| `skills/variant-design-system/ROUTE.md` | Tokens, `ds`, design-system confirmation, or page composition |
+| `skills/variant-component/ROUTE.md` | A button, form, card, modal, navigation, or component library |
+| `skills/variant-analyze/ROUTE.md` | Audit existing code, extract tokens, match a site, or plan migration |
+| `skills/variant-ux/ROUTE.md` | UX, accessibility, cognitive load, heuristics, research, or conversion review |
+| `references/tasks/presentation.md` | Pitch deck or slides |
+| `references/tasks/wechat.md` | WeChat article layout |
+| `references/tasks/wuxing-colors.md` | Chinese cultural or Wu Xing brand color |
+| `references/tasks/voice.md` | Copywriting or removing AI tone |
+| `references/workflow/design-feedback.md` | Record feedback, confirm or withdraw adoption, review previous design decisions, or get a local decision report |
+| `scripts/check-update.mjs` (run it, do not read it) | Checking for skill updates: run `node <skill-root>/scripts/check-update.mjs --quiet` (contacts GitHub) and give the command it prints; plugin installs update through their plugin manager. Never edit the installed files |
 
 ## Rules for every route
 
+- **Look at references before drawing.** For a new page or new directions, look up real references first, once, as `references/sources/inspiration-library.md` describes, and cite the ones you use. Skip it for a small edit, an offline request, references the user already gave, or a locked system with no open question. If nothing fits or the library is unreachable, say so and go on without one.
 - **Precedence:** user constraints → product task and existing or confirmed design system → accessibility → style suggestions. When a higher rule blocks an accessibility fix, report the conflict and an accessible alternative.
 - **Two modes:** exploration varies strategy and visual direction; brand-locked keeps fonts, colors, components and token scales and varies hierarchy, layout and density. Both keep the same core task, data and functions. A confirmed design system constrains all later visual output until `ds reset`; it locks tokens, not content hierarchy or product judgment. In an existing site, extract and respect its patterns before inventing new ones.
 - **Fast path:** infer what the brief and repository already answer, state consequential assumptions in one line, and proceed. At most two clarifying questions for the whole request, only when the answer changes the deliverable.

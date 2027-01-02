@@ -43,13 +43,51 @@ class PackageTests(unittest.TestCase):
     def test_claude_marketplace_lists_only_the_router(self):
         root = Path(__file__).resolve().parent.parent
         marketplace = json.loads((root/'.claude-plugin/marketplace.json').read_text())
-        self.assertFalse((root/'.claude-plugin/plugin.json').exists())
         [entry] = marketplace['plugins']
         self.assertEqual((marketplace['name'], entry['name'], entry['source'], entry['skills']), ('variant-design', 'variant-design', './', ['./']))
-        # Claude Code pins installs to this version, so a release that skips it never reaches users.
+
+    def test_no_plugin_manifest_sits_beside_the_router(self):
+        # Codex names a skill after a plugin manifest next to it: $variant-design would become
+        # $variant-design:variant-design in git and `npx skills` installs (seen in 0.153.4 and 0.180.0).
+        # Claude Code and Cursor read the same facts from their marketplace.json instead.
+        root = Path(__file__).resolve().parent.parent
+        for name in ('.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', '.codex-plugin/plugin.json', 'plugin.json'):
+            self.assertFalse((root/name).exists(), name)
+
+    def test_every_stated_version_agrees(self):
+        # Claude Code pins installs to the marketplace version, so a release that skips a file never reaches users.
+        root = Path(__file__).resolve().parent.parent
+        names = ['VERSION', '.claude-plugin/marketplace.json', 'plugin/plugin.json', '.cursor-plugin/marketplace.json', 'SKILL.md']
         version = (root/'VERSION').read_text().strip()
-        self.assertEqual(entry['version'], version)
-        self.assertEqual(json.loads((root/'plugin/plugin.json').read_text())['version'], version)
+        self.assertEqual(builder.declared_versions(root), dict.fromkeys(names, version))
+        for changed in names:
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory(prefix='variant-versions-') as directory:
+                copy = Path(directory)
+                for name in names:
+                    (copy/name).parent.mkdir(exist_ok=True)
+                    text = (root/name).read_text()
+                    (copy/name).write_text(text.replace(version, '0.0.1', 1) if name == changed else text)
+                with self.assertRaisesRegex(ValueError, 'Version mismatch'):
+                    builder.check_versions(copy)
+
+    def test_skill_version_comes_from_the_frontmatter_only(self):
+        body = '\nmetadata:\n  version: "1.0.0"\n---\n'
+        for module in (builder, verifier):
+            self.assertEqual(module.skill_version('---\nname: x\nmetadata:\n  author: y\n  version: "2.0.0"\n---\n' + body), '2.0.0')
+            self.assertIsNone(module.skill_version('---\nname: x\n---\n' + body))
+
+    def test_plugins_connect_the_same_library(self):
+        # The Claude plugin reads .mcp.json, Cursor its marketplace entry and Codex agents/openai.yaml: one name, one address.
+        root = Path(__file__).resolve().parent.parent
+        url = 'https://variantdesign.xyz/api/mcp'
+        self.assertEqual(json.loads((root/'.mcp.json').read_text()), {'mcpServers': {'variant-library': {'type': 'http', 'url': url}}})
+        [cursor] = json.loads((root/'.cursor-plugin/marketplace.json').read_text())['plugins']
+        self.assertEqual(cursor['mcpServers'], {'variant-library': {'url': url}})
+        self.assertTrue((root/cursor['logo']).is_file())
+        codex = (root/'agents/openai.yaml').read_text()
+        for line in ('type: "mcp"', 'value: "variant-library"', 'transport: "streamable_http"', f'url: "{url}"'):
+            self.assertIn(line, codex)
+        self.assertIn('skills/variant-design/agents/openai.yaml', builder.package_files(root))
 
     def test_version_record_matches_the_product_manifests(self):
         root = Path(__file__).resolve().parent.parent
@@ -126,7 +164,11 @@ class PackageTests(unittest.TestCase):
             builder.build(good)
             with zipfile.ZipFile(good) as archive:
                 entries = [(name, archive.read(name)) for name in archive.namelist()]
+            skill = dict(entries)['skills/variant-design/SKILL.md']
+            drifted = {**dict(entries), 'skills/variant-design/SKILL.md': skill.replace(b'  version: "', b'  version: "9')}
+            drifted['CONTENTS.sha256'] = ''.join(f'{hashlib.sha256(data).hexdigest()}  {name}\n' for name, data in drifted.items() if name != 'CONTENTS.sha256').encode()
             variants = {
+                'version-drift.zip': list(drifted.items()),
                 'traversal.zip': entries + [('../escape', b'bad')],
                 'duplicate.zip': entries + [('.codex-plugin/plugin.json', b'{}')],
                 'corrupt.zip': [(name, b'corrupt' if name == 'skills/variant-design/SKILL.md' else data)

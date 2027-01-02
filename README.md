@@ -129,7 +129,9 @@ claude plugin marketplace add YuqingNicole/variant-design-skill
 claude plugin install variant-design@variant-design
 ```
 
-The plugin loads the complete directory as one skill, `variant-design:variant-design`.
+The plugin loads the complete directory as one skill, `variant-design:variant-design`, and connects the free [reference library MCP server](#reference-library-over-mcp) as `variant-library` (checked with Claude Code 2.1.354). To keep the skill without the server, turn `variant-library` off in `/mcp`.
+
+For Cursor, `.cursor-plugin/marketplace.json` describes the same skill and server as a plugin. It follows Cursor's published format and has not been installed in Cursor yet.
 
 To search the reference library without installing the skill, add its free [remote MCP server](#reference-library-over-mcp): `https://variantdesign.xyz/api/mcp`.
 
@@ -430,6 +432,8 @@ codex mcp add variant-library --url https://variantdesign.xyz/api/mcp
 ```
 
 The search text reaches our server and is not stored. The skill's own helper searches the same notes on your machine.
+
+The Claude Code plugin connects this server for you. For Codex, the skill declares it in `agents/openai.yaml`, so Codex knows which server the skill can use; if it is not connected, add it with the line above.
 
 ## Local MCP server
 
