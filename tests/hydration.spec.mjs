@@ -46,13 +46,14 @@ test.describe('with React’s development build', () => {
 });
 
 test.describe('the built site', () => {
-  // Holds the page's script, marks the heading and the first picture the server sent, and lets the script go: a page drawn again has new ones.
-  const things = () => [document.querySelector('#root h1'), document.querySelector('#root .insp-card img, #root .insp-detail img')];
+  // Holds the page's script, notes the heading and the first picture the server sent, and lets the script go: a page drawn again has new ones.
+  // A looping card's poster is not the one: with other hosts blocked its video fails, and the card then draws a still on purpose (XVideo.tsx).
+  const things = () => [document.querySelector('#root h1'), document.querySelector('#root .insp-card img:not(.insp-loop *, .insp-vcard-avatar), #root .insp-detail img')];
   const takeOver = async (page, address) => {
     const go = await hold(page);
     await page.goto(address, { waitUntil: 'commit' }); await page.locator('#root footer').waitFor({ state: 'attached' });
-    await page.evaluate(`(${things})().forEach(e => { e.kept = true; })`); go(); await ready(page);
-    return page.evaluate(`(${things})().map(e => !!e?.kept)`);
+    await page.evaluate(`window.sent = (${things})()`); go(); await ready(page);
+    return page.evaluate(`window.sent.map(e => !!e?.isConnected)`);
   };
   const hold = async page => { let go; const held = new Promise(r => { go = r; }); await page.route(/\/assets\/main-.*\.js$/, async r => { await held; await r.continue(); }); return go; };
   test.beforeEach(({ page }) => page.route(elsewhere, r => r.abort()));
@@ -92,7 +93,7 @@ test.describe('the built site', () => {
   });
   test('the feed’s first picture loads at once and the rest wait', async ({ page }) => {
     for (const address of ['/', '/zh', '/browse/web']) {
-      const html = await (await page.request.get(address)).text(), pictures = html.match(/<li class="insp-card[\s\S]*?<\/li>/g).map(li => li.match(/<img\b[^>]*insp-vcard-media[^>]*>|(?<=insp-thumb-media[\s\S]*)<img\b[^>]*>/)?.[0]).filter(Boolean);
+      const html = await (await page.request.get(address)).text(), pictures = html.match(/<li class="insp-card[\s\S]*?<\/li>/g).map(li => li.match(/<img\b(?![^>]*insp-vcard-avatar)[^>]*>/)?.[0]).filter(Boolean);
       expect(pictures.length).toBeGreaterThan(5);
       expect(pictures[0], address).toMatch(/loading="eager"/); expect(pictures[0], address).toMatch(/fetchPriority="high"/i);
       for (const p of pictures.slice(1)) expect(p, address).toMatch(/loading="lazy"/);

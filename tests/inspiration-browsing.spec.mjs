@@ -382,15 +382,17 @@ test('every card in every list of works takes the same space, in both languages 
    await expect.poll(()=>even(page),`${prefix}${path} at ${width}`).toEqual({bad:[],columns})}
  }
 });
-// Drumtype is 4:5: its drum grid is at the bottom and its letters appear above it as it plays, so no 16:9 window shows the work.
+// Drumtype, for one, is 4:5: its drum grid is at the bottom and its letters appear above it as it plays, so no 16:9 window shows the work.
 test('a tall cover stands whole in its frame, still and moving, in the feed and in a related card',async({page})=>{
  test.skip(!downloaded,'crops are worked out from our own files');
+ // Whatever leads the home now: its first loop that stands whole and its first site that fills the frame.
+ const front=[...fronts.zh.ids,...fronts.zh.lead].map(id=>homeLibrary.items.find(i=>i.id===id)),whole=front.find(i=>i.crop==='whole'&&homeLibrary.media[i.id]?.video).id,filled=front.find(i=>i.crop!=='whole'&&i.kind==='official-site').id;
  for(const width of [1440,390]){
-  await page.setViewportSize({width,height:900});await page.goto('/zh');await hydrated(page);const card=page.locator('.insp-card-open[data-id="x-tonasy99-825399"]');await card.scrollIntoViewIfNeeded();
+  await page.setViewportSize({width,height:900});await page.goto('/zh');await hydrated(page);const card=page.locator(`.insp-card-open[data-id="${whole}"]`);await card.scrollIntoViewIfNeeded();
   for(const part of ['.insp-loop>img','.insp-loop>video'])await expect(card.locator(part)).toHaveCSS('object-fit','contain');
-  await expect(page.locator('.insp-card-open[data-id="allo-joshpuckett"] img').first()).toHaveCSS('object-fit','cover');
+  await expect(page.locator(`.insp-card-open[data-id="${filled}"] img`).first()).toHaveCSS('object-fit','cover');
  }
- // The related works of a detail and a collection read the same place.
+ // Drumtype's related works (x-tonasy99-825399) and a collection: the related works of a detail and a collection read the same place.
  for(const [path,holder] of [['/zh/inspiration/x-tonasy99-825399','.insp-still'],['/zh/collections/micro-interactions','.collection-cover']]){
   await page.goto(path);await hydrated(page);const held=page.locator(`${holder}[style*="contain"]`).first();await held.scrollIntoViewIfNeeded();await expect(held.locator('img').first()).toHaveCSS('object-fit','contain');
  }

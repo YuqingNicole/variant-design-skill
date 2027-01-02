@@ -7,7 +7,9 @@ import { measure, pages as labPages, fakeWidgets } from './perf-lab.mjs';
 import { probeFocus } from './focus-probe.mjs';
 import { importTs } from '../website/scripts/ts-module.mjs';
 import { coverRoute, downloaded, library as shown, own, sized, widths } from './covers.mjs';
-import { pageSize, perPage, readLibrary, splitReferences } from '../website/scripts/inspiration-split.mjs';
+import { homeFirsts, libraryOptions, pageSize, perPage, publicSplit, readLibrary } from '../website/scripts/inspiration-split.mjs';
+import { localise } from '../website/scripts/covers.mjs';
+import { withCrops } from '../website/scripts/cover-crop.mjs';
 // The sections that have a page: a search on the home reads the text of every one.
 const builtSections=await (async()=>{const {activeSections,isOwnerOnly}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);return activeSections(readLibrary().items.filter(r=>!isOwnerOnly(r))).map(s=>s.id)})();
 // Library totals come from the data (`home` leaves out Videos, which is its own page), so adding a reference (the weekly X pull request does) does not break counts pinned here.
@@ -2051,7 +2053,7 @@ test('a published collection whose file is gone after a deploy reloads once, the
 // The first page arrives as cards in the page's language: the card draws the focus line, and the notes (`application`) come
 // with the reference's own file when the card is opened.
 test('the home draws its first page from cards and fetches a card\'s notes only when it is opened',async({page})=>{
- const first=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);return splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)}).firsts.zh.items[0]})();
+ const first=await (async()=>{const library=await withCrops(localise(readLibrary())),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);const options=libraryOptions(pageOf,true);return homeFirsts(publicSplit(library,sectionOf,options),library,sectionOf,options).firsts.zh.items[0]})();
  const asks=libraryAsks(page);await page.goto('/zh');await hydrated(page);
  const card=page.locator('.inspiration-grid .insp-card').first();await expect(card.locator('.work-note')).toContainText(first.focus.zh.replace(/^想法：/,'').slice(0,12));
  expect(asks).toEqual(['cards-zh']);
