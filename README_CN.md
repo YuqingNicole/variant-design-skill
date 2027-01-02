@@ -25,7 +25,8 @@ npx skills add YuqingNicole/variant-design-skill
 或者安装 Claude Code 插件，它会同时接上灵感库：
 
 ```bash
-claude plugin marketplace add YuqingNicole/variant-design-skill && claude plugin install variant-design@variant-design
+claude plugin marketplace add YuqingNicole/variant-design-skill
+claude plugin install variant-design@variant-design
 ```
 
 装好后新开一个 Agent 会话。Codex、Cursor、装到所有项目以及更新方法，见[更多安装方式](#更多安装方式)或[安装指南](https://variantdesign.xyz/zh/docs/install)。

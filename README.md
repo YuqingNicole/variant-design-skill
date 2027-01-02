@@ -25,7 +25,8 @@ npx skills add YuqingNicole/variant-design-skill
 Or install the Claude Code plugin, which also connects the reference library:
 
 ```bash
-claude plugin marketplace add YuqingNicole/variant-design-skill && claude plugin install variant-design@variant-design
+claude plugin marketplace add YuqingNicole/variant-design-skill
+claude plugin install variant-design@variant-design
 ```
 
 Then open a new agent session. For Codex, Cursor, a user-level install and updates, see [more ways to install](#more-ways-to-install) or the [install guide](https://variantdesign.xyz/docs/install).
